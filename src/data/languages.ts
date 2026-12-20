@@ -1,5 +1,4 @@
 import type { LanguageData } from './types';
-import { generateLanguages } from './generate';
 
 const CURATED_LANGUAGES: LanguageData[] = [
   {
@@ -3189,11 +3188,4 @@ const CURATED_LANGUAGES: LanguageData[] = [
   },
 ];
 
-const GENERATED = generateLanguages();
-
-const curatedNames = new Set(CURATED_LANGUAGES.map((l) => l.name));
-
-export const LANGUAGES: LanguageData[] = [
-  ...CURATED_LANGUAGES,
-  ...GENERATED.filter((l) => !curatedNames.has(l.name)),
-];
+export const LANGUAGES: LanguageData[] = CURATED_LANGUAGES;

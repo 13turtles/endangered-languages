@@ -11,7 +11,6 @@ import { DetailDrawer } from '@/components/DetailDrawer';
 import { IntroBanner } from '@/components/IntroBanner';
 import { SlidersHorizontal, X } from 'lucide-react';
 
-const GLOBAL_TOTAL = 3226;
 
 function App() {
   const [view, setView] = useState<ViewMode>('map');
@@ -44,7 +43,6 @@ function App() {
       <Header
         languages={LANGUAGES}
         filteredCount={filtered.length}
-        globalTotal={GLOBAL_TOTAL}
         view={view}
         onViewChange={setView}
         theme={theme}

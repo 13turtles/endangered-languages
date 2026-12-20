@@ -7,7 +7,6 @@ import {
   countDeclineCategories,
   totalSpeakers,
   formatCompact,
-  DECLINE_CATEGORIES,
   DECLINE_CATEGORY_COLORS,
 } from '@/lib/stats';
 

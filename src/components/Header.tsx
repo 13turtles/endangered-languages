@@ -9,7 +9,6 @@ export type Theme = 'dark' | 'light';
 interface HeaderProps {
   languages: LanguageData[];
   filteredCount: number;
-  globalTotal: number;
   view: ViewMode;
   onViewChange: (v: ViewMode) => void;
   theme: Theme;
@@ -26,7 +25,6 @@ const VIEWS: { id: ViewMode; label: string; icon: typeof Map }[] = [
 export function Header({
   languages,
   filteredCount,
-  globalTotal,
   view,
   onViewChange,
   theme,
@@ -100,8 +98,7 @@ export function Header({
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink-700/60 py-2.5 text-xs">
           <div className="flex items-center gap-1.5">
             <span className="font-mono text-base font-semibold text-slate-100">{languages.length}</span>
-            <span className="text-slate-400">mapped here</span>
-            <span className="ml-1 text-slate-600">/ {globalTotal.toLocaleString()} EGIDS 6b–10 catalogued</span>
+            <span className="text-slate-400">languages mapped</span>
           </div>
           <div className="hidden h-4 w-px bg-ink-600 sm:block" />
           <div className="flex items-center gap-1.5">
