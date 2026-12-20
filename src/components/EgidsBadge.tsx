@@ -3,7 +3,6 @@ import { EGIDS_CONFIG, type EgidsLevel } from '@/data/types';
 interface EgidsBadgeProps {
   level: EgidsLevel;
   size?: 'sm' | 'md';
-  showTooltip?: boolean;
 }
 
 export function EgidsBadge({ level, size = 'md' }: EgidsBadgeProps) {
@@ -18,9 +17,4 @@ export function EgidsBadge({ level, size = 'md' }: EgidsBadgeProps) {
       Level {level}: {cfg.label}
     </span>
   );
-}
-
-export function EgidsDot({ level, className = '' }: { level: EgidsLevel; className?: string }) {
-  const cfg = EGIDS_CONFIG[level];
-  return <span className={`inline-block rounded-full ${className}`} style={{ backgroundColor: cfg.hex }} />;
 }

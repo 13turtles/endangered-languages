@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      # Running daily for now. Later, switch to weekly on Mondays:
+      #   interval: weekly
+      #   day: monday
+      interval: daily
+    open-pull-requests-limit: 5
+    groups:
+      # One PR for all non-major bumps keeps the noise down.
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    groups:
+      actions:
+        patterns: ["*"]

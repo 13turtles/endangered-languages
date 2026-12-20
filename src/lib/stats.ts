@@ -1,4 +1,4 @@
-import { EGIDS_CONFIG, EGIDS_ORDER, type EgidsLevel } from '@/data/types';
+import { EGIDS_ORDER, type EgidsLevel } from '@/data/types';
 import type { LanguageData } from '@/data/types';
 
 export function formatSpeakers(count: number): string {
@@ -7,10 +7,6 @@ export function formatSpeakers(count: number): string {
   if (count < 1000) return `${count} speakers`;
   if (count < 1_000_000) return `${(count / 1000).toFixed(count % 1000 === 0 ? 0 : 1)}K speakers`;
   return `${(count / 1_000_000).toFixed(1)}M speakers`;
-}
-
-export function getEgidsColor(level: EgidsLevel): string {
-  return EGIDS_CONFIG[level].hex;
 }
 
 export function countByLevel(languages: LanguageData[]): Record<EgidsLevel, number> {
