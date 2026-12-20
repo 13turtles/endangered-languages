@@ -57,9 +57,16 @@ body {
 }
 
 /* ---- Leaflet ---- */
+/* OSM tiles have no dark variant; approximate one with a filter. */
+.theme-dark .base-tiles {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}
+.base-tiles {
+  filter: saturate(0.7) brightness(1.03);
+}
 .leaflet-container {
   background: rgb(var(--ink-950)) !important;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 12px;
 }
 .leaflet-control-zoom {

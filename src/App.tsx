@@ -91,7 +91,6 @@ function App() {
               languages={filtered}
               onSelect={setSelected}
               selectedId={selected?.id ?? null}
-              theme={theme}
             />
           )}
           {view === 'list' && (

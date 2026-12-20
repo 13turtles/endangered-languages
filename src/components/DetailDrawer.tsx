@@ -43,7 +43,7 @@ export function DetailDrawer({ language, onClose }: DetailDrawerProps) {
       />
 
       {/* Panel */}
-      <aside className="absolute right-0 top-0 flex h-full w-full max-w-[460px] flex-col border-l border-ink-700 bg-ink-900 shadow-2xl animate-slideIn">
+      <aside role="dialog" aria-modal="true" aria-label={`${language.name} details`} className="absolute right-0 top-0 flex h-full w-full max-w-[460px] flex-col border-l border-ink-700 bg-ink-900 shadow-2xl animate-slideIn">
         {/* Accent stripe */}
         <div className="h-1 w-full" style={{ backgroundColor: cfg.hex }} />
 

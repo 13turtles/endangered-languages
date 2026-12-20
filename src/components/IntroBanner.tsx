@@ -10,12 +10,12 @@ export function IntroBanner({ onClose }: IntroBannerProps) {
     <div className="fixed inset-0 z-[1200] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/55 backdrop-blur-sm animate-fadeIn" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-ink-700 bg-ink-800 shadow-2xl animate-riseIn">
+      <div role="dialog" aria-modal="true" aria-labelledby="egids-title" className="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-ink-700 bg-ink-800 shadow-2xl animate-riseIn">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-ink-700 px-5 py-4">
           <div className="flex items-center gap-2.5">
             <BookOpen className="h-5 w-5 text-yellow-400" />
-            <h2 className="font-serif text-lg font-semibold text-slate-100">The EGIDS Scale</h2>
+            <h2 id="egids-title" className="font-serif text-lg font-semibold text-slate-100">The EGIDS Scale</h2>
           </div>
           <button
             onClick={onClose}
@@ -72,6 +72,21 @@ export function IntroBanner({ onClose }: IntroBannerProps) {
               );
             })}
           </div>
+
+          {/* Data & sources */}
+          <h3 className="mt-6 font-serif text-base font-semibold text-slate-100">Data &amp; sources</h3>
+          <p className="mt-2 text-xs leading-relaxed text-slate-400">
+            Entries are hand-curated. EGIDS levels, speaker counts and coordinates are
+            approximate, can change quickly, and are intended for exploration rather than as an
+            authoritative record. Language codes follow{' '}
+            <a className="underline hover:text-slate-200" href="https://glottolog.org" target="_blank" rel="noopener noreferrer">Glottolog</a>.
+            For authoritative figures see{' '}
+            <a className="underline hover:text-slate-200" href="https://www.ethnologue.com" target="_blank" rel="noopener noreferrer">Ethnologue</a>{' '}
+            and the{' '}
+            <a className="underline hover:text-slate-200" href="https://www.unesco.org/languages-atlas/" target="_blank" rel="noopener noreferrer">UNESCO Atlas of the World&rsquo;s Languages in Danger</a>.
+            Map tiles &copy; OpenStreetMap contributors, loaded from OpenStreetMap&rsquo;s servers
+            (your IP address is shared with them when the map loads).
+          </p>
         </div>
 
         {/* Footer with Wikipedia link */}

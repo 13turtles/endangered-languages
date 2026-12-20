@@ -5,20 +5,11 @@ import type { LanguageData } from '@/data/types';
 import { EGIDS_CONFIG, EGIDS_ORDER, REGION_JUMPS, type RegionJump, type EgidsLevel } from '@/data/types';
 import { formatSpeakers } from '@/lib/stats';
 import { Navigation2, Globe2, ChevronDown, ChevronUp } from 'lucide-react';
-import type { Theme } from '@/components/Header';
-
-delete (L.Icon.Default.prototype as unknown as { _getIconUrl?: unknown })._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-});
 
 interface MapViewProps {
   languages: LanguageData[];
   onSelect: (lang: LanguageData) => void;
   selectedId: string | null;
-  theme: Theme;
 }
 
 function markerRadius(speakers: number): number {
@@ -108,7 +99,7 @@ function clusterLanguages(languages: LanguageData[], zoom: number): {
   return { clusters, singles };
 }
 
-export function MapView({ languages, onSelect, selectedId, theme }: MapViewProps) {
+export function MapView({ languages, onSelect, selectedId }: MapViewProps) {
   const [flyTarget, setFlyTarget] = useState<{ coords: [number, number]; zoom: number } | null>(null);
   const [zoom, setZoom] = useState(2);
   const [flyCollapsed, setFlyCollapsed] = useState(false);
@@ -131,11 +122,6 @@ export function MapView({ languages, onSelect, selectedId, theme }: MapViewProps
     [languages, zoom],
   );
 
-  const tileUrl =
-    theme === 'dark'
-      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-      : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-
   return (
     <div className="relative h-full w-full overflow-hidden rounded-2xl border border-ink-700/70">
       <MapContainer
@@ -152,9 +138,10 @@ export function MapView({ languages, onSelect, selectedId, theme }: MapViewProps
         }}
       >
         <TileLayer
-          key={theme}
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url={tileUrl}
+          className="base-tiles"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxNativeZoom={19}
         />
         <ZoomWatcher onZoom={setZoom} />
 

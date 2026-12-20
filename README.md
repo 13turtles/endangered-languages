@@ -34,7 +34,7 @@ or on a custom domain without configuration.
 
 ## Credits
 
-- Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors © [CARTO](https://carto.com/attributions)
+- Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, served by the OSM tile servers under their [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) (fine for a small site; switch to a keyed provider such as MapTiler or Stadia Maps if traffic grows)
 - Icons by [Lucide](https://lucide.dev)
 
 ## License
