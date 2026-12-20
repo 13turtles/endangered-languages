@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Light theme (default) ---- */
+:root {
+  color-scheme: light;
+  --ink-950: 226 232 240;
+  --ink-900: 241 245 249;
+  --ink-800: 255 255 255;
+  --ink-700: 226 232 240;
+  --ink-600: 203 213 225;
+  --slate-50: 15 23 42;
+  --slate-100: 30 41 59;
+  --slate-200: 51 65 85;
+  --slate-300: 71 85 105;
+  --slate-400: 100 116 139;
+  --slate-500: 148 163 184;
+  --slate-600: 203 213 225;
+  --slate-700: 226 232 240;
+  --slate-800: 241 245 249;
+  --slate-900: 248 250 252;
+}
+
+/* ---- Dark theme ---- */
+.theme-dark {
+  color-scheme: dark;
+  --ink-950: 8 11 20;
+  --ink-900: 15 23 42;
+  --ink-800: 30 41 59;
+  --ink-700: 39 52 73;
+  --ink-600: 51 65 85;
+  --slate-50: 248 250 252;
+  --slate-100: 241 245 249;
+  --slate-200: 226 232 240;
+  --slate-300: 203 213 225;
+  --slate-400: 148 163 184;
+  --slate-500: 100 116 139;
+  --slate-600: 71 85 105;
+  --slate-700: 51 65 85;
+  --slate-800: 30 41 59;
+  --slate-900: 15 23 42;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: rgb(var(--ink-900));
+  color: rgb(var(--slate-200));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Leaflet ---- */
+.leaflet-container {
+  background: rgb(var(--ink-950)) !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+}
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+}
+.leaflet-control-zoom a {
+  background: rgb(var(--ink-900) / 0.92) !important;
+  color: rgb(var(--slate-200)) !important;
+  border-color: rgb(var(--slate-400) / 0.2) !important;
+}
+.leaflet-control-zoom a:hover {
+  background: rgb(var(--ink-700) / 0.95) !important;
+}
+.leaflet-control-attribution {
+  background: rgb(var(--ink-900) / 0.7) !important;
+  color: rgb(var(--slate-400)) !important;
+  backdrop-filter: blur(6px);
+}
+.leaflet-control-attribution a {
+  color: rgb(var(--slate-300)) !important;
+}
+
+/* Tooltip — readable in both themes */
+.leaflet-tooltip {
+  background: rgb(var(--ink-800)) !important;
+  color: rgb(var(--slate-200)) !important;
+  border: 1px solid rgb(var(--ink-600) / 0.6) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+}
+.leaflet-tooltip-top::before {
+  border-top-color: rgb(var(--ink-800)) !important;
+}
+.leaflet-tooltip-bottom::before {
+  border-bottom-color: rgb(var(--ink-800)) !important;
+}
+.leaflet-tooltip-left::before {
+  border-left-color: rgb(var(--ink-800)) !important;
+}
+.leaflet-tooltip-right::before {
+  border-right-color: rgb(var(--ink-800)) !important;
+}
+
+/* Popup */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgb(var(--ink-800)) !important;
+  color: rgb(var(--slate-200)) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgb(var(--ink-600) / 0.4);
+}
+.leaflet-popup-content {
+  margin: 8px 12px !important;
+}
+.leaflet-popup-close-button {
+  color: rgb(var(--slate-400)) !important;
+  padding: 6px 6px 0 0 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--ink-600));
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--slate-500));
+  background-clip: content-box;
+}

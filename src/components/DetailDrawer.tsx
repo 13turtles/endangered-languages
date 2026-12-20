@@ -1,0 +1,191 @@
+import { useEffect, useState } from 'react';
+import {
+  X,
+  MapPin,
+  Users,
+  Layers,
+  Info,
+  Sparkles,
+  ScrollText,
+} from 'lucide-react';
+import type { LanguageData } from '@/data/types';
+import { EGIDS_CONFIG } from '@/data/types';
+import { formatSpeakers, DECLINE_CATEGORY_COLORS } from '@/lib/stats';
+import { EgidsBadge } from './EgidsBadge';
+
+interface DetailDrawerProps {
+  language: LanguageData | null;
+  onClose: () => void;
+}
+
+export function DetailDrawer({ language, onClose }: DetailDrawerProps) {
+  const [showInfo, setShowInfo] = useState(false);
+
+  useEffect(() => {
+    if (!language) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [language, onClose]);
+
+  if (!language) return null;
+
+  const cfg = EGIDS_CONFIG[language.egidsLevel];
+
+  return (
+    <div className="fixed inset-0 z-[1100]">
+      {/* Backdrop */}
+      <div
+        className="absolute inset-0 bg-black/55 backdrop-blur-sm animate-fadeIn"
+        onClick={onClose}
+      />
+
+      {/* Panel */}
+      <aside className="absolute right-0 top-0 flex h-full w-full max-w-[460px] flex-col border-l border-ink-700 bg-ink-900 shadow-2xl animate-slideIn">
+        {/* Accent stripe */}
+        <div className="h-1 w-full" style={{ backgroundColor: cfg.hex }} />
+
+        {/* Header */}
+        <div className="relative px-5 pb-4 pt-5">
+          <button
+            onClick={onClose}
+            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-ink-700 hover:text-slate-100"
+            aria-label="Close"
+          >
+            <X className="h-4.5 w-4.5" />
+          </button>
+
+          <div className="mb-3 flex flex-wrap items-center gap-2 pr-10">
+            <EgidsBadge level={language.egidsLevel} />
+            <div className="relative">
+              <button
+                onClick={() => setShowInfo((s) => !s)}
+                className="grid h-6 w-6 place-items-center rounded-full text-slate-400 ring-1 ring-ink-600 transition hover:text-slate-100"
+                aria-label="EGIDS info"
+              >
+                <Info className="h-3.5 w-3.5" />
+              </button>
+              {showInfo && (
+                <div className="absolute left-0 top-8 z-10 w-72 rounded-xl border border-ink-600 bg-ink-800 p-3 text-xs text-slate-300 shadow-xl">
+                  <p className="mb-1 font-semibold text-slate-100">EGIDS Level {cfg.level}: {cfg.label}</p>
+                  <p>{cfg.description}</p>
+                  <button
+                    onClick={() => setShowInfo(false)}
+                    className="mt-2 text-slate-500 hover:text-slate-300"
+                  >
+                    Close
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <h2 className="font-serif text-2xl font-semibold leading-tight text-slate-50">
+            {language.name}
+          </h2>
+          {language.autonym && (
+            <p className="mt-0.5 text-sm italic text-slate-400">{language.autonym}</p>
+          )}
+
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-slate-500" />
+              {language.country}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Layers className="h-3.5 w-3.5 text-slate-500" />
+              {language.family}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Users className="h-3.5 w-3.5 text-slate-500" />
+              {formatSpeakers(language.speakerCount)}
+            </span>
+          </div>
+
+          <div className="mt-2 font-mono text-[10px] text-slate-600">
+            glottocode: {language.glottocode}
+          </div>
+        </div>
+
+        <div className="h-px w-full bg-ink-700/70" />
+
+        {/* Scroll body */}
+        <div className="flex-1 overflow-y-auto px-5 py-4">
+          {/* Summary */}
+          <section className="mb-5">
+            <h3 className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <ScrollText className="h-3.5 w-3.5" />
+              Overview
+            </h3>
+            <p className="text-sm leading-relaxed text-slate-300">{language.summary}</p>
+          </section>
+
+          {/* Characteristics */}
+          <section className="mb-5">
+            <h3 className="mb-2.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <Layers className="h-3.5 w-3.5" />
+              Linguistic Characteristics
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {language.characteristics.map((c) => (
+                <span
+                  key={c}
+                  className="rounded-lg border border-ink-600/70 bg-ink-800/80 px-2.5 py-1.5 text-xs text-slate-300"
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
+          </section>
+
+          {/* Reasons for decline */}
+          <section className="mb-5">
+            <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <Info className="h-3.5 w-3.5" />
+              Causes of Decline
+            </h3>
+            <div className="space-y-3">
+              {language.reasonsForDecline.map((reason, i) => (
+                <div
+                  key={i}
+                  className="relative rounded-xl border border-ink-700/70 bg-ink-800/60 p-3.5 pl-4"
+                >
+                  <div
+                    className="absolute left-0 top-3.5 bottom-3.5 w-1 rounded-full"
+                    style={{ backgroundColor: DECLINE_CATEGORY_COLORS[reason.category] }}
+                  />
+                  <p className="mb-1 text-xs font-semibold text-slate-200">{reason.category}</p>
+                  <p className="text-sm leading-relaxed text-slate-400">{reason.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Revitalization */}
+          {language.revitalizationEfforts && (
+            <section className="mb-2">
+              <h3 className="mb-2.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <Sparkles className="h-3.5 w-3.5" />
+                Revitalization Efforts
+              </h3>
+              <div className="rounded-xl border border-emerald-700/30 bg-emerald-950/20 p-3.5">
+                <p className="text-sm leading-relaxed text-slate-300">
+                  {language.revitalizationEfforts}
+                </p>
+              </div>
+            </section>
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="border-t border-ink-700/70 px-5 py-3">
+          <p className="text-[11px] text-slate-500">
+            Data modeled on the EGIDS framework (Lewis & Simons, 2010).
+          </p>
+        </div>
+      </aside>
+    </div>
+  );
+}

@@ -1,0 +1,269 @@
+import { useMemo } from 'react';
+import { BarChart3, AlertTriangle, Map as MapIcon, TrendingDown } from 'lucide-react';
+import type { LanguageData } from '@/data/types';
+import { EGIDS_CONFIG, EGIDS_ORDER, REGIONS } from '@/data/types';
+import {
+  countByLevel,
+  countDeclineCategories,
+  totalSpeakers,
+  formatCompact,
+  DECLINE_CATEGORIES,
+  DECLINE_CATEGORY_COLORS,
+} from '@/lib/stats';
+
+interface AnalyticsViewProps {
+  languages: LanguageData[];
+}
+
+export function AnalyticsView({ languages }: AnalyticsViewProps) {
+  const byLevel = useMemo(() => countByLevel(languages), [languages]);
+  const declineCounts = useMemo(() => countDeclineCategories(languages), [languages]);
+  const speakers = useMemo(() => totalSpeakers(languages), [languages]);
+
+  const maxLevel = Math.max(1, ...EGIDS_ORDER.map((l) => byLevel[l]));
+  const maxDecline = Math.max(1, ...declineCounts.map((d) => d.count));
+
+  // Region hotspot: count languages per region (critical = 8a/8b/9/10)
+  const hotspots = useMemo(() => {
+    return REGIONS.map((region) => {
+      const inRegion = languages.filter((l) => l.region === region);
+      const criticalLevels: LanguageData['egidsLevel'][] = ['8a', '8b', '9', '10'];
+      const critical = inRegion.filter((l) => criticalLevels.includes(l.egidsLevel)).length;
+      return { region, total: inRegion.length, critical };
+    }).sort((a, b) => b.critical - a.critical);
+  }, [languages]);
+
+  const maxHotspot = Math.max(1, ...hotspots.map((h) => h.total));
+
+  return (
+    <div className="space-y-4">
+      {/* Top stat cards */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatCard
+          icon={<MapIcon className="h-4 w-4" />}
+          label="Languages mapped"
+          value={String(languages.length)}
+        />
+        <StatCard
+          icon={<TrendingDown className="h-4 w-4" />}
+          label="Remaining speakers"
+          value={formatCompact(speakers)}
+        />
+        <StatCard
+          icon={<AlertTriangle className="h-4 w-4" />}
+          label="Critically endangered"
+          value={String(byLevel['8a'] + byLevel['8b'])}
+          accent="#B91C1C"
+        />
+        <StatCard
+          icon={<BarChart3 className="h-4 w-4" />}
+          label="Dormant / Extinct"
+          value={String(byLevel['9'] + byLevel['10'])}
+          accent="#A855F7"
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {/* EGIDS distribution */}
+        <Panel title="Distribution by EGIDS Level" subtitle="Count of languages at each vitality stage">
+          <div className="space-y-3 pt-2">
+            {EGIDS_ORDER.map((lvl) => {
+              const cfg = EGIDS_CONFIG[lvl];
+              const count = byLevel[lvl];
+              const pct = (count / maxLevel) * 100;
+              return (
+                <div key={lvl} className="flex items-center gap-3">
+                  <div className="flex w-32 flex-shrink-0 items-center gap-2">
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: cfg.hex }}
+                    />
+                    <span className="text-xs font-medium text-slate-300">{cfg.level}</span>
+                    <span className="truncate text-[10px] text-slate-500">{cfg.label}</span>
+                  </div>
+                  <div className="relative h-6 flex-1 overflow-hidden rounded-md bg-ink-900/60">
+                    <div
+                      className="h-full origin-left rounded-md animate-growW"
+                      style={{
+                        width: `${pct}%`,
+                        backgroundColor: cfg.hex,
+                        minWidth: count > 0 ? '6px' : 0,
+                      }}
+                    />
+                    <span className="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-xs font-semibold text-slate-200">
+                      {count}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Panel>
+
+        {/* Decline drivers */}
+        <Panel title="Primary Drivers of Endangerment" subtitle="Frequency across all documented causes">
+          <div className="space-y-3 pt-2">
+            {declineCounts.map((d) => {
+              const color = DECLINE_CATEGORY_COLORS[d.category as keyof typeof DECLINE_CATEGORY_COLORS];
+              const pct = (d.count / maxDecline) * 100;
+              return (
+                <div key={d.category} className="flex items-center gap-3">
+                  <div className="w-40 flex-shrink-0 truncate text-xs font-medium text-slate-300">
+                    {d.category}
+                  </div>
+                  <div className="relative h-6 flex-1 overflow-hidden rounded-md bg-ink-900/60">
+                    <div
+                      className="h-full origin-left rounded-md animate-growW"
+                      style={{
+                        width: `${pct}%`,
+                        backgroundColor: color,
+                        minWidth: d.count > 0 ? '6px' : 0,
+                      }}
+                    />
+                    <span className="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-xs font-semibold text-slate-200">
+                      {d.count}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-3 border-t border-ink-700/50 pt-2 text-[10px] text-slate-500">
+            A single language may have multiple documented drivers.
+          </p>
+        </Panel>
+
+        {/* Geographic hotspots */}
+        <Panel title="Geographic Hotspots" subtitle="Language count by world region (critical + dormant + extinct)">
+          <div className="space-y-3 pt-2">
+            {hotspots.map((h) => (
+              <div key={h.region} className="flex items-center gap-3">
+                <div className="w-28 flex-shrink-0 text-xs font-medium text-slate-300">{h.region}</div>
+                <div className="relative h-6 flex-1 overflow-hidden rounded-md bg-ink-900/60">
+                  <div
+                    className="h-full origin-left rounded-md bg-slate-600 animate-growW"
+                    style={{ width: `${(h.total / maxHotspot) * 100}%`, minWidth: h.total > 0 ? '6px' : 0 }}
+                  />
+                  <div
+                    className="absolute left-0 top-0 h-full rounded-md bg-red-500/80"
+                    style={{ width: `${(h.critical / maxHotspot) * 100}%`, minWidth: h.critical > 0 ? '6px' : 0 }}
+                  />
+                  <span className="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-xs font-semibold text-slate-100">
+                    {h.total}
+                    {h.critical > 0 && <span className="text-red-400"> ({h.critical} crit.)</span>}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 flex items-center gap-4 border-t border-ink-700/50 pt-2 text-[10px] text-slate-500">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-3 rounded-sm bg-slate-600" /> all levels
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-3 rounded-sm bg-red-500/80" /> critical &amp; beyond (8a–10)
+            </span>
+          </div>
+        </Panel>
+
+        {/* Region × EGIDS heatmap */}
+        <Panel title="Region × Status Matrix" subtitle="Where each vitality stage concentrates">
+          <div className="overflow-x-auto pt-2">
+            <table className="w-full border-collapse text-center text-xs">
+              <thead>
+                <tr>
+                  <th className="sticky left-0 z-10 bg-ink-800 p-2 text-left text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                    Region
+                  </th>
+                  {EGIDS_ORDER.map((lvl) => (
+                    <th key={lvl} className="p-2">
+                      <div className="flex flex-col items-center gap-1">
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: EGIDS_CONFIG[lvl].hex }}
+                        />
+                        <span className="font-mono text-[10px] text-slate-400">{lvl}</span>
+                      </div>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {hotspots.map((h) => {
+                  const inRegion = languages.filter((l) => l.region === h.region);
+                  return (
+                    <tr key={h.region} className="border-t border-ink-700/40">
+                      <td className="sticky left-0 z-10 bg-ink-800 p-2 text-left text-xs font-medium text-slate-300">
+                        {h.region}
+                      </td>
+                      {EGIDS_ORDER.map((lvl) => {
+                        const count = inRegion.filter((l) => l.egidsLevel === lvl).length;
+                        const intensity = count === 0 ? 0 : Math.min(1, count / 4);
+                        return (
+                          <td key={lvl} className="p-1.5">
+                            <div
+                              className="grid h-8 w-8 place-items-center rounded-lg font-mono text-xs font-semibold"
+                              style={{
+                                backgroundColor: count === 0 ? 'rgb(var(--ink-900) / 0.5)' : `${EGIDS_CONFIG[lvl].hex}${Math.round(intensity * 200 + 30).toString(16).padStart(2, '0')}`,
+                                color: count === 0 ? 'rgb(var(--slate-600))' : intensity > 0.5 ? '#0F172A' : EGIDS_CONFIG[lvl].hex,
+                              }}
+                            >
+                              {count === 0 ? '·' : count}
+                            </div>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
+      </div>
+    </div>
+  );
+}
+
+function StatCard({
+  icon,
+  label,
+  value,
+  accent = '#38BDF8',
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  accent?: string;
+}) {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-ink-700/70 bg-ink-800/60 p-4">
+      <div className="absolute right-0 top-0 h-16 w-16 rounded-full opacity-10 blur-2xl" style={{ backgroundColor: accent }} />
+      <div className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+        <span style={{ color: accent }}>{icon}</span>
+        {label}
+      </div>
+      <div className="font-mono text-2xl font-bold text-slate-100">{value}</div>
+    </div>
+  );
+}
+
+function Panel({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="rounded-2xl border border-ink-700/70 bg-ink-800/60 p-4">
+      <div className="mb-1">
+        <h3 className="text-sm font-semibold text-slate-200">{title}</h3>
+        {subtitle && <p className="text-[11px] text-slate-500">{subtitle}</p>}
+      </div>
+      {children}
+    </div>
+  );
+}
