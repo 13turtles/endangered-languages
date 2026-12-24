@@ -6,7 +6,7 @@ something differently? [Open an issue](https://github.com/13turtles/endangered-l
 **Last words? Not while we're still talking.**
 [Visit the atlas](https://13turtles.github.io/endangered-languages/)
 
-A map of 110 threatened, dormant and extinct languages: where they are spoken, why they are
+A map of threatened, dormant and extinct languages: where they are spoken, why they are
 fading and who is bringing them back. Inspired by Sophia Smith Galer's book
 *How to Kill a Language* (not affiliated with the author or publisher).
 

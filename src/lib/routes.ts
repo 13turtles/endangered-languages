@@ -1,10 +1,11 @@
 // One real page per view, so URLs need no "#". Used by the app and by vite.config.ts,
 // which writes an HTML file for each page at build time.
+import { LANGUAGES } from '../data/languages.ts';
+
 export type PageView = 'map' | 'list' | 'analytics';
 
 export const HOME_TITLE = 'Endangered Tongues: a map of endangered and sleeping languages';
-export const HOME_DESCRIPTION =
-  'Explore 110 threatened, dormant and extinct languages on a world map: where they are spoken, why they are fading and who is bringing them back.';
+export const HOME_DESCRIPTION = `Explore ${LANGUAGES.length} threatened, dormant and extinct languages on a world map: where they are spoken, why they are fading and who is bringing them back.`;
 
 export const PAGES: Record<PageView, { slug: string; title: string; description: string }> = {
   map: {
