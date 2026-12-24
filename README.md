@@ -15,10 +15,10 @@ fading and who is bringing them back. Inspired by Sophia Smith Galer's book
 - **Map**: every language at its own spot, coloured by
   [EGIDS](https://en.wikipedia.org/wiki/Expanded_Graded_Intergenerational_Disruption_Scale) level
 - **Grid**: one card per language, with details, causes of decline and revival efforts
-- **Analytics**: levels, regions and causes at a glance; select a bar to see those languages in the grid
+- **Analytics**: levels, speakers, families, regions and causes at a glance; select a bar to see those languages in the grid
 - **Did you know?**: titbits from the entries (`src/data/facts.ts`)
 - **Glossary**: linguistic terms in plain words, linked to the grid's filters (`src/data/glossary.ts`)
-- **Filters**: level, region, language family, characteristic and cause of decline, kept in the URL
+- **Filters**: level, region, speakers, language family, characteristic and cause of decline, kept in the URL
 - **Language pages**: each language has its own page (`language/manx/`) with related languages; characteristics lead to the glossary, causes to the grid
 - Search and filters, light and dark themes
 

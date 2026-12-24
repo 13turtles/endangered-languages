@@ -4,12 +4,19 @@ import { EGIDS_CONFIG, EGIDS_ORDER, REGIONS } from '@/data/types';
 import type { EgidsLevel } from '@/data/types';
 import { defaultFilters, hasActiveFilters, type FilterState } from '@/lib/filters';
 import { FAMILIES } from '@/lib/families';
+import { SPEAKER_GROUPS, speakerGroup } from '@/lib/speakers';
 import { countDeclineCategories, type DeclineCategory } from '@/lib/stats';
 
 const TRAITS = [...new Set(LANGUAGES.flatMap((l) => l.characteristics))]
   .sort((a, b) => a.localeCompare(b))
   .map((t) => ({ value: t, count: LANGUAGES.filter((l) => l.characteristics.includes(t)).length }));
 const CAUSES = countDeclineCategories(LANGUAGES).map((c) => ({ value: c.category, count: c.count }));
+
+const SPEAKERS = SPEAKER_GROUPS.map(({ value, label }) => ({
+  value,
+  label,
+  count: LANGUAGES.filter((l) => speakerGroup(l) === value).length,
+}));
 
 interface FilterPanelProps {
   filters: FilterState;
@@ -128,6 +135,12 @@ export function FilterPanel({ filters, onChange, resultCount }: FilterPanelProps
       </div>
 
       <FilterSelect
+        label="Speakers"
+        value={filters.speakers}
+        options={SPEAKERS}
+        onChange={(speakers) => onChange({ ...filters, speakers })}
+      />
+      <FilterSelect
         label="Language family"
         value={filters.family}
         options={FAMILIES}
@@ -173,7 +186,7 @@ function FilterSelect({
 }: {
   label: string;
   value: string;
-  options: { value: string; count: number }[];
+  options: { value: string; label?: string; count: number }[];
   onChange: (value: string) => void;
 }) {
   return (
@@ -189,7 +202,7 @@ function FilterSelect({
           <option value="all">All</option>
           {options.map((o) => (
             <option key={o.value} value={o.value}>
-              {o.value} ({o.count})
+              {o.label ?? o.value} ({o.count})
             </option>
           ))}
         </select>

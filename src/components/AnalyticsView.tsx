@@ -10,7 +10,12 @@ import {
   DECLINE_CATEGORY_COLORS,
 } from '@/lib/stats';
 import type { FilterState } from '@/lib/filters';
+import { familyGroup, ISOLATE } from '@/lib/families';
+import { SPEAKER_GROUPS, speakerGroup } from '@/lib/speakers';
 import { GridLink } from './GridLink';
+
+// The longest bar stops short of the end, so the number beside it stays readable.
+const BAR_MAX = 88;
 
 interface AnalyticsViewProps {
   languages: LanguageData[];
@@ -56,6 +61,19 @@ export function AnalyticsView({ languages, filters, onOpenGrid }: AnalyticsViewP
 
   const maxHotspot = Math.max(1, ...hotspots.map((h) => h.total));
 
+  const speakerRows = SPEAKER_GROUPS.map((g) => ({
+    ...g,
+    count: languages.filter((l) => speakerGroup(l) === g.value).length,
+  }));
+  const maxSpeakerRow = Math.max(1, ...speakerRows.map((r) => r.count));
+
+  // The largest families. Isolates belong to none, so they are counted apart.
+  const isolates = languages.filter((l) => l.family === ISOLATE).length;
+  const families = [...new Set(languages.filter((l) => l.family !== ISOLATE).map(familyGroup))]
+    .map((family) => ({ family, count: languages.filter((l) => familyGroup(l) === family).length }))
+    .sort((a, b) => b.count - a.count || a.family.localeCompare(b.family));
+  const maxFamily = Math.max(1, ...families.map((f) => f.count));
+
   return (
     <div className="space-y-4">
       {/* Top stat cards */}
@@ -91,7 +109,7 @@ export function AnalyticsView({ languages, filters, onOpenGrid }: AnalyticsViewP
             {EGIDS_ORDER.map((lvl) => {
               const cfg = EGIDS_CONFIG[lvl];
               const count = byLevel[lvl];
-              const pct = (count / maxLevel) * 100;
+              const pct = (count / maxLevel) * BAR_MAX;
               return row(lvl, count, { levels: new Set([lvl]) }, `level ${lvl} languages`, (
                 <>
                   <div className="flex w-32 shrink-0 items-center gap-2">
@@ -121,12 +139,40 @@ export function AnalyticsView({ languages, filters, onOpenGrid }: AnalyticsViewP
           </div>
         </Panel>
 
+        {/* Speakers left */}
+        <Panel title="Speakers Left" subtitle="Shown languages by number of speakers, from the latest figure found">
+          <div className="space-y-3 pt-2">
+            {speakerRows.map((r) =>
+              row(r.value, r.count, { speakers: r.value }, `languages: ${r.label.toLowerCase()}`, (
+                <Bar label={r.label} count={r.count} max={maxSpeakerRow} />
+              )),
+            )}
+          </div>
+          <p className="mt-3 border-t border-ink-700/50 pt-2 text-[10px] text-slate-500">
+            Figures come from different years. Each entry names its source.
+          </p>
+        </Panel>
+
+        {/* Language families */}
+        <Panel title="Language Families" subtitle="The largest families among the shown languages">
+          <div className="space-y-3 pt-2">
+            {families.slice(0, 8).map((f) =>
+              row(f.family, f.count, { family: f.family }, `${f.family} languages`, (
+                <Bar label={f.family} count={f.count} max={maxFamily} />
+              )),
+            )}
+          </div>
+          <p className="mt-3 border-t border-ink-700/50 pt-2 text-[10px] text-slate-500">
+            {families.length} families in all. Language isolates, which have no known relatives: {isolates}.
+          </p>
+        </Panel>
+
         {/* Decline drivers */}
         <Panel title="Primary Drivers of Endangerment" subtitle="Causes confirmed for the shown entries; many have none">
           <div className="space-y-3 pt-2">
             {declineCounts.map((d) => {
               const color = DECLINE_CATEGORY_COLORS[d.category as keyof typeof DECLINE_CATEGORY_COLORS];
-              const pct = (d.count / maxDecline) * 100;
+              const pct = (d.count / maxDecline) * BAR_MAX;
               const linkable = filters.cause === 'all' || filters.cause === d.category ? d.count : 0;
               return row(d.category, linkable, { cause: d.category }, `${d.category} languages`, (
                 <>
@@ -244,6 +290,25 @@ export function AnalyticsView({ languages, filters, onOpenGrid }: AnalyticsViewP
         </Panel>
       </div>
     </div>
+  );
+}
+
+function Bar({ label, count, max }: { label: string; count: number; max: number }) {
+  return (
+    <>
+      <div className="w-40 shrink-0 truncate text-xs font-medium text-slate-300" title={label}>
+        {label}
+      </div>
+      <div className="relative h-6 flex-1 overflow-hidden rounded-md bg-ink-900/60">
+        <div
+          className="h-full origin-left rounded-md bg-orange-500/70 animate-growW"
+          style={{ width: `${(count / max) * BAR_MAX}%`, minWidth: count > 0 ? '6px' : 0 }}
+        />
+        <span className="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-xs font-semibold text-slate-200">
+          {count}
+        </span>
+      </div>
+    </>
   );
 }
 

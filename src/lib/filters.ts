@@ -2,6 +2,7 @@
 // so a filtered view can be linked to.
 import { EGIDS_ORDER, REGIONS, type EgidsLevel, type LanguageData, type Region } from '@/data/types';
 import { familyGroup } from '@/lib/families';
+import { speakerGroup } from '@/lib/speakers';
 import { DECLINE_CATEGORIES, type DeclineCategory } from '@/lib/stats';
 
 export interface FilterState {
@@ -9,6 +10,7 @@ export interface FilterState {
   region: Region | 'all';
   trait: string | 'all';
   family: string | 'all';
+  speakers: string | 'all';
   cause: DeclineCategory | 'all';
   query: string;
 }
@@ -18,6 +20,7 @@ export const defaultFilters = (): FilterState => ({
   region: 'all',
   trait: 'all',
   family: 'all',
+  speakers: 'all',
   cause: 'all',
   query: '',
 });
@@ -27,6 +30,7 @@ export const hasActiveFilters = (f: FilterState) =>
   f.region !== 'all' ||
   f.trait !== 'all' ||
   f.family !== 'all' ||
+  f.speakers !== 'all' ||
   f.cause !== 'all' ||
   f.query.trim() !== '';
 
@@ -38,6 +42,7 @@ export function applyFilters(languages: LanguageData[], f: FilterState): Languag
       (f.region === 'all' || l.region === f.region) &&
       (f.trait === 'all' || l.characteristics.includes(f.trait)) &&
       (f.family === 'all' || familyGroup(l) === f.family) &&
+      (f.speakers === 'all' || speakerGroup(l) === f.speakers) &&
       (f.cause === 'all' || l.reasonsForDecline.some((r) => r.category === f.cause)) &&
       (!q || `${l.name} ${l.autonym} ${l.country} ${l.family}`.toLowerCase().includes(q)),
   );
@@ -51,6 +56,7 @@ export function searchFromFilters(f: FilterState): string {
   if (f.region !== 'all') p.set('region', f.region);
   if (f.trait !== 'all') p.set('trait', f.trait);
   if (f.family !== 'all') p.set('family', f.family);
+  if (f.speakers !== 'all') p.set('speakers', f.speakers);
   if (f.cause !== 'all') p.set('cause', f.cause);
   const s = p.toString();
   return s ? `?${s}` : '';
@@ -64,6 +70,7 @@ export function filtersFromSearch(search: string): FilterState {
     region: REGIONS.find((r) => r === p.get('region')) ?? 'all',
     trait: p.get('trait') ?? 'all',
     family: p.get('family') ?? 'all',
+    speakers: p.get('speakers') ?? 'all',
     cause: DECLINE_CATEGORIES.find((c) => c === p.get('cause')) ?? 'all',
     query: '',
   };
