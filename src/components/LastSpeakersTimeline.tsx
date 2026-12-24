@@ -13,7 +13,7 @@ interface TimelineProps {
 
 /** When the languages that have fallen silent lost their last speaker. */
 export function LastSpeakersTimeline({ languages, onSelect }: TimelineProps) {
-  const silent = languages.filter((l) => (l.egidsLevel === '9' || l.egidsLevel === '10') && !l.speakerCount);
+  const silent = languages.filter((l) => !l.short && (l.egidsLevel === '9' || l.egidsLevel === '10') && !l.speakerCount);
   const dated = silent
     .filter((l) => l.lastSpeaker?.year !== undefined)
     .sort((a, b) => a.lastSpeaker!.year! - b.lastSpeaker!.year!);
@@ -48,7 +48,7 @@ export function LastSpeakersTimeline({ languages, onSelect }: TimelineProps) {
   );
 
   if (silent.length === 0) {
-    return <p className="pt-2 text-xs text-slate-500">None of the shown languages has fallen silent.</p>;
+    return <p className="pt-2 text-xs text-slate-500">No shown full entry is for a language that has fallen silent.</p>;
   }
 
   return (

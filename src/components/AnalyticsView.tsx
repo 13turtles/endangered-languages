@@ -44,8 +44,11 @@ export function AnalyticsView({ languages, filters, onOpenGrid, onSelect }: Anal
       </div>
     );
 
+  // Short entries have no speaker figure or causes, so those charts count full entries only.
+  const full = useMemo(() => languages.filter((l) => !l.short), [languages]);
+
   const byLevel = useMemo(() => countByLevel(languages), [languages]);
-  const declineCounts = useMemo(() => countDeclineCategories(languages), [languages]);
+  const declineCounts = useMemo(() => countDeclineCategories(full), [full]);
   const speakers = useMemo(() => totalSpeakers(languages), [languages]);
 
   const maxLevel = Math.max(1, ...EGIDS_ORDER.map((l) => byLevel[l]));
@@ -63,9 +66,14 @@ export function AnalyticsView({ languages, filters, onOpenGrid, onSelect }: Anal
 
   const maxHotspot = Math.max(1, ...hotspots.map((h) => h.total));
 
+  const maxCell = Math.max(
+    1,
+    ...REGIONS.flatMap((r) => EGIDS_ORDER.map((lvl) => languages.filter((l) => l.region === r && l.egidsLevel === lvl).length)),
+  );
+
   const speakerRows = SPEAKER_GROUPS.map((g) => ({
     ...g,
-    count: languages.filter((l) => speakerGroup(l) === g.value).length,
+    count: full.filter((l) => speakerGroup(l) === g.value).length,
   }));
   const maxSpeakerRow = Math.max(1, ...speakerRows.map((r) => r.count));
 
@@ -142,10 +150,10 @@ export function AnalyticsView({ languages, filters, onOpenGrid, onSelect }: Anal
         </Panel>
 
         {/* Speakers left */}
-        <Panel title="Speakers Left" subtitle="Shown languages by number of speakers, from the latest figure found">
+        <Panel title="Speakers Left" subtitle="Shown full entries by number of speakers, from the latest figure found">
           <div className="space-y-3 pt-2">
             {speakerRows.map((r) =>
-              row(r.value, r.count, { speakers: r.value }, `languages: ${r.label.toLowerCase()}`, (
+              row(r.value, r.count, { speakers: r.value, entry: 'full' }, `languages: ${r.label.toLowerCase()}`, (
                 <Bar label={r.label} count={r.count} max={maxSpeakerRow} />
               )),
             )}
@@ -170,7 +178,7 @@ export function AnalyticsView({ languages, filters, onOpenGrid, onSelect }: Anal
         </Panel>
 
         {/* Decline drivers */}
-        <Panel title="Primary Drivers of Endangerment" subtitle="Causes confirmed for the shown entries; many have none">
+        <Panel title="Primary Drivers of Endangerment" subtitle="Causes confirmed for the shown full entries; many have none">
           <div className="space-y-3 pt-2">
             {declineCounts.map((d) => {
               const color = DECLINE_CATEGORY_COLORS[d.category as keyof typeof DECLINE_CATEGORY_COLORS];
@@ -269,7 +277,7 @@ export function AnalyticsView({ languages, filters, onOpenGrid, onSelect }: Anal
                       </td>
                       {EGIDS_ORDER.map((lvl) => {
                         const count = inRegion.filter((l) => l.egidsLevel === lvl).length;
-                        const intensity = count === 0 ? 0 : Math.min(1, count / 4);
+                        const intensity = count === 0 ? 0 : Math.min(1, count / maxCell);
                         return (
                           <td key={lvl} className="p-1.5">
                             <div

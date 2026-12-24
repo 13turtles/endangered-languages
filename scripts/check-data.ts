@@ -42,6 +42,8 @@ for (const l of LANGUAGES) {
   if (EGIDS_CONFIG[l.egidsLevel].label !== l.egidsLabel) {
     problem(`level ${l.egidsLevel} is not labelled "${l.egidsLabel}"`);
   }
+  if (l.short && (l.summary || l.speakerCount !== null)) problem('is a short entry with researched fields');
+  if (!l.short && !l.summary) problem('has no summary');
   if (l.speakerCount !== null && !l.speakerSource) problem('has a speaker figure without a source');
   const last = l.lastSpeaker;
   if (last) {

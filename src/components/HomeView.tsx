@@ -1,5 +1,7 @@
 import { Map, Globe2, BarChart3, ExternalLink, ArrowRight, Lightbulb, BookOpen, Shuffle } from 'lucide-react';
 import { EGIDS_CONFIG, EGIDS_ORDER, LAST_CHECKED } from '@/data/types';
+import { LANGUAGES } from '@/data/languages';
+import { SHORTFALL } from '@/data/short-languages';
 import type { ViewMode } from '@/components/Header';
 import { pathFor, rootPath } from '@/lib/routes';
 import { SpeechBubbles } from '@/components/SpeechBubbles';
@@ -13,6 +15,8 @@ const CARDS = [
   { view: 'facts', title: 'Did you know?', text: 'Titbits: two vowels, clay tablets and a rock band.', icon: Lightbulb },
   { view: 'glossary', title: 'Glossary', text: 'Ergative what? The terms in plain words.', icon: BookOpen },
 ] as const;
+
+const FULL_COUNT = LANGUAGES.filter((l) => !l.short).length;
 
 interface HomeViewProps {
   count: number;
@@ -29,8 +33,8 @@ export function HomeView({ count, onNavigate, onSurprise }: HomeViewProps) {
             Some words are on their last legs. Come meet them.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-300">
-            {count} languages that are threatened, fading, asleep or gone: who speaks them, what happened,
-            and who is bringing them back.
+            {count} languages that are threatened, fading, asleep or gone: where they are from, and for
+            many of them who speaks them, what happened and who is bringing them back.
           </p>
           <button
             onClick={onSurprise}
@@ -105,6 +109,14 @@ export function HomeView({ count, onNavigate, onSurprise }: HomeViewProps) {
             <strong className="text-slate-100">6b through 10</strong>, languages that are
             threatened, shifting, moribund, nearly extinct, dormant, or fully extinct.
           </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            <strong className="text-slate-100">It is a selection, not a complete list.</strong> Glottolog
+            5.4 rates about 5,000 languages as threatened or worse. The atlas has {count} entries, nearly
+            all from that group: {FULL_COUNT} full entries, researched one by one, and {count - FULL_COUNT} short
+            ones, generated from Glottolog and the Catalogue of Endangered Languages (ELCat) where both
+            give the same level. The aim is to cover 30% of each world area and endangerment level
+            {SHORTFALL > 0 && `; under this rule ${SHORTFALL} languages are still missing from that`}.
+          </p>
 
           {/* Level table */}
           <div className="mt-4 space-y-2">
@@ -151,11 +163,12 @@ export function HomeView({ count, onNavigate, onSurprise }: HomeViewProps) {
             <a className="underline hover:text-slate-200" href="https://grambank.clld.org" target="_blank" rel="noopener noreferrer">Grambank</a> or{' '}
             <a className="underline hover:text-slate-200" href="https://phoible.org" target="_blank" rel="noopener noreferrer">PHOIBLE</a>{' '}
             (all CC BY 4.0) or the linked Wikipedia article supports them.
-            Summaries, causes of decline and revitalisation notes were checked against the{' '}
+            Short entries take their name, level, family, country and map position from Glottolog, with no
+            text or speaker figure. In full entries, summaries, causes of decline and revitalisation notes were checked against the{' '}
             <a className="underline hover:text-slate-200" href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a>{' '}
             article linked on each entry, and what it did not support was cut or rewritten (
             <a className="underline hover:text-slate-200" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>). An entry with no cause or revitalisation note means none was confirmed, not that none exists.
-            Native names, language families, countries and map positions have not been checked.
+            Native names, countries and map positions have not been checked.
             For authoritative figures see{' '}
             <a className="underline hover:text-slate-200" href="https://www.ethnologue.com" target="_blank" rel="noopener noreferrer">Ethnologue</a>{' '}
             and the{' '}

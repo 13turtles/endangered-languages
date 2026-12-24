@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { LANGUAGES } from '@/data/languages';
 import { HOME_TITLE, PAGES, languageFromUrl, languageHref, languageTitle, pathFor, viewFromPath } from '@/lib/routes';
 import { applyFilters, filtersFromSearch, searchFromFilters, type FilterState } from '@/lib/filters';
@@ -40,7 +40,8 @@ const readUrl = () => {
   };
 };
 
-const randomLanguage = () => LANGUAGES[Math.floor(Math.random() * LANGUAGES.length)];
+const FULL = LANGUAGES.filter((l) => !l.short);
+const randomLanguage = () => FULL[Math.floor(Math.random() * FULL.length)];
 
 function App() {
   const [view, setViewState] = useState<ViewMode>(() => readUrl().view);
@@ -100,6 +101,8 @@ function App() {
   const openGrid = (next: FilterState) => setView('list', next);
 
   const filtered = useMemo(() => applyFilters(LANGUAGES, filters), [filters]);
+  // The grid is slow to redraw with every entry in it, so typing in the search box does not wait for it.
+  const gridLanguages = useDeferredValue(filtered);
 
   return (
     <div className={`flex h-screen flex-col bg-ink-900 text-slate-200 ${theme === 'dark' ? 'theme-dark' : ''}`}>
@@ -166,7 +169,7 @@ function App() {
           )}
           {view === 'list' && (
             <div className="relative h-full overflow-y-auto pr-1">
-              <ListView languages={filtered} onSelect={setSelected} />
+              <ListView languages={gridLanguages} onSelect={setSelected} />
             </div>
           )}
           {view === 'analytics' && (

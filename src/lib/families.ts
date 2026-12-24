@@ -15,6 +15,6 @@ export function relatedTo(language: LanguageData): LanguageData[] {
   if (language.family === ISOLATE) return [];
   const branch = (l: LanguageData) => (l.family === language.family ? 0 : 1);
   return LANGUAGES.filter((l) => l.id !== language.id && familyGroup(l) === familyGroup(language)).sort(
-    (a, b) => branch(a) - branch(b) || a.name.localeCompare(b.name),
+    (a, b) => Number(!!a.short) - Number(!!b.short) || branch(a) - branch(b) || a.name.localeCompare(b.name),
   );
 }

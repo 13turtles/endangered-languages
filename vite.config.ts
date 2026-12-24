@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 import { LANGUAGES } from './src/data/languages.ts';
-import { HOME_DESCRIPTION, HOME_TITLE, PAGES, languageSlug, languageTitle } from './src/lib/routes.ts';
+import { HOME_DESCRIPTION, HOME_TITLE, PAGES, languageDescription, languageSlug, languageTitle } from './src/lib/routes.ts';
 
 // Public site URL (no trailing slash), used for absolute og:image / og:url tags.
 // Set by the GitHub Pages workflow; empty for local builds.
@@ -60,7 +60,7 @@ const viewPages = (): Plugin => ({
         slugs.add(slug);
         const url = `${siteUrl}/${slug}/`;
         const title = escapeHtml(languageTitle(language));
-        const description = escapeHtml(language.summary);
+        const description = escapeHtml(languageDescription(language));
         let html = String(index.source);
         // Function replacements, so a "$" in the text is not read as a pattern.
         const swap = (from: string | RegExp, to: string) => {
@@ -69,7 +69,7 @@ const viewPages = (): Plugin => ({
           }
           html = typeof from === 'string' ? html.replaceAll(from, () => to) : html.replace(from, () => to);
         };
-        const data = { '@context': 'https://schema.org', '@type': 'WebPage', name: languageTitle(language), url, inLanguage: 'en', description: language.summary };
+        const data = { '@context': 'https://schema.org', '@type': 'WebPage', name: languageTitle(language), url, inLanguage: 'en', description: languageDescription(language) };
         swap('="./assets/', '="../../assets/');
         swap(
           /<div id="root">[\s\S]*?<\/div>/,
@@ -83,6 +83,8 @@ const viewPages = (): Plugin => ({
         swap(/(?<=<script type="application\/ld\+json">)[\s\S]*?(?=<\/script>)/, JSON.stringify(data).replace(/</g, '\\u003c'));
         swap(HOME_TITLE, title);
         swap(HOME_DESCRIPTION, description);
+        // Too thin to be worth a search result: kept out of search engines and the sitemap.
+        if (language.short) swap('<title>', '<meta name="robots" content="noindex" />\n    <title>');
         swap(`rel="canonical" href="${siteUrl}/"`, `rel="canonical" href="${url}"`);
         swap(`property="og:url" content="${siteUrl}/"`, `property="og:url" content="${url}"`);
         this.emitFile({ type: 'asset', fileName: `${slug}/index.html`, source: html });
@@ -117,7 +119,7 @@ export default defineConfig({
         const paths = [
           '/',
           ...Object.values(PAGES).map((p) => `/${p.slug}/`),
-          ...LANGUAGES.map((l) => `/language/${languageSlug(l)}/`),
+          ...LANGUAGES.filter((l) => !l.short).map((l) => `/language/${languageSlug(l)}/`),
         ];
         const urls = paths.map((p) => `<url><loc>${siteUrl}${p}</loc></url>`).join('');
         this.emitFile({

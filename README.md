@@ -61,11 +61,31 @@ for updates (`.github/dependabot.yml`).
 
 ## Data
 
+**Coverage: a selection, not a complete list.** Glottolog 5.4 rates about 5,000 languages from threatened
+to extinct. The aim is to cover 30% of each world area and endangerment level. There are two kinds of entry:
+
+- **Full entries** are written by hand, in [`src/data/languages.ts`](src/data/languages.ts).
+- **Short entries** are generated into `src/data/short-languages.ts` (do not edit it) where Glottolog and
+  ELCat give the same level. They hold name, level, family, country and map position only. Where too few
+  languages pass that rule, the 30% aim is not reached.
+
+To regenerate, pass the folders of the two CLDF downloads, then update the Glottolog reference:
+
+```bash
+npm run generate:short -- <glottolog cldf> <elcat cldf>
+```
+
+```bash
+npm run update:glottolog -- <glottolog cldf> 5.4
+```
+
+The order in which languages are picked comes from `scripts/wikipedia-editions.json` (Wikidata, CC0).
+
 **Aim: only show what can be verified.** Every statement should be traceable to a published source;
 what cannot be should be removed or shown as unknown.
 
 **The data is not there yet: it is partly unverified.** Each entry lists its sources, what has not been
-checked and the date of the last check (`LAST_CHECKED` in `src/data/types.ts`). Entries live in
+checked and the date of the last check (`LAST_CHECKED` in `src/data/types.ts`). Full entries live in
 [`src/data/languages.ts`](src/data/languages.ts) (see `src/data/types.ts` for the schema).
 Speaker counts, levels, coordinates and descriptions may be wrong. Most language codes
 were corrected against Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026,
