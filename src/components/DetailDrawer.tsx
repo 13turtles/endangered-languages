@@ -7,9 +7,10 @@ import {
   Info,
   Sparkles,
   ScrollText,
+  BookCheck,
 } from 'lucide-react';
 import type { LanguageData } from '@/data/types';
-import { EGIDS_CONFIG } from '@/data/types';
+import { EGIDS_CONFIG, LAST_CHECKED } from '@/data/types';
 import { formatSpeakers, DECLINE_CATEGORY_COLORS } from '@/lib/stats';
 import { EgidsBadge } from './EgidsBadge';
 
@@ -103,23 +104,6 @@ export function DetailDrawer({ language, onClose }: DetailDrawerProps) {
               {formatSpeakers(language.speakerCount)}
             </span>
           </div>
-
-          <div className="mt-2 text-[11px] text-slate-500">
-            Speaker figure: {language.speakerSource ?? 'unverified'}
-          </div>
-
-          {language.wikipedia && (
-            <div className="mt-2 text-[11px] text-slate-500">
-              <a className="underline hover:text-slate-300" href={language.wikipedia} target="_blank" rel="noopener noreferrer">
-                Compare with Wikipedia
-              </a>{' '}
-              (text checked against it; not every claim is confirmed)
-            </div>
-          )}
-
-          <div className="mt-2 font-mono text-[10px] text-slate-600">
-            glottocode: {language.glottocode}
-          </div>
         </div>
 
         <div className="h-px w-full bg-ink-700/70" />
@@ -194,6 +178,60 @@ export function DetailDrawer({ language, onClose }: DetailDrawerProps) {
               </div>
             </section>
           )}
+
+          {/* Sources */}
+          <section className="mt-5 border-t border-ink-700/70 pt-4">
+            <h3 className="mb-2.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <BookCheck className="h-3.5 w-3.5" />
+              Sources
+            </h3>
+            <dl className="space-y-2 text-xs leading-relaxed text-slate-400">
+              <div>
+                <dt className="font-semibold text-slate-300">Endangerment level</dt>
+                <dd>
+                  {language.levelSource}
+                  {language.levelSource.includes('Glottolog') && (
+                    <>
+                      {' · '}
+                      <a className="underline hover:text-slate-200" href={`https://glottolog.org/resource/languoid/id/${language.glottocode}`} target="_blank" rel="noopener noreferrer">
+                        Glottolog entry
+                      </a>
+                    </>
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-slate-300">Speaker figure</dt>
+                <dd>{language.speakerSource ?? 'no reliable source found'}</dd>
+              </div>
+              {language.wikipedia && (
+                <div>
+                  <dt className="font-semibold text-slate-300">Text</dt>
+                  <dd>
+                    Checked against{' '}
+                    <a className="underline hover:text-slate-200" href={language.wikipedia} target="_blank" rel="noopener noreferrer">
+                      Wikipedia
+                    </a>{' '}
+                    (CC BY-SA 4.0); not every claim is confirmed.
+                  </dd>
+                </div>
+              )}
+              {language.characteristics.length > 0 && (
+                <div>
+                  <dt className="font-semibold text-slate-300">Characteristics</dt>
+                  <dd>Supported by Glottolog, WALS, Grambank, PHOIBLE or the Wikipedia article.</dd>
+                </div>
+              )}
+              <div>
+                <dt className="font-semibold text-slate-300">Not checked</dt>
+                <dd>Native name, language family, country and map position.</dd>
+              </div>
+            </dl>
+            <p className="mt-3 text-[11px] text-slate-500">
+              Last checked {LAST_CHECKED}.{' '}
+              <span className="font-mono text-[10px]">glottocode: {language.glottocode}</span>
+            </p>
+          </section>
         </div>
 
         {/* Footer */}

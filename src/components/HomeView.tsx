@@ -1,5 +1,5 @@
 import { Map, Globe2, BarChart3, ExternalLink, ArrowRight } from 'lucide-react';
-import { EGIDS_CONFIG, EGIDS_ORDER } from '@/data/types';
+import { EGIDS_CONFIG, EGIDS_ORDER, LAST_CHECKED } from '@/data/types';
 import type { ViewMode } from '@/components/Header';
 import { pathFor, rootPath } from '@/lib/routes';
 import { SpeechBubbles } from '@/components/SpeechBubbles';
@@ -53,8 +53,9 @@ export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v:
 
       <section className="mt-8 rounded-2xl border border-orange-500/40 bg-orange-500/10 p-4">
         <p className="text-sm leading-relaxed text-slate-200">
-          <strong>Put together on a best-effort basis.</strong> Spotted a mistake, or see something
-          differently?{' '}
+          <strong>Put together on a best-effort basis.</strong> The aim is to show only what can be
+          traced to a published source. Each entry lists its sources and what has not been checked
+          (last checked {LAST_CHECKED}). Spotted a mistake, or see something differently?{' '}
           <a className="underline" href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">
             Open an issue on GitHub
           </a>
@@ -122,24 +123,24 @@ export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v:
           {/* Data & sources */}
           <h3 className="mt-6 font-serif text-base font-semibold text-slate-100">Data &amp; sources</h3>
           <p className="mt-2 text-xs leading-relaxed text-slate-400">
-            <strong className="text-slate-200">This data is unverified.</strong>{' '}
+            <strong className="text-slate-200">This data is not fully verified.</strong>{' '}
             Speaker counts, EGIDS levels, coordinates and descriptions may be wrong; please do not
-            cite them. Most language codes were corrected against{' '}
+            cite them. Most language codes were corrected against, and most endangerment levels are taken from,{' '}
             <a className="underline hover:text-slate-200" href="https://glottolog.org" target="_blank" rel="noopener noreferrer">Glottolog 5.4</a>{' '}
             (Hammarstr&ouml;m et al.,{' '}
             <a className="underline hover:text-slate-200" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>;
-            codes adopted, other fields not taken from it). Speaker figures marked &ldquo;ELCat&rdquo; come from the{' '}
+            its endangerment status is mapped onto the EGIDS levels; each entry names the source of its level or says it is not confirmed). Each speaker figure names its source on the entry, and shows as unknown where none was found. Those marked &ldquo;ELCat&rdquo; come from the{' '}
             <a className="underline hover:text-slate-200" href="https://zenodo.org/records/10794044" target="_blank" rel="noopener noreferrer">Catalogue of Endangered Languages</a>{' '}
-            (v2024, CC BY 4.0; a range is stored as its midpoint). Characteristic tags contradicted by{' '}
+            (v2024, CC BY 4.0; a range is stored as its midpoint). Characteristic tags are shown only where Glottolog,{' '}
             <a className="underline hover:text-slate-200" href="https://wals.info" target="_blank" rel="noopener noreferrer">WALS</a>,{' '}
             <a className="underline hover:text-slate-200" href="https://grambank.clld.org" target="_blank" rel="noopener noreferrer">Grambank</a> or{' '}
             <a className="underline hover:text-slate-200" href="https://phoible.org" target="_blank" rel="noopener noreferrer">PHOIBLE</a>{' '}
-            (all CC BY 4.0) were removed; the remaining tags are not all confirmed.
-            Entry text was compared with the{' '}
+            (all CC BY 4.0) or the linked Wikipedia article supports them.
+            Summaries, causes of decline and revitalisation notes were checked against the{' '}
             <a className="underline hover:text-slate-200" href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a>{' '}
-            article linked on each entry and partly rewritten from it (
-            <a className="underline hover:text-slate-200" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>);
-            claims the article does not cover remain unchecked.
+            article linked on each entry, and what it did not support was cut or rewritten (
+            <a className="underline hover:text-slate-200" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>). An entry with no cause or revitalisation note means none was confirmed, not that none exists.
+            Native names, language families, countries and map positions have not been checked.
             For authoritative figures see{' '}
             <a className="underline hover:text-slate-200" href="https://www.ethnologue.com" target="_blank" rel="noopener noreferrer">Ethnologue</a>{' '}
             and the{' '}

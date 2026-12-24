@@ -19,6 +19,9 @@ export type EgidsLabel =
   | 'Dormant'
   | 'Extinct';
 
+/** Date of the latest check of entry data against its sources. */
+export const LAST_CHECKED = '24 December 2026';
+
 export type Region = 'Africa' | 'Americas' | 'Asia' | 'Europe' | 'Oceania';
 
 export interface LanguageData {
@@ -28,8 +31,11 @@ export interface LanguageData {
   glottocode: string;
   egidsLevel: EgidsLevel;
   egidsLabel: EgidsLabel;
-  speakerCount: number;
-  /** Where speakerCount comes from, with year. Absent means unverified. */
+  /** Where egidsLevel comes from, or why it is not confirmed. */
+  levelSource: string;
+  /** null when no source gives a usable figure. */
+  speakerCount: number | null;
+  /** Where speakerCount comes from, with year. Absent only when the count is unknown. */
   speakerSource?: string;
   /** Article the text was compared with; not every claim is confirmed by it. */
   wikipedia?: string;

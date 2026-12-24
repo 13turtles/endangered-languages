@@ -12,9 +12,9 @@ interface MapViewProps {
   selectedId: string | null;
 }
 
-function markerRadius(speakers: number, zoom: number): number {
+function markerRadius(speakers: number | null, zoom: number): number {
   const base =
-    speakers === 0 ? 5 : speakers < 100 ? 6 : speakers < 1000 ? 7 : speakers < 10000 ? 8 : speakers < 100000 ? 10 : 12;
+    speakers === null || speakers === 0 ? 5 : speakers < 100 ? 6 : speakers < 1000 ? 7 : speakers < 10000 ? 8 : speakers < 100000 ? 10 : 12;
   // Smaller at world view so neighbouring languages stay distinguishable.
   return zoom <= 2 ? base * 0.75 : zoom <= 4 ? base : base * 1.25;
 }
@@ -57,7 +57,7 @@ export function MapView({ languages, onSelect, selectedId }: MapViewProps) {
 
   // Largest first, so small circles are drawn on top and stay clickable.
   const markers = useMemo(
-    () => [...languages].sort((a, b) => b.speakerCount - a.speakerCount),
+    () => [...languages].sort((a, b) => (b.speakerCount ?? 0) - (a.speakerCount ?? 0)),
     [languages],
   );
 
