@@ -96,7 +96,7 @@ export function Header({
           <div className="hidden h-4 w-px bg-ink-600 sm:block" />
           <div className="flex items-center gap-1.5">
             <span className="font-mono text-base font-semibold text-slate-100">{formatCompact(speakers)}</span>
-            <span className="text-slate-400">remaining speakers</span>
+            <span className="text-slate-400">speakers, where known</span>
           </div>
           <div className="hidden h-4 w-px bg-ink-600 sm:block" />
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

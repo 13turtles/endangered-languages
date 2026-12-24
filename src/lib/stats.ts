@@ -1,7 +1,8 @@
 import { EGIDS_ORDER, type EgidsLevel } from '@/data/types';
 import type { LanguageData } from '@/data/types';
 
-export function formatSpeakers(count: number): string {
+export function formatSpeakers(count: number | null): string {
+  if (count === null) return 'Speakers unknown';
   if (count === 0) return 'No speakers';
   if (count < 100) return `~${count} speakers`;
   if (count < 1000) return `${count} speakers`;
@@ -17,7 +18,7 @@ export function countByLevel(languages: LanguageData[]): Record<EgidsLevel, numb
 }
 
 export function totalSpeakers(languages: LanguageData[]): number {
-  return languages.reduce((sum, l) => sum + l.speakerCount, 0);
+  return languages.reduce((sum, l) => sum + (l.speakerCount ?? 0), 0);
 }
 
 export function formatCompact(n: number): string {

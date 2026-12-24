@@ -7,30 +7,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'アイヌ・イタㇰ',
     glottocode: 'ainu1240',
     wikipedia: "https://en.wikipedia.org/wiki/Ainu_language",
-    egidsLevel: '8b',
-    egidsLabel: 'Nearly Extinct',
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 2,
+    speakerSource: "Wikipedia: two native speakers (2008)",
     region: 'Asia',
     country: 'Japan',
     coordinates: [42.56, 141.12],
     family: 'Language Isolate',
-    characteristics: ['Polysynthetic', 'Incorporating nouns', 'Vowel harmony', 'No grammatical gender'],
+    characteristics: ['Polysynthetic', 'Incorporating nouns', 'No grammatical gender'],
     summary:
       "Ainu (here Hokkaido Ainu) is the language of the Ainu people of northern Japan. By 2008 only two elderly native speakers remained, and it now survives mainly as a heritage language with some semi-speakers.",
     reasonsForDecline: [
       {
         category: 'Forced Assimilation',
-        description:
-          'The Meiji government (1868–) enacted the Former Aborigines Protection Act, expropriating Ainu land and mandating Japanese-language schooling for Ainu children.',
-      },
-      {
-        category: 'Economic Displacement',
-        description:
-          'State-sponsored Japanese migration to Hokkaido reduced Ainu communities to a small minority, marginalizing the language in daily and economic life.',
+        description: "Assimilation policies exploited Ainu land and placed Ainu children in schools where they learned only Japanese.",
       },
     ],
     revitalizationEfforts:
-      'The 2019 Ainu Act recognized the Ainu as an Indigenous people. Hokkaido University hosts a language archive, and immersion radio programs and a small number of community classes operate in Hokkaido.',
+      "The Japanese government officially recognised the Ainu as an Indigenous people in 2019, and classes in some areas teach Ainu to small numbers of young people.",
   },
   {
     id: 'livonian',
@@ -40,28 +36,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Livonian_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last traditional native speaker died 2013 (newer speakers not counted)",
     region: 'Europe',
     country: 'Latvia',
     coordinates: [57.5, 22.0],
     family: 'Uralic — Finnic',
-    characteristics: ['Stød-like creaky tone', 'Agglutinative', 'Lack of grammatical gender'],
+    characteristics: ['Stød-like creaky tone', 'No grammatical gender'],
     summary:
       "Livonian is a Finnic language of the Livonian Coast in Latvia. Its last known native speaker of the older generation died in 2013. Revival is under way, and a child born in 2020 is reported to be a native speaker.",
     reasonsForDecline: [
       {
         category: 'War & Conflict',
-        description:
-          'World War I and II devastated the Livonian Coast; Soviet occupation of coastal villages forced evacuation and prevented return.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Soviet-era education and Russification policies eliminated Livonian as a medium of instruction; Latvian became the only language of public life.',
+        description: "The Livonian Coast became a restricted border zone under tight Soviet supervision.",
       },
     ],
     revitalizationEfforts:
-      'The Livonian Institute at the University of Latvia maintains a digital archive and teaches Livonian. Annual summer immersion camps and an online Livonian community support new learners.',
+      "The Livonian Institute at the University of Latvia, established in 2018, promotes research on the language and provides a Livonian-Latvian-Estonian dictionary.",
   },
   {
     id: 'navajo',
@@ -71,28 +63,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Navajo_language",
     egidsLevel: '6b',
     egidsLabel: 'Threatened',
+    levelSource: "not confirmed; Glottolog 5.4 rates it not endangered",
     speakerCount: 170000,
+    speakerSource: "Wikipedia: almost 170,000 speaking it at home (2011)",
     region: 'Americas',
     country: 'United States',
     coordinates: [35.3, -109.4],
     family: 'Na-Dené — Athabaskan',
-    characteristics: ['Polysynthetic', 'Classifier verb stems', 'Tone system (high/low)', 'Evidentiality'],
+    characteristics: ['Polysynthetic', 'Classifier verb stems', 'Tone system', 'Evidentiality'],
     summary:
-      'Navajo is the most widely spoken Indigenous language north of the US–Mexico border, with a sizable community on the Navajo Nation. Although still learned by children in some areas, intergenerational transmission is weakening.',
+      "Navajo is the most widely spoken Indigenous language north of the US–Mexico border. It has struggled to keep a healthy speaker base, a problem eased to some extent by education programmes on the Navajo Nation.",
     reasonsForDecline: [
       {
         category: 'Forced Assimilation',
-        description:
-          'From the 1860s through the 1970s, federal and missionary boarding schools punished Native children for speaking their languages, severing transmission for many families.',
-      },
-      {
-        category: 'Global Dominance',
-        description:
-          'English-language media, employment, and schooling increasingly dominate daily life on and off the reservation.',
+        description: "Boarding schools, often run by religious missionary groups, and federal measures of the 1950s led to pervasive use of English in Navajo children's schooling.",
       },
     ],
     revitalizationEfforts:
-      'The Navajo Nation operates Diné-language immersion schools and a language standards program. The language is used in tribal government and there is a growing body of digital learning materials.',
+      "The Navajo Nation operates Tséhootsooí Diné Bi'ólta', a Navajo immersion school in Fort Defiance, and other immersion programmes have appeared across the Nation.",
   },
   {
     id: 'yuchi',
@@ -102,25 +90,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Yuchi_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Wikipedia: no speakers recorded",
     speakerCount: 0,
     speakerSource: "Wikipedia: last fluent elder died in 2021",
     region: 'Americas',
     country: 'United States',
     coordinates: [36.2, -96.0],
     family: 'Language Isolate',
-    characteristics: ['Language Isolate', 'Polysynthetic', 'Gendered speech registers'],
+    characteristics: ['Language Isolate', 'Gendered speech registers'],
     summary:
       "Yuchi is a language isolate once spoken in what is now the southeastern United States and now associated with Oklahoma. Maxine Wildcat Barnett, the last tribal elder to speak it fluently, died in 2021.",
     reasonsForDecline: [
       {
         category: 'Forced Assimilation',
-        description:
-          'The Trail of Tears (1830s) forcibly removed the Yuchi from their homeland to Indian Territory, fragmenting the speech community.',
+        description: "In the 1830s Yuchi speakers were forcibly relocated to Indian Territory along with the Muscogee.",
       },
       {
         category: 'Forced Assimilation',
-        description:
-          'Federal boarding schools punished Yuchi children for speaking their language, breaking intergenerational transmission.',
+        description: "Through assimilation into Muscogee- and English-speaking culture, only a few elderly speakers were left by the 21st century.",
       },
     ],
     revitalizationEfforts:
@@ -132,30 +119,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Dinjii Zhuh Kʼąą',
     glottocode: 'gwic1235',
     wikipedia: "https://en.wikipedia.org/wiki/Gwich%CA%BCin_language",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
-    speakerCount: 950,
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 560,
+    speakerSource: "Wikipedia: about 260 in Canada and 300 in Alaska (year not given)",
     region: 'Americas',
     country: 'Canada',
     coordinates: [67.0, -135.0],
     family: 'Na-Dené — Athabaskan',
-    characteristics: ['Tone system', 'Agglutinative', 'Classifier verb stems', 'Evidentiality'],
+    characteristics: ['Tone system', 'Classifier verb stems', 'Evidentiality'],
     summary:
-      "Gwich'in is a Dene language of the northern Yukon, Northwest Territories, and interior Alaska. Children are increasingly raised in English, though a core of fluent elders and adult learners remains.",
+      "Gwich'in is an Athabaskan language of Gwich'in communities in the Northwest Territories, Yukon and Alaska.",
     reasonsForDecline: [
       {
         category: 'Forced Assimilation',
-        description:
-          'Residential schools run by churches and the Canadian government removed children from families and punished Indigenous languages for over a century.',
-      },
-      {
-        category: 'Global Dominance',
-        description:
-          'English-language radio, television, and wage labor have become dominant in northern communities.',
+        description: "Indigenous children were taken from their families to dedicated schools and were often punished for speaking their own languages.",
       },
     ],
     revitalizationEfforts:
-      "The Gwich'in Tribal Council operates language programs and a digital archive, and the language is documented in a comprehensive dictionary and online learning portal.",
+      "Gwich'in is an official language of the Northwest Territories and a recognised language in Alaska, and projects work to document it and to train younger speakers.",
   },
   {
     id: 'etruscan',
@@ -165,24 +148,20 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Etruscan_language",
     egidsLevel: '10',
     egidsLabel: 'Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: died out by the 1st century AD",
     region: 'Europe',
     country: 'Italy',
     coordinates: [42.8, 11.5],
     family: 'Tyrsenian',
-    characteristics: ['Language Isolate (family)', 'Agglutinative', 'Right-to-left script'],
+    characteristics: ['Language Isolate', 'Agglutinative', 'Right-to-left script'],
     summary:
-      'Etruscan was the language of the Etruscan civilization in pre-Roman Italy. It was gradually replaced by Latin and disappeared as a spoken language by the 1st century AD.',
+      "Etruscan was the language of the Etruscan civilization in ancient Italy. It influenced Latin, was eventually displaced by it, and survived in at least one place into the 1st century AD.",
     reasonsForDecline: [
       {
-        category: 'Colonial Policy',
-        description:
-          'Roman political expansion and the extension of Roman citizenship (90–88 BC) integrated Etruscan cities into the Latin-speaking Roman state.',
-      },
-      {
         category: 'Global Dominance',
-        description:
-          'Latin became the language of administration, trade, and prestige across the expanding Roman world, displacing local languages.',
+        description: "Latin eventually displaced Etruscan; Latin inscriptions coexisted with Etruscan ones for centuries.",
       },
     ],
   },
@@ -192,31 +171,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Li Buru',
     glottocode: 'buru1303',
     wikipedia: "https://en.wikipedia.org/wiki/Buru_language",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 45000,
     speakerSource: "Wikipedia: about 45,000 (1991)",
     region: 'Asia',
     country: 'Indonesia',
     coordinates: [-3.5, 126.5],
     family: 'Austronesian — Malayo-Polynesian',
-    characteristics: ['Austronesian alignment', 'Aglutinative', 'Reduplication', 'No grammatical gender'],
+    characteristics: ['No grammatical gender'],
     summary:
-      'Buru is an Austronesian language of Buru Island in Maluku. While still spoken in rural communities, younger generations increasingly shift to Indonesian in schooling and public life.',
-    reasonsForDecline: [
-      {
-        category: 'Economic Displacement',
-        description:
-          'Indonesian is the sole medium of schooling, government, and formal employment, creating strong economic pressure to abandon Buru.',
-      },
-      {
-        category: 'Urbanization',
-        description:
-          'Migration to regional towns and the growth of Indonesian-language media reduce daily use of Buru among youth.',
-      },
-    ],
-    revitalizationEfforts:
-      'Local cultural organizations and churches have produced Buru-language hymnals and literacy materials, and a community dictionary is in development.',
+      "Buru is a Malayo-Polynesian language of Buru Island in Maluku, Indonesia, also kept up in Buru communities on other islands, in Jakarta and in the Netherlands.",
+    reasonsForDecline: [],
   },
   {
     id: 'taushiro',
@@ -226,28 +193,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Taushiro_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 1,
+    speakerSource: "Wikipedia: one living speaker (year not given)",
     region: 'Americas',
     country: 'Peru',
     coordinates: [-3.0, -75.5],
     family: 'Language Isolate',
-    characteristics: ['Language Isolate', 'Small phoneme inventory'],
+    characteristics: ['Language Isolate'],
     summary:
-      'Taushiro is a language isolate of the Peruvian Amazon. Once spoken along the Tigre and Aucayacu rivers, the community was devastated by epidemics and exploitation during the rubber boom.',
-    reasonsForDecline: [
-      {
-        category: 'War & Conflict',
-        description:
-          'During the rubber boom (1879–1912) Indigenous communities were enslaved and displaced; epidemics introduced by outsiders killed the majority of Taushiro speakers.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Survivors intermarried with neighboring groups and shifted to Spanish and Quechua, leaving only one fluent elder.',
-      },
-    ],
-    revitalizationEfforts:
-      'Documentary linguists from the Peruvian Ministry of Culture have recorded a phrasebook and oral texts with the last speaker.',
+      "Taushiro is a language isolate of the Peruvian Amazon near Ecuador. Its last living speaker is Amadeo García García.",
+    reasonsForDecline: [],
   },
   {
     id: 'manx',
@@ -257,28 +213,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Manx_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last traditional native speaker died 1974 (newer speakers not counted)",
     region: 'Europe',
     country: 'Isle of Man',
     coordinates: [54.2, -4.5],
     family: 'Indo-European — Goidelic',
-    characteristics: ['VSO word order', 'Initial consonant mutation', 'No infinitive', 'Tense–aspect contrast'],
+    characteristics: ['VSO word order', 'Initial consonant mutation'],
     summary:
       'Manx is the Goidelic Celtic language of the Isle of Man. The last traditional native speaker died in 1974, but the ethnic community has led a sustained revival movement.',
     reasonsForDecline: [
       {
-        category: 'Economic Displacement',
-        description:
-          'Tourism and trade with England made English the language of economic opportunity from the 18th century onward.',
-      },
-      {
         category: 'Global Dominance',
-        description:
-          'English-language schooling and the decline of Manx in church services eroded the last domains of use.',
+        description: "English took over in schooling: by the late 18th century nearly every school was teaching in English.",
       },
     ],
     revitalizationEfforts:
-      "Manx is taught in island schools, has a Manx-medium primary school (Bunscoill Ghaelgagh) and is used in Tynwald ceremonies. In 2021 about 2,000 people had some second-language conversational ability.",
+      "Manx is taught at all of the island's primary and secondary schools, and in 2021 around 2,000 people had some level of second-language conversational ability.",
   },
   {
     id: 'cornish',
@@ -288,29 +240,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Cornish_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
+    levelSource: "Wikipedia: UNESCO, critically endangered (2010)",
     speakerCount: 563,
     speakerSource: "Wikipedia: 2021 census, 563 speakers",
     region: 'Europe',
     country: 'United Kingdom',
     coordinates: [50.3, -5.1],
     family: 'Indo-European — Brythonic',
-    characteristics: ['Initial consonant mutation', 'Brythonic phonology', 'No infinitive'],
+    characteristics: ['Initial consonant mutation', 'Brythonic phonology'],
     summary:
       "Cornish is a Brittonic Celtic language of Cornwall. It died out as a community language by the end of the 18th century. A revival began in the early 20th century, and UNESCO reclassified it as critically endangered in 2010.",
     reasonsForDecline: [
       {
-        category: 'Economic Displacement',
-        description:
-          'The Prayer Book Rebellion of 1549 and the introduction of English-language liturgy reduced Cornish to a spoken-only home language.',
-      },
-      {
-        category: 'Global Dominance',
-        description:
-          'English economic dominance in mining and fishing marginalized Cornish; the last traditional speakers were coastal fishers.',
+        category: 'Forced Assimilation',
+        description: "The 1549 Act of Uniformity made the English Book of Common Prayer the only legal form of worship, including in Cornwall.",
       },
     ],
     revitalizationEfforts:
-      'Cornish is recognized under the European Charter for Regional or Minority Languages, taught in schools, and used in signage and broadcasting. Several hundred fluent new speakers exist.',
+      "Cornish has been recognised under the European Charter for Regional or Minority Languages since 2002.",
   },
   {
     id: 'hawaiian',
@@ -318,30 +265,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'ʻŌlelo Hawaiʻi',
     glottocode: 'hawa1245',
     wikipedia: "https://en.wikipedia.org/wiki/Hawaiian_language",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 24000,
+    speakerSource: "Wikipedia: 24,000 fluent, of whom 2,000 native (year not given)",
     region: 'Oceania',
     country: 'United States',
     coordinates: [19.5, -155.5],
     family: 'Austronesian — Polynesian',
-    characteristics: ['Open syllables', 'Small phoneme inventory (5 vowels, 8 consonants)', 'Reduplication', 'No grammatical gender'],
+    characteristics: ['Open syllables', 'Small phoneme inventory', 'Reduplication', 'No grammatical gender'],
     summary:
-      'Hawaiian is the Polynesian language of the Hawaiian Islands. After a catastrophic 19th-century decline, immersion schools have grown a new generation of speakers, though English remains dominant.',
+      "Hawaiian is the Polynesian language native to the Hawaiian Islands. After English became the dominant language of children, immersion schools have been rebuilding the number of speakers.",
     reasonsForDecline: [
       {
         category: 'Colonial Policy',
-        description:
-          'After the 1893 overthrow of the Hawaiian Kingdom, English became the sole language of government and schooling; Hawaiian was banned in schools for decades.',
-      },
-      {
-        category: 'Economic Displacement',
-        description:
-          'The plantation economy and the influx of English- and Pidgin-speaking workers reduced the domains where Hawaiian was used.',
+        description: "An 1896 English-only law banned Hawaiian as the language of instruction in publicly funded schools.",
       },
     ],
     revitalizationEfforts:
-      'Hawaiian is an official state language. ʻAha Pūnana Leo and Hawaiian-medium immersion schools (K–12) have produced thousands of new speakers, and the language is used in media and government.',
+      "Public Hawaiian-language immersion preschools, Pūnana Leo, opened in 1984, and other immersion schools followed.",
   },
   {
     id: 'yami',
@@ -349,30 +292,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Syamiru',
     glottocode: 'yami1254',
     wikipedia: "https://en.wikipedia.org/wiki/Yami_language",
-    egidsLevel: '6b',
-    egidsLabel: 'Threatened',
-    speakerCount: 3600,
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 3000,
+    speakerSource: "ELCat: about 3,000 (1995)",
     region: 'Asia',
     country: 'Taiwan',
     coordinates: [22.4, 121.5],
     family: 'Austronesian — Malayo-Polynesian',
-    characteristics: ['Austronesian alignment', 'Reduplication', 'No grammatical gender', 'Open syllables'],
+    characteristics: ['No grammatical gender'],
     summary:
-      'Yami (Tao) is the language of Orchid Island (Lanyu), Taiwan, spoken by the Tao people. It is still learned by children but is under pressure from Mandarin-language schooling.',
-    reasonsForDecline: [
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Mandarin-only schooling policies from the 1960s onward discouraged Indigenous languages in Taiwan.',
-      },
-      {
-        category: 'Economic Displacement',
-        description:
-          'Integration with the Taiwanese economy and tourism brings Mandarin into daily life on Orchid Island.',
-      },
-    ],
-    revitalizationEfforts:
-      "Yami is part of Taiwan's Indigenous Languages Development Act and is taught in local schools with a growing body of digital materials.",
+      "Yami (Tao) is the language of the Tao people of Orchid Island, off southeastern Taiwan.",
+    reasonsForDecline: [],
   },
   {
     id: 'saami-inari',
@@ -380,31 +312,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'anarâškielâ',
     glottocode: 'inar1241',
     wikipedia: "https://en.wikipedia.org/wiki/Inari_S%C3%A1mi_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 400,
     speakerSource: "Wikipedia: about 400 (2018)",
     region: 'Europe',
     country: 'Finland',
     coordinates: [68.9, 27.6],
     family: 'Uralic — Sámi',
-    characteristics: ['Consonant gradation', 'Vowel length contrast', 'Agglutinative', 'No grammatical gender'],
+    characteristics: ['Consonant gradation'],
     summary:
-      'Inari Sámi is spoken around Lake Inari in northern Finland. It is one of the smallest Sámi languages by speakers, but a successful language nest program has produced new young speakers.',
+      "Inari Sámi is spoken by the Inari Sámi of Finland, around Lake Inari. Language nests have produced new young speakers.",
     reasonsForDecline: [
       {
         category: 'Forced Assimilation',
-        description:
-          'Finnish-language schooling and post-war boarding schools discouraged Sámi languages in the Inari region.',
-      },
-      {
-        category: 'Economic Displacement',
-        description:
-          'The shift from reindeer herding and fishing to a wage economy increased Finnish-language dominance.',
+        description: "Sámi languages were targeted and discouraged, with students encouraged to assimilate into Finnish language and culture.",
       },
     ],
     revitalizationEfforts:
-      'Anarâškielâ servi (Inari Sámi Language Association) runs language nests and adult immersion; the language is now used in daycare and primary schooling.',
+      "The Inari Sámi Language Association, founded in 1986, promotes the language and runs language nests.",
   },
   {
     id: 'nuu-chah-nulth',
@@ -412,31 +339,21 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Nuučaan̓uł',
     glottocode: 'nuuc1236',
     wikipedia: "https://en.wikipedia.org/wiki/Nuu-chah-nulth_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 665,
     speakerSource: "Wikipedia: 2021 Canadian census, 665 able to converse",
     region: 'Americas',
     country: 'Canada',
     coordinates: [49.5, -126.5],
     family: 'Wakashan',
-    characteristics: ['Polysynthetic', 'Consonant gradation', 'Glottalized consonants', 'Pharyngeal consonants'],
+    characteristics: ['Polysynthetic', 'Glottalized consonants', 'Pharyngeal consonants'],
     summary:
-      'Nuu-chah-nulth is a Wakashan language of the Pacific coast of Vancouver Island. It is renowned among linguists for its complex phonology and early documentation by Edward Sapir.',
-    reasonsForDecline: [
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Residential schools and the potlatch ban suppressed ceremonial and family contexts where the language was used.',
-      },
-      {
-        category: 'Global Dominance',
-        description:
-          'English became dominant in schooling, media, and the fishing and forestry economies.',
-      },
-    ],
+      "Nuu-chah-nulth is a Wakashan language of the west coast of Vancouver Island.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      'The Nuu-chah-nulth Tribal Council runs language programs, a FirstVoices digital archive, and community classes with elders.',
+      "A dictionary with some 7,500 entries was compiled over 15 years, and an online dictionary and language-learning portal is available.",
   },
   {
     id: 'khoekhoe',
@@ -444,31 +361,21 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Khoekhoegowab',
     glottocode: 'nama1264',
     wikipedia: "https://en.wikipedia.org/wiki/Khoekhoe_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 167000,
     speakerSource: "Wikipedia: around 167,000",
     region: 'Africa',
     country: 'Namibia',
     coordinates: [-24.5, 18.0],
     family: 'Khoe-Kwadi',
-    characteristics: ['Click consonants', 'Tone system', 'Gendered noun classes', 'Agglutinative'],
+    characteristics: ['Click consonants', 'Tone system', 'Gendered noun classes'],
     summary:
-      "Khoekhoe (Nama/Damara) is a click language of southern Africa, spoken especially in Namibia. It has a sizable speaker community, but it is considered endangered.",
-    reasonsForDecline: [
-      {
-        category: 'Colonial Policy',
-        description:
-          'German colonial rule and later apartheid policies displaced Khoekhoe communities and promoted Afrikaans and German.',
-      },
-      {
-        category: 'Urbanization',
-        description:
-          'Migration to Windhoek and other towns shifts families to Afrikaans and English in the home.',
-      },
-    ],
+      "Khoekhoe (Nama/Damara) is the most widespread of the non-Bantu click languages of southern Africa. It is considered endangered despite a sizable speaker community.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      'Khoekhoe is a recognized national language in Namibia, used in some schooling and broadcasting, and supported by community organizations.',
+      "Khoekhoe is a national language in Namibia, and state broadcasters in Namibia and South Africa air radio programmes in it.",
   },
   {
     id: 'n|uu',
@@ -478,28 +385,28 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/N%C7%81ng_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 1,
+    speakerSource: "Wikipedia: one remaining fluent speaker (2025)",
     region: 'Africa',
     country: 'South Africa',
     coordinates: [-28.0, 22.0],
     family: 'Tuu — ǃKwi',
-    characteristics: ['Click consonants (4 types)', 'Tone system', 'Language Isolate family', 'Complex phonology'],
+    characteristics: ['Click consonants', 'Tone system', 'Complex phonology'],
     summary:
       "N|uu (Nǁng) is a Tuu language of South Africa, displaced mainly by Afrikaans and Nama. As of October 2025, all but one of the remaining fluent speakers of the N|uu dialect had died.",
     reasonsForDecline: [
       {
-        category: 'Colonial Policy',
-        description:
-          'Colonial expansion and apartheid-era relocation pushed N|uu speakers into Afrikaans-speaking communities.',
+        category: 'Urbanization',
+        description: "Speakers moved to towns from the 1930s and found themselves surrounded by people who did not speak the language.",
       },
       {
         category: 'Forced Assimilation',
-        description:
-          'Intergenerational transmission broke as families shifted to Nama and Afrikaans for economic survival.',
+        description: "Speakers' descendants shifted to Khoekhoe and Afrikaans.",
       },
     ],
     revitalizationEfforts:
-      "Katrina Esau, the last native speaker, has been teaching the language since 2002.",
+      "Katrina Esau has been teaching the language since 2002.",
   },
   {
     id: 'yagua',
@@ -509,28 +416,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Yagua_language",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 6000,
+    speakerSource: "Wikipedia: about 6,000 (end of the 20th century)",
     region: 'Americas',
     country: 'Peru',
     coordinates: [-3.5, -73.0],
     family: 'Peba-Yagua',
-    characteristics: ['Classifier suffixes', 'Polysynthetic', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: ['Classifier suffixes', 'No grammatical gender', 'Small phoneme inventory'],
     summary:
-      'Yagua is the last surviving language of the Peba-Yagua family, spoken in the Loreto region of the Peruvian Amazon. Children increasingly grow up with Spanish as their first language.',
-    reasonsForDecline: [
-      {
-        category: 'Economic Displacement',
-        description:
-          'Spanish-language schooling and integration into the regional market economy draw youth away from Yagua.',
-      },
-      {
-        category: 'Urbanization',
-        description:
-          'Migration to Iquitos and river-trade towns accelerates the shift to Spanish.',
-      },
-    ],
+      "Yagua is a language of the Peba–Yaguan family spoken primarily in northeastern Peru. In some communities parents have pressed children to speak only Spanish.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      'Peru recognizes Yagua as an official Indigenous language; bilingual education programs and community radio support limited revitalization.',
+      "Yagua is the language of instruction in local primary schools.",
   },
   {
     id: 'udmurt',
@@ -538,30 +436,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Удмурт кыл',
     glottocode: 'udmu1245',
     wikipedia: "https://en.wikipedia.org/wiki/Udmurt_language",
-    egidsLevel: '6b',
-    egidsLabel: 'Threatened',
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 324000,
+    speakerSource: "Wikipedia: 2010 Russian census, around 324,000",
     region: 'Europe',
     country: 'Russia',
     coordinates: [57.0, 52.5],
     family: 'Uralic — Permic',
-    characteristics: ['Agglutinative', 'Vowel harmony', 'No grammatical gender', 'Tone (limited)'],
+    characteristics: ['Agglutinative', 'No grammatical gender'],
     summary:
-      'Udmurt is a Permic language of the Udmurt Republic in Russia. It is still used in rural areas and media, but younger Udmurts increasingly use Russian as their primary language.',
-    reasonsForDecline: [
-      {
-        category: 'Global Dominance',
-        description:
-          'Russian is the dominant language of higher education, employment, and media across the Russian Federation.',
-      },
-      {
-        category: 'Urbanization',
-        description:
-          'Migration to Izhevsk and other cities reduces daily use of Udmurt among youth.',
-      },
-    ],
-    revitalizationEfforts:
-      'Udmurt is taught in schools and used in regional media; the Udmurt Institute sponsors cultural festivals and online resources.',
+      "Udmurt is a Permic language of the Udmurt people, co-official with Russian in Udmurtia.",
+    reasonsForDecline: [],
   },
   {
     id: 'piraha',
@@ -571,17 +458,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Pirah%C3%A3_language",
     egidsLevel: '6b',
     egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 380,
     speakerSource: "Wikipedia: estimated 250 to 380",
     region: 'Americas',
     country: 'Brazil',
     coordinates: [-7.0, -62.0],
     family: 'Mura — Pirahã',
-    characteristics: ['Polysynthetic', 'No recursion (claimed)', 'Tone system', 'No numerals'],
+    characteristics: ['No recursion (claimed)', 'Tone system', 'No numerals'],
     summary:
-      "Pirahã is the only surviving dialect of the Mura language, spoken along the Maici River in Amazonas, Brazil. Its use is vigorous and most of the community is monolingual, although the speaker population is very small.",
+      "Pirahã is the only surviving dialect of the Mura language, spoken along the Maici River in Amazonas, Brazil. Its use is vigorous and the community is mostly monolingual.",
     reasonsForDecline: [],
-    
   },
   {
     id: 'coos',
@@ -589,30 +476,21 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Hanis',
     glottocode: 'coos1249',
     wikipedia: "https://en.wikipedia.org/wiki/Hanis_language",
-    egidsLevel: '10',
-    egidsLabel: 'Extinct',
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last speaker died 1972",
     region: 'Americas',
     country: 'United States',
     coordinates: [43.5, -124.0],
     family: 'Coosan',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: ['No grammatical gender'],
     summary:
-      'Hanis was the Coosan language of the Oregon coast. The last fluent speaker died in 1972; the language survives only in archival recordings and documentation.',
-    reasonsForDecline: [
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Federal removal policies and boarding schools disrupted Coosan communities in the 19th century.',
-      },
-      {
-        category: 'Economic Displacement',
-        description:
-          'The shift to English in the fishing and timber economies eliminated the last domains of use.',
-      },
-    ],
+      "Hanis, or Coos, was one of two Coosan languages of Oregon, spoken around the Coos River and Coos Bay. Its last speaker, Martha Harney Johnson, died in 1972.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      'The Coquille and Coos tribes use archival materials for language reclamation and cultural education programs.',
+      "The Confederated Tribes of Coos, Lower Umpqua and Siuslaw Indians were offering Hanis classes as of 2007.",
   },
   {
     id: 'unserdeutsch',
@@ -620,31 +498,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Unserdeutsch',
     glottocode: 'unse1236',
     wikipedia: "https://en.wikipedia.org/wiki/Unserdeutsch",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 110,
     speakerSource: "Wikipedia: about 100 in Australia and 10 in Papua New Guinea (2014–2017)",
     region: 'Oceania',
     country: 'Papua New Guinea',
     coordinates: [-5.5, 150.0],
     family: 'Creole — German-based',
-    characteristics: ['Creole', 'German lexicon', 'SVO word order', 'Simplified morphology'],
+    characteristics: ['Creole', 'German lexicon', 'SVO word order'],
     summary:
       "Unserdeutsch (Rabaul Creole German) is a German-based creole that emerged among mixed-race children at a Catholic orphanage and school in Vunapope, Papua New Guinea. Most speakers and their families moved to Australia after 1975.",
-    reasonsForDecline: [
-      {
-        category: 'Colonial Policy',
-        description:
-          'After World War I, German colonial influence collapsed and English and Tok Pisin became dominant.',
-      },
-      {
-        category: 'Global Dominance',
-        description:
-          'Tok Pisin and English are the languages of education and national life, displacing Unserdeutsch.',
-      },
-    ],
-    revitalizationEfforts:
-      'Linguists have documented Unserdeutsch with a grammar and dictionary; community interest in preservation is growing.',
+    reasonsForDecline: [],
   },
   {
     id: 'dyirbal',
@@ -652,31 +518,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Dyirbal',
     glottocode: 'dyir1250',
     wikipedia: "https://en.wikipedia.org/wiki/Dyirbal_language",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 24,
     speakerSource: "Wikipedia: 2021 Australian census, 24 speakers",
     region: 'Oceania',
     country: 'Australia',
     coordinates: [-17.5, 145.5],
     family: 'Pama-Nyungan',
-    characteristics: ['Ergative alignment', 'Four noun classes', 'Polysynthetic', 'Avoidance speech register'],
+    characteristics: ['Ergative alignment', 'Avoidance speech register'],
     summary:
-      'Dyirbal is a Pama-Nyungan language of north Queensland, famous among linguists for its four-way noun class system and the "mother-in-law" avoidance register.',
+      "Dyirbal is a Pama–Nyungan language of northeast Queensland, known for its four noun classes and its \"mother-in-law\" avoidance register.",
     reasonsForDecline: [
       {
-        category: 'Forced Assimilation',
-        description:
-          'Government assimilation policies and missions removed children from families and punished Indigenous languages.',
-      },
-      {
-        category: 'Economic Displacement',
-        description:
-          'The shift to English in towns and the cattle industry eroded Dyirbal-speaking communities.',
+        category: 'Global Dominance',
+        description: "Younger community members have increasingly failed to learn it, and a changed form, Young Dyirbal, has emerged.",
       },
     ],
-    revitalizationEfforts:
-      'Dyirbal is documented in a comprehensive grammar and dictionary; community language classes are small but ongoing.',
   },
   {
     id: 'warlpiri',
@@ -684,30 +543,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Warlpiri',
     glottocode: 'warl1254',
     wikipedia: "https://en.wikipedia.org/wiki/Warlpiri_language",
-    egidsLevel: '6b',
-    egidsLabel: 'Threatened',
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 3000,
+    speakerSource: "Wikipedia: close to 3,000 (year not given)",
     region: 'Oceania',
     country: 'Australia',
     coordinates: [-21.0, 132.0],
     family: 'Pama-Nyungan',
-    characteristics: ['Polysynthetic', 'Free word order', 'Ergative alignment', 'Avoidance speech register'],
+    characteristics: ['Free word order', 'Ergative alignment', 'Avoidance speech register'],
     summary:
-      'Warlpiri is a Pama-Nyungan language of the Tanami Desert. It is one of the strongest Australian Aboriginal languages, still learned by children in some communities, but under pressure from English and Kriol.',
-    reasonsForDecline: [
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Assimilation policies and missions disrupted traditional life and language transmission.',
-      },
-      {
-        category: 'Global Dominance',
-        description:
-          'English and Kriol are increasingly used in media, schooling, and inter-community communication.',
-      },
-    ],
-    revitalizationEfforts:
-      'Warlpiri is used in community media, bilingual education programs, and a digital archive; a Warlpiri-English dictionary is widely available.',
+      "Warlpiri is a Pama–Nyungan language spoken by the Warlpiri people of the Tanami Desert. It is one of the most widely spoken Aboriginal languages in Australia.",
+    reasonsForDecline: [],
   },
   {
     id: 'kawaiisu',
@@ -717,28 +565,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Kawaiisu_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 1,
+    speakerSource: "Wikipedia: one native speaker (2025)",
     region: 'Americas',
     country: 'United States',
     coordinates: [35.4, -118.0],
     family: 'Uto-Aztecan — Numic',
-    characteristics: ['Agglutinative', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: ['Agglutinative'],
     summary:
-      'Kawaiisu is a Numic language of southern California. Only a single fluent elder remains, though cultural preservation efforts continue.',
-    reasonsForDecline: [
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Spanish and English colonization, missionization, and boarding schools disrupted Kawaiisu communities.',
-      },
-      {
-        category: 'Economic Displacement',
-        description:
-          'Integration into the Californian economy shifted families to English.',
-      },
-    ],
+      "Kawaiisu is a Uto-Aztecan language spoken by the Kawaiisu people of California. As of 2025 only one native speaker remains, Lucille Girado.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      'The Kawaiisu Language and Cultural Center runs classes, produces a dictionary, and maintains a digital archive with the last elder.',
+      "The Kawaiisu Project received the Governor's Historic Preservation Award in 2011 for its work documenting the language and culture.",
   },
   {
     id: 'romani-welsh',
@@ -748,28 +587,16 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Welsh_Romani_language",
     egidsLevel: '10',
     egidsLabel: 'Extinct',
-    speakerCount: 0,
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: null,
     region: 'Europe',
     country: 'United Kingdom',
     coordinates: [52.0, -3.0],
     family: 'Indo-European — Indo-Aryan',
-    characteristics: ['Romani lexicon', 'Welsh phonology', 'No grammatical gender', 'Agglutinative'],
+    characteristics: [],
     summary:
-      'Welsh Romani was a distinct dialect of Romani spoken by the Kale (Welsh Romani) community. It declined through the 20th century and is now extinct as a first language.',
-    reasonsForDecline: [
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Sedentary schooling and housing policies integrated Romani families into English- and Welsh-speaking society.',
-      },
-      {
-        category: 'Global Dominance',
-        description:
-          'English became the dominant language of employment and public life for Romani communities in Wales.',
-      },
-    ],
-    revitalizationEfforts:
-      'Archival recordings and a community dictionary preserve Welsh Romani for cultural and historical study.',
+      "Welsh Romani, or Romnimus, is a dialect of Romani associated with the Kale, who have been present in Wales since the 16th century.",
+    reasonsForDecline: [],
   },
   {
     id: 'sami-skolt',
@@ -777,30 +604,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'sääʹmǩiõll',
     glottocode: 'skol1241',
     wikipedia: "https://en.wikipedia.org/wiki/Skolt_S%C3%A1mi",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 300,
+    speakerSource: "Wikipedia: about 300 in Finland (year not given)",
     region: 'Europe',
     country: 'Finland',
     coordinates: [68.7, 28.5],
     family: 'Uralic — Sámi',
-    characteristics: ['Consonant gradation', 'Tone (limited)', 'Agglutinative', 'No grammatical gender'],
+    characteristics: ['Consonant gradation', 'No grammatical gender'],
     summary:
-      'Skolt Sámi is spoken by the Skolt Sámi community in the Inari region of Finland and the Kola Peninsula of Russia. It is critically endangered but has a growing number of new speakers through language nests.',
+      "Skolt Sámi is the Sámi language of the Skolts, spoken mainly in Finland. It is seriously endangered; language nests have helped create a new generation of speakers.",
     reasonsForDecline: [
       {
         category: 'War & Conflict',
-        description:
-          'World War II forced the evacuation and relocation of Skolt Sámi communities, fragmenting the speech network.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Finnish- and Russian-language schooling suppressed Sámi languages for generations.',
+        description: "After their home area was ceded in the Second World War, the Skolts were evacuated to villages in the Inari municipality.",
       },
     ],
     revitalizationEfforts:
-      'Skolt Sámi is taught in daycare and primary schools; the Sámi Education Institute runs language nest programs and produces digital resources.',
+      "Language nests for children under seven were established in 1993.",
   },
   {
     id: 'bats',
@@ -810,28 +633,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Bats_language",
     egidsLevel: '8a',
     egidsLabel: 'Moribund',
-    speakerCount: 500,
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 800,
+    speakerSource: "ELCat: 800 (year not given)",
     region: 'Asia',
     country: 'Georgia',
     coordinates: [42.4, 44.6],
     family: 'Nakh-Dagestanian — Nakh',
-    characteristics: ['Ergative alignment', 'Complex consonant clusters', 'Agglutinative'],
+    characteristics: ['Ergative alignment'],
     summary:
-      'Batsbi (Tsova-Tush) is a Nakh language spoken in the Tushetia region of Georgia. It is used by a small community in the village of Zemo Alvani, but children increasingly use Georgian.',
-    reasonsForDecline: [
-      {
-        category: 'Economic Displacement',
-        description:
-          'Migration from highland Tushetia to lowland villages and cities shifts families to Georgian.',
-      },
-      {
-        category: 'Global Dominance',
-        description:
-          'Georgian is the sole medium of schooling and public life.',
-      },
-    ],
-    revitalizationEfforts:
-      'Batsbi is documented in academic grammars; community and university efforts produce teaching materials and digital archives.',
+      "Batsbi (Tsova-Tush) is a Nakh language of the Bats people of Georgia, mostly spoken in the village of Zemo Alvani. It is used only for speaking; its speakers tend to write in Georgian.",
+    reasonsForDecline: [],
   },
   {
     id: 'kashaya',
@@ -839,31 +651,21 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Kashaya',
     glottocode: 'kash1280',
     wikipedia: "https://en.wikipedia.org/wiki/Kashaya_language",
-    egidsLevel: '8b',
-    egidsLabel: 'Nearly Extinct',
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 12,
     speakerSource: "Wikipedia: around a dozen (2021)",
     region: 'Americas',
     country: 'United States',
     coordinates: [38.7, -123.3],
     family: 'Pomoan',
-    characteristics: ['Polysynthetic', 'Consonant gradation', 'Tone system', 'No grammatical gender'],
+    characteristics: ['Polysynthetic'],
     summary:
-      'Kashaya is a Pomoan language of the Kashia Pomo community in northern California. A small group of elders speaks the language; documentation is extensive thanks to linguist Robert Oswalt.',
-    reasonsForDecline: [
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Missionization and boarding schools disrupted Pomo communities and punished Indigenous languages.',
-      },
-      {
-        category: 'Economic Displacement',
-        description:
-          'Integration into the Californian economy shifted families to English.',
-      },
-    ],
+      "Kashaya (Southwestern Pomo) is the critically endangered language of the Kashia Band of Pomo Indians in northern California.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      'The Kashia Pomo Band operates language classes and a digital archive; a comprehensive dictionary and grammar are available.',
+      "Essie Pinola Parrish taught Kashaya children the language and compiled a dictionary with the linguist Robert Oswalt.",
   },
   {
     id: 'wampanoag',
@@ -873,28 +675,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Massachusett_dialects",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last first-language speakers died in the 19th century (revival learners not counted)",
     region: 'Americas',
     country: 'United States',
     coordinates: [41.6, -70.5],
     family: 'Algonquian',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No grammatical gender', 'No tone'],
+    characteristics: [],
     summary:
-      'Wôpanâak (Wampanoag) was spoken in what is now Massachusetts and Rhode Island. It ceased to be spoken in the 19th century but has been the subject of a remarkable revival using colonial-era documents.',
-    reasonsForDecline: [
-      {
-        category: 'Colonial Policy',
-        description:
-          'English colonization, King Philip\u2019s War (1675–76), and the sale of Indigenous people into slavery devastated Wampanoag communities.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'English-only schooling and Christianization eroded the last domains of Wôpanâak use.',
-      },
-    ],
+      "Wôpanâak (Wampanoag) is a Southern New England Algonquian language of southeastern Massachusetts and Rhode Island. Its last first-language speakers died in the 19th century, and it is now being revived.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      'The Wôpanâak Language Reclamation Project has trained new speakers from colonial-era Bibles and legal documents, and operates a language immersion school.',
+      "The Wôpanâak Language Reclamation Project has built a growing community of second-language speakers.",
   },
   {
     id: 'barasana',
@@ -904,28 +697,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Barasana-Eduria_language",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
-    speakerCount: 1800,
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1900,
+    speakerSource: "Wikipedia: 1993 census, about 1,900",
     region: 'Americas',
     country: 'Colombia',
     coordinates: [-0.5, -70.5],
     family: 'Tucanoan',
-    characteristics: ['Tone system', 'Agglutinative', 'Exogamous language groups'],
+    characteristics: ['Exogamous language groups'],
     summary:
-      'Barasana is a Tucanoan language of the Vaupés region of Colombia, where language is tied to patrilineal identity. Spanish-language schooling increasingly draws youth away.',
-    reasonsForDecline: [
-      {
-        category: 'Economic Displacement',
-        description:
-          'Spanish is the medium of schooling and regional trade in the Vaupés.',
-      },
-      {
-        category: 'Urbanization',
-        description:
-          'Migration to regional towns weakens the linguistic exogamy system that sustains the language.',
-      },
-    ],
-    revitalizationEfforts:
-      'Barasana is documented in a grammar and dictionary; bilingual education programs operate in some communities.',
+      "Barasana is a Tucanoan language spoken by the Barasana people in the Vaupés region of Colombia.",
+    reasonsForDecline: [],
   },
   {
     id: 'kusunda',
@@ -935,29 +717,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Kusunda_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 1,
     speakerSource: "Wikipedia: one fluent speaker (2023)",
     region: 'Asia',
     country: 'Nepal',
     coordinates: [28.0, 84.5],
     family: 'Language Isolate',
-    characteristics: ['Language Isolate', 'Unique pronouns', 'No grammatical gender'],
+    characteristics: ['Language Isolate', 'No grammatical gender'],
     summary:
       "Kusunda is a language isolate of western and central Nepal. As of 2023 it had a single fluent speaker, Kamala Sen-Khatri, although efforts are under way to keep it alive.",
-    reasonsForDecline: [
-      {
-        category: 'Economic Displacement',
-        description:
-          'Sedentization and integration into the Nepali economy shifted Kusunda families to Nepali.',
-      },
-      {
-        category: 'Global Dominance',
-        description:
-          'Nepali dominates schooling, media, and public life.',
-      },
-    ],
+    reasonsForDecline: [],
     revitalizationEfforts:
-      'The Language Commission of Nepal and community elders have produced a Kusunda phrasebook and audio archive; a small school program is in development.',
+      "Gyani Maiya Sen and Kamala Sen-Khatri have contributed to documentation, language training and revival efforts.",
   },
   {
     id: 'xiri',
@@ -967,28 +739,22 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Khoemana",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
-    speakerCount: 2,
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1,
+    speakerSource: "Wikipedia: one possible speaker (2012)",
     region: 'Africa',
     country: 'South Africa',
     coordinates: [-32.0, 18.5],
     family: 'Khoe-Kwadi',
-    characteristics: ['Click consonants', 'Tone system', 'Agglutinative', 'No grammatical gender'],
+    characteristics: ['Click consonants', 'Tone system'],
     summary:
       "Xiri (Griqua) is one of the names of ǃOra (Khoemana), a moribund Khoe language of South Africa. Reports of speaker numbers are contradictory; a 2009 report estimated fewer than 30.",
     reasonsForDecline: [
       {
         category: 'Colonial Policy',
-        description:
-          'Colonial expansion and apartheid-era relocation pushed Xiri speakers into Afrikaans-speaking communities.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Intergenerational transmission broke as families shifted to Afrikaans for economic survival.',
+        description: "The language all but vanished through attrition under colonial rule and apartheid, and forced migrations scattered its speakers.",
       },
     ],
-    revitalizationEfforts:
-      'Community organizations and linguists have begun documenting Xiri with elder-led recordings and a phrasebook.',
   },
   {
     id: 'gagauz',
@@ -998,28 +764,22 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Gagauz_language",
     egidsLevel: '6b',
     egidsLabel: 'Threatened',
-    speakerCount: 150000,
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 200000,
+    speakerSource: "ELCat: about 200,000 (year not given)",
     region: 'Europe',
     country: 'Moldova',
     coordinates: [46.2, 28.6],
     family: 'Turkic',
-    characteristics: ['Vowel harmony', 'Agglutinative', 'No grammatical gender', 'SOV word order'],
+    characteristics: ['No grammatical gender'],
     summary:
-      "Gagauz is a Turkic language spoken mainly in the Gagauz Autonomous Region of Moldova. Russian dominates schooling and official publications.",
+      "Gagauz is a Turkic language of the Gagauz people and an official language of Gagauzia in Moldova. Official documents and publications there are nevertheless in Russian.",
     reasonsForDecline: [
       {
         category: 'Global Dominance',
-        description:
-          'Russian is the dominant language of higher education and inter-ethnic communication in the region.',
-      },
-      {
-        category: 'Urbanization',
-        description:
-          'Migration to Chișinău and other cities shifts Gagauz families to Russian.',
+        description: "Schools teach almost everything in Russian, with Gagauz as a class for only a few hours a week.",
       },
     ],
-    revitalizationEfforts:
-      "Gagauz is official in the autonomous region, but schools teach almost everything in Russian, with Gagauz as a class for a few hours a week.",
   },
   {
     id: 'eyak',
@@ -1027,30 +787,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'I·yaq',
     glottocode: 'eyak1241',
     wikipedia: "https://en.wikipedia.org/wiki/Eyak_language",
-    egidsLevel: '10',
-    egidsLabel: 'Extinct',
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last native speaker died 2008",
     region: 'Americas',
     country: 'United States',
     coordinates: [60.2, -145.0],
     family: 'Na-Dené',
     characteristics: ['Polysynthetic', 'Classifier verb stems'],
     summary:
-      "Eyak was a Na-Dené language of south-central Alaska, near the mouth of the Copper River. Its last native speaker, Marie Smith Jones, died in 2008. A revival is under way.",
+      "Eyak is a Na-Dené language of south-central Alaska, near the mouth of the Copper River. Its last native speaker, Marie Smith Jones, died in 2008.",
     reasonsForDecline: [
       {
-        category: 'Colonial Policy',
-        description:
-          'Russian and American colonization brought disease and displacement to the Eyak homeland; the Eyak were reduced to a tiny community around Cordova within decades of contact.',
-      },
-      {
         category: 'Global Dominance',
-        description:
-          'English and Tlingit became dominant in the region, and Eyak speakers shifted to both as the language lost its daily domains.',
+        description: "The spread of English and the suppression of Aboriginal languages contributed to its decline, along with a northward Tlingit migration before contact.",
       },
     ],
     revitalizationEfforts:
-      "Linguist Michael Krauss produced a dictionary and archive. The Eyak Language Project offers immersion workshops, an online dictionary with audio and e-learning lessons.",
+      "The Eyak Language Project offers immersion workshops, an online dictionary with audio and e-learning lessons.",
   },
   {
     id: 'ubykh',
@@ -1060,28 +816,28 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Ubykh_language",
     egidsLevel: '10',
     egidsLabel: 'Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last speaker died 1992",
     region: 'Asia',
     country: 'Russia',
     coordinates: [43.6, 39.7],
     family: 'Northwest Caucasian',
     characteristics: ['Extreme consonant inventory (84 consonants)', 'Agglutinative', 'Ergative alignment', 'No grammatical gender'],
     summary:
-      'Ubykh was a Northwest Caucasian language famous for having one of the largest consonant inventories of any language, with 84 consonants and only two vowels. It was spoken along the northeastern Black Sea coast until the Circassian exile of 1864. The last fluent speaker Tevfik Esenç died in 1992.',
+      "Ubykh was a Northwest Caucasian language with one of the largest consonant inventories in the world and only two vowels. Its last fluent speaker, Tevfik Esenç, died in 1992.",
     reasonsForDecline: [
       {
         category: 'War & Conflict',
-        description:
-          'The Russian-Circassian War (1763–1864) ended with the exile of the entire Ubykh population to the Ottoman Empire, removing the language from its ancestral territory.',
+        description: "The Ubykhs were driven from their Black Sea coast by Russia in 1864, during the Circassian genocide.",
       },
       {
         category: 'Forced Assimilation',
-        description:
-          'In exile the Ubykh dispersed among Circassian and Turkish communities, shifting to Adyghe and Turkish within two generations.',
+        description: "In exile, Arabic and Circassian became the preferred languages of everyday communication.",
       },
     ],
     revitalizationEfforts:
-      'Linguists Georges Dumézil and Tevfik Esenç produced extensive documentation including a dictionary and grammar. The Ubykh corpus remains a key resource for Caucasian linguistics.',
+      "Linguists including Georges Dumézil, Hans Vogt and George Hewitt collected extensive material and recordings.",
   },
   {
     id: 'beothuk',
@@ -1091,28 +847,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Beothuk_language",
     egidsLevel: '10',
     egidsLabel: 'Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: extinct since 1829",
     region: 'Americas',
     country: 'Canada',
     coordinates: [48.0, -55.0],
     family: 'Language Isolate',
-    characteristics: ['Language Isolate', 'No grammatical gender', 'Small phoneme inventory', 'Agglutinative'],
+    characteristics: ['Language Isolate'],
     summary:
-      'Beothuk was the language of the Indigenous Beothuk people of Newfoundland. The last known Beothuk, Shanawdithit, died in 1829. The language is poorly documented and its classification remains uncertain.',
-    reasonsForDecline: [
-      {
-        category: 'War & Conflict',
-        description:
-          'Armed conflict with European settlers and bounty systems encouraged violence against Beothuk communities throughout the 18th and early 19th centuries.',
-      },
-      {
-        category: 'Colonial Policy',
-        description:
-          'Loss of access to coastal resources and the interior displacement by European fishing settlements pushed the Beothuk into starvation and isolation.',
-      },
-    ],
-    revitalizationEfforts:
-      'The Beothuk are extinct as a people; limited documentation by Shanawdithit and settler records preserve fragmentary vocabulary for academic study.',
+      "Beothuk was the language of the Indigenous Beothuk people of Newfoundland. They have been extinct since 1829, and the language is known only from a few wordlists.",
+    reasonsForDecline: [],
   },
   {
     id: 'old-prussian',
@@ -1122,24 +867,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Old_Prussian_language",
     egidsLevel: '10',
     egidsLabel: 'Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: ceased to be spoken around the early 18th century",
     region: 'Europe',
     country: 'Russia',
     coordinates: [54.5, 21.0],
     family: 'Indo-European — Baltic',
-    characteristics: ['Agglutinative', 'No grammatical gender', 'Vowel length contrast', 'Small phoneme inventory'],
+    characteristics: [],
     summary:
-      'Old Prussian was a Baltic language spoken by the Old Prussians of the southeastern Baltic coast, in what is now the Kaliningrad exclave and parts of Poland. It went extinct in the early 18th century after centuries of Germanization.',
+      "Old Prussian was a West Baltic language of the Prussian region. It ceased to be spoken around the beginning of the 18th century; a revival movement exists today.",
     reasonsForDecline: [
       {
         category: 'Colonial Policy',
-        description:
-          'The Teutonic Knights conquered Prussian lands in the 13th century, imposing German as the language of administration, church, and commerce.',
+        description: "After the Teutonic Knights conquered the territory in the 13th century, German and other speakers moved in, beginning a 400-year decline.",
       },
       {
-        category: 'Forced Assimilation',
-        description:
-          'The Reformation and German-language schooling eliminated the last domains of Prussian use; assimilation into German-speaking society was complete by the early 1700s.',
+        category: 'War & Conflict',
+        description: "Many of its remaining speakers died in the famines and plague of the early 18th century.",
       },
     ],
     revitalizationEfforts:
@@ -1153,28 +898,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Polabian_language",
     egidsLevel: '10',
     egidsLabel: 'Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last native speaker died 1756",
     region: 'Europe',
     country: 'Germany',
     coordinates: [53.5, 11.5],
     family: 'Indo-European — West Slavic',
-    characteristics: ['Agglutinative', 'Vowel length contrast', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: [],
     summary:
-      "Polabian was a West Slavic language spoken around the Elbe River in what is now northeastern Germany. Its last native speaker died in 1756, after centuries of Germanization.",
+      "Polabian was a West Slavic language spoken around the Elbe in what is now northeastern Germany. Its last native speaker died in 1756.",
     reasonsForDecline: [
       {
-        category: 'Colonial Policy',
-        description:
-          'German expansion eastward from the 12th century onward displaced Slavic populations and imposed German in administration and church life.',
-      },
-      {
         category: 'Global Dominance',
-        description:
-          'German became the sole language of education, commerce, and social mobility, leaving Polabian confined to remote villages until its extinction.',
+        description: "It was superseded by Low German by about the mid-18th century.",
       },
     ],
     revitalizationEfforts:
-      'Polabian is documented in a vocabulary list (1705) and a phrasebook; academic linguists use these sources for comparative Slavic studies.',
+      "As of 2023 small groups are working to revive it, and it has a few limited speakers.",
   },
   {
     id: 'hittite',
@@ -1184,28 +925,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Hittite_language",
     egidsLevel: '10',
     egidsLabel: 'Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: extinct ancient language",
     region: 'Asia',
     country: 'Turkey',
     coordinates: [40.0, 34.6],
     family: 'Indo-European — Anatolian',
-    characteristics: ['Agglutinative', 'Cuneiform script', 'No grammatical gender', 'SOV word order'],
+    characteristics: ['Cuneiform script', 'SOV word order'],
     summary:
-      'Hittite was the language of the Hittite Empire, spoken in Anatolia from approximately 1600 to 1180 BC. It is the earliest attested Indo-European language, preserved in thousands of cuneiform tablets from the capital Hattusa.',
+      "Hittite was an Indo-European language of Bronze Age Anatolia, the oldest attested Indo-European language. It is known from cuneiform texts, mainly from the archives of Hattusa, dating from the 17th to the 13th century BC.",
     reasonsForDecline: [
       {
         category: 'War & Conflict',
-        description:
-          'The collapse of the Hittite Empire around 1180 BC, driven by internal instability and the Bronze Age collapse, ended Hittite as a written and spoken language.',
-      },
-      {
-        category: 'Global Dominance',
-        description:
-          'Phrygian and later Greek and Lydian dominance in Anatolia replaced Hittite in all domains of public life.',
+        description: "After the Hittite New Kingdom collapsed in the Late Bronze Age, Luwian emerged as the main language of its successor states.",
       },
     ],
     revitalizationEfforts:
-      'Hittite is extensively documented in cuneiform archives excavated at Hattusa (Boğazköy); the Hethitisches Wörterbuch project provides a comprehensive dictionary for scholars.',
+      "More than 30,000 tablets or fragments have been excavated from the royal archives of Hattusa.",
   },
   {
     id: 'tocharian',
@@ -1215,28 +952,22 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Tocharian_languages",
     egidsLevel: '10',
     egidsLabel: 'Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: probably died out after 840",
     region: 'Asia',
     country: 'China',
     coordinates: [41.7, 82.9],
     family: 'Indo-European — Tocharian',
-    characteristics: ['Agglutinative', 'Brahmi script', 'No grammatical gender', 'SOV word order'],
+    characteristics: ['Brahmi script'],
     summary:
-      'Tocharian refers to two closely related Indo-European languages (Tocharian A and B) spoken in the Tarim Basin of Xinjiang from around the 5th to 9th centuries AD. They were discovered in manuscript fragments at Silk Road oasis sites and represent a unique branch of Indo-European.',
+      "Tocharian is an extinct branch of Indo-European from the Tarim Basin in today's northwest China, comprising two related languages known from manuscripts of the 5th to 8th centuries AD.",
     reasonsForDecline: [
       {
         category: 'War & Conflict',
-        description:
-          'The expansion of the Uyghur Khaganate into the Tarim Basin in the 9th century displaced Tocharian-speaking communities.',
-      },
-      {
-        category: 'Global Dominance',
-        description:
-          'Old Uyghur and other Turkic languages replaced Tocharian in trade, religion, and daily life along the Silk Road.',
+        description: "Tocharian probably died out after 840, when Uyghurs expelled from Mongolia moved into the Tarim Basin.",
       },
     ],
-    revitalizationEfforts:
-      'Tocharian is documented in thousands of manuscript fragments from Turfan and other Silk Road sites; academic projects continue to edit and translate the corpus.',
   },
   {
     id: 'crimean-gothic',
@@ -1246,28 +977,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Crimean_Gothic",
     egidsLevel: '10',
     egidsLabel: 'Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: extinct by the end of the 18th century",
     region: 'Europe',
     country: 'Ukraine',
     coordinates: [44.5, 34.0],
     family: 'Indo-European — East Germanic',
-    characteristics: ['Germanic lexicon', 'No grammatical gender', 'Agglutinative', 'Small phoneme inventory'],
+    characteristics: ['Germanic lexicon'],
     summary:
-      'Crimean Gothic was the last surviving descendant of the East Germanic Gothic language, spoken by isolated communities in Crimea until the 18th century. It is known primarily from a word list recorded by the Flemish diplomat Ogier Ghiselin de Busbecq in 1562.',
-    reasonsForDecline: [
-      {
-        category: 'War & Conflict',
-        description:
-          'Ottoman and Russian conflicts in Crimea repeatedly devastated the small Gothic-speaking communities over centuries.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Assimilation into the Crimean Tatar-speaking majority and the dispersion of Crimean communities eliminated the last speakers by the late 1700s.',
-      },
-    ],
-    revitalizationEfforts:
-      'Busbecq\u2019s 16th-century word list and scattered historical references preserve fragmentary Crimean Gothic for comparative Germanic linguistics.',
+      "Crimean Gothic was a Germanic, probably East Germanic, language spoken in isolated places in Crimea until the late 18th century. Only about a hundred words survive, in a 1562 letter by the Flemish diplomat Busbecq.",
+    reasonsForDecline: [],
   },
   {
     id: 'bo',
@@ -1275,30 +995,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Aka-Bo',
     glottocode: 'akab1248',
     wikipedia: "https://en.wikipedia.org/wiki/Akabo_dialect",
-    egidsLevel: '10',
-    egidsLabel: 'Extinct',
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last speaker died 2010",
     region: 'Asia',
     country: 'India',
     coordinates: [12.0, 92.8],
     family: 'Great Andamanese',
-    characteristics: ['Language Isolate family', 'Agglutinative', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: ['Agglutinative'],
     summary:
-      "Bo (Aka-Bo) was a Great Andamanese variety of North Andaman Island, mutually intelligible with Aka-Jeru. Its last fluent speaker, Boa Sr, died in 2010.",
+      "Bo (Aka-Bo) was a Northern Andamanese variety of North Andaman Island, mutually intelligible with Aka-Jeru. Its last speaker, Boa Sr, died in 2010.",
     reasonsForDecline: [
       {
         category: 'Colonial Policy',
-        description:
-          'The British colonial penal settlement on the Andamans from 1858 onward introduced disease and displaced Andamanese communities from their ancestral territories.',
-      },
-      {
-        category: 'War & Conflict',
-        description:
-          'Epidemics of measles, pneumonia, and syphilis introduced by colonizers and settlers killed the majority of Great Andamanese speakers within decades.',
+        description: "The Bo were decimated in colonial and post-colonial times by disease, alcohol, opium and loss of territory.",
       },
     ],
     revitalizationEfforts:
-      'Linguist Anvita Abbi documented Bo and the surviving Great Andamanese languages with the last speakers, producing a dictionary and oral text archive.',
+      "Boa Sr worked with the linguist Anvita Abbi from 2005.",
   },
   {
     id: 'timucua',
@@ -1308,28 +1024,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Timucua_language",
     egidsLevel: '10',
     egidsLabel: 'Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: now extinct",
     region: 'Americas',
     country: 'United States',
     coordinates: [29.5, -81.5],
     family: 'Language Isolate',
-    characteristics: ['Language Isolate', 'Agglutinative', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: ['Language Isolate', 'Agglutinative', 'No grammatical gender'],
     summary:
-      "Timucua was the language of the Timucua people of northern Florida and southern Georgia. It is known largely from 17th-century Spanish missionary texts and became extinct in the 18th century.",
-    reasonsForDecline: [
-      {
-        category: 'Colonial Policy',
-        description:
-          'The Spanish mission system concentrated Timucua populations, introducing devastating European diseases that reduced the population by over 90%.',
-      },
-      {
-        category: 'War & Conflict',
-        description:
-          'English and Creek raids from the north in the early 1700s destroyed the remaining Timucua communities and enslaved survivors.',
-      },
-    ],
+      "Timucua is a language isolate formerly spoken in northern and central Florida and southern Georgia. Most of what is known comes from the work of the Franciscan missionary Francisco Pareja.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      'Timucua is documented in four catechisms and a grammar compiled by Spanish Franciscan missionaries; the corpus is studied by scholars of Southeastern Native languages.',
+      "From 1612 Pareja published several Spanish–Timucua catechisms and a grammar, which are among the few surviving sources.",
   },
   {
     id: 'yaghan',
@@ -1339,28 +1046,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Yahgan_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: no native speakers since 2022",
     region: 'Americas',
     country: 'Chile',
     coordinates: [-54.9, -68.0],
     family: 'Language Isolate',
-    characteristics: ['Language Isolate', 'Complex consonant clusters', 'No grammatical gender'],
+    characteristics: ['Language Isolate', 'No grammatical gender'],
     summary:
-      'Yaghan (Yámana) is a language isolate of Tierra del Fuego, once spoken by the southernmost people in the world. The last fluent native speaker Cristina Calderón died in 2022. The Yaghan community retains a distinct cultural identity and revival efforts are ongoing.',
-    reasonsForDecline: [
-      {
-        category: 'Colonial Policy',
-        description:
-          'European contact from the 19th century introduced disease and displacement; the Yaghan population collapsed from an estimated 3,000 to fewer than 200 within decades.',
-      },
-      {
-        category: 'Economic Displacement',
-        description:
-          'The shift to Spanish and the collapse of traditional subsistence drew Yaghan families into Chilean and Argentine settlements, abandoning the language.',
-      },
-    ],
+      "Yaghan (Yámana) is a language isolate of the Yahgan people of Tierra del Fuego. No native speakers remain since the death of Cristina Calderón in 2022.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      'Cristina Calderón and her daughter worked with linguists to produce a Yaghan dictionary, CD of songs, and cultural archive. The community in Villa Ukika maintains cultural and language reclamation activities.',
+      "A 2017 workshop of Chile's national Indigenous development corporation planned a Yahgan curriculum, and a language nest was planned in 2019.",
   },
   {
     id: 'lenape',
@@ -1370,28 +1068,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Delaware_languages",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
-    speakerCount: 0,
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 2,
+    speakerSource: "Wikipedia: two first-language Munsee speakers (2018)",
     region: 'Americas',
     country: 'United States',
     coordinates: [40.5, -75.0],
     family: 'Algonquian',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No grammatical gender', 'No tone'],
+    characteristics: [],
     summary:
-      "Lenape (Delaware) comprises two related languages, Unami and Munsee. Unami, this entry, has no first-language speakers left but is spoken fluently by some who learned it.",
+      "Lenape (Delaware) comprises two closely related Eastern Algonquian languages, Unami and Munsee. Unami, this entry, is extinct as a first language in Oklahoma but is spoken fluently by some who learned it.",
     reasonsForDecline: [
       {
         category: 'Colonial Policy',
-        description:
-          'Successive forced removals from the Delaware Valley to Ohio, then Kansas, then Indian Territory (Oklahoma) shattered the speech community over the 18th and 19th centuries.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Federal boarding schools punished Lenape children for speaking their language, severing intergenerational transmission.',
+        description: "Contact with European settlers led to the displacement of Lenape people from their homeland in a series of forced population movements.",
       },
     ],
     revitalizationEfforts:
-      'The Lenape Language Preservation Project offers online classes and digital resources. The Delaware Tribe of Indians and Delaware Nation in Oklahoma support community language programs using historical documentation.',
+      "Practical orthographies for both languages have been created through preservation and documentation projects.",
   },
   {
     id: 'tunica',
@@ -1401,24 +1095,20 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Tunica_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: no native speakers; 60 second-language speakers (2023)",
     region: 'Americas',
     country: 'United States',
     coordinates: [31.0, -91.5],
     family: 'Language Isolate',
-    characteristics: ['Language Isolate', 'Polysynthetic', 'Small phoneme inventory'],
+    characteristics: ['Language Isolate', 'Small phoneme inventory'],
     summary:
-      'Tunica is a language isolate of the Lower Mississippi River, historically spoken by the Tunica people in what is now Louisiana and Mississippi. The last fluent speaker Sesostrie Youchigant died in the 1940s. The Tunica-Biloxi Tribe maintains an active reclamation program.',
+      "Tunica is a language isolate once spoken in the Central and Lower Mississippi Valley. Its last known native speaker, Sesostrie Youchigant, died in 1948.",
     reasonsForDecline: [
       {
-        category: 'Colonial Policy',
-        description:
-          'French colonization and the impact of disease epidemics in the 18th century devastated Tunica communities along the Mississippi.',
-      },
-      {
-        category: 'Economic Displacement',
-        description:
-          'Integration into the English-speaking economy of Louisiana shifted Tunica families to English and French within a few generations.',
+        category: 'War & Conflict',
+        description: "The Tunica suffered many deaths from Eurasian diseases, warfare and social disruption.",
       },
     ],
     revitalizationEfforts:
@@ -1432,28 +1122,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Miami%E2%80%93Illinois_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last native speaker died in the 1960s",
     region: 'Americas',
     country: 'United States',
     coordinates: [41.0, -86.0],
     family: 'Algonquian',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No tone'],
+    characteristics: ['Agglutinative'],
     summary:
-      'Miami (Myaamia) is an Algonquian language of the Miami tribe, historically spoken in the Wabash River valley of Indiana. The last fluent speaker died in the mid-20th century, but the Miami Tribe of Oklahoma has led one of the most successful language reclamation movements in North America.',
+      "Miami (Myaamia), part of Miami–Illinois, is an Algonquian language historically spoken in Indiana, Illinois and neighbouring areas. The last native speaker died in the 1960s, and there is now an effort to revive it.",
     reasonsForDecline: [
       {
         category: 'Colonial Policy',
-        description:
-          'Forced removal to Kansas in the 1840s and later to Oklahoma separated the Miami from their homeland and fragmented the speech community.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Federal boarding schools and English-only education policies eliminated Miami as a home language within two generations.',
+        description: "The Miami were split in 1847 between those remaining in Indiana and those leaving for Kansas, later moving on to Indian Territory.",
       },
     ],
     revitalizationEfforts:
-      'The Myaamia Center at Miami University is a leading language reclamation program, producing dictionaries, digital learning tools, and a growing community of second-language speakers from archival missionary documentation.',
+      "The Myaamia Center, a joint venture of the Miami Tribe and Miami University, supports research, education and outreach.",
   },
   {
     id: 'kaurna',
@@ -1463,28 +1149,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Kaurna_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last native speaker died 1929",
     region: 'Oceania',
     country: 'Australia',
     coordinates: [-34.9, 138.6],
     family: 'Pama-Nyungan',
-    characteristics: ['Polysynthetic', 'Ergative alignment', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: [],
     summary:
-      'Kaurna is the Aboriginal language of the Adelaide Plains in South Australia. It ceased to be spoken as a first language in the early 20th century, but has become one of the most successful Aboriginal language revival stories, with a growing community of second-language speakers.',
+      "Kaurna is a Pama–Nyungan language of the Adelaide Plains in South Australia. It ceased to be spoken on an everyday basis in the 19th century and is being revived.",
     reasonsForDecline: [
       {
         category: 'Colonial Policy',
-        description:
-          'British colonization of South Australia from 1836 displaced Kaurna people from their land and introduced disease, reducing the population drastically.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Mission schools and government assimilation policies punished Aboriginal languages, preventing Kaurna from being passed to children.',
+        description: "The Kaurna were pushed off their traditional lands by the colonisation of South Australia, and their population declined.",
       },
     ],
     revitalizationEfforts:
-      'The Kaurna Warra Pintyanthi project at the University of Adelaide has reconstructed Kaurna from 19th-century missionary records. The language is now taught in schools, used in place naming, and spoken at public events.',
+      "Kaurna Warra Pintyanthi has worked with Adelaide City Council on dual place names, and courses in the language have been run at Tauondi Aboriginal College.",
   },
   {
     id: 'narragansett',
@@ -1494,28 +1176,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Narragansett_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Wikipedia: tribe has begun revival efforts",
     speakerCount: 0,
+    speakerSource: "Wikipedia: extinct",
     region: 'Americas',
     country: 'United States',
     coordinates: [41.5, -71.5],
     family: 'Algonquian',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No grammatical gender', 'No tone'],
+    characteristics: [],
     summary:
-      'Narragansett is an Algonquian language of the Narragansett people of Rhode Island. It ceased to be spoken in the 19th century, but the Narragansett Indian Tribe retains a distinct identity and is reclaiming the language from colonial-era documentation.',
+      "Narragansett is an Algonquian language formerly spoken in most of what is now Rhode Island.",
     reasonsForDecline: [
       {
-        category: 'Colonial Policy',
-        description:
-          'King Philip\u2019s War (1675–76) devastated Narragansett communities; the Great Swamp Massacre killed a large portion of the population.',
-      },
-      {
         category: 'Forced Assimilation',
-        description:
-          'English-only schooling and the loss of tribal recognition (1880–1978) eroded the last domains of language use.',
+        description: "The language became almost entirely extinct through cultural assimilation during centuries of European colonisation.",
       },
     ],
     revitalizationEfforts:
-      "The Narragansett Indian Tribe has begun revival efforts with new teaching programs. Roger Williams’ 1643 book is an early record of the language.",
+      "The tribe has begun revival efforts based on early 20th-century books and manuscripts, with new teaching programmes.",
   },
   {
     id: 'barngarla',
@@ -1525,28 +1203,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Barngarla_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last native speaker died 1964",
     region: 'Oceania',
     country: 'Australia',
     coordinates: [-34.1, 135.9],
     family: 'Pama-Nyungan',
-    characteristics: ['Polysynthetic', 'Ergative alignment', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: ['Ergative alignment'],
     summary:
-      'Barngarla is the Aboriginal language of the Eyre Peninsula in South Australia. It ceased to be spoken in the mid-20th century after decades of assimilation policies. The Barngarla people have led a determined language revival using Lutheran missionary records.',
-    reasonsForDecline: [
-      {
-        category: 'Colonial Policy',
-        description:
-          'European pastoral expansion from the 1840s displaced Barngarla people from their land and introduced disease and violence.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Mission schools and the Stolen Generations policies removed children from families and punished Aboriginal languages, severing transmission.',
-      },
-    ],
+      "Barngarla, formerly known as Parnkalla, is an Aboriginal language of the Eyre Peninsula in South Australia. It was formerly extinct and has been undergoing revival since 2012.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      'The Barngarla Language Initiative, led by Ghil\u2019ad Zuckermann and the Barngarla community, uses 19th-century Lutheran missionary dictionaries to teach the language through community workshops and digital resources.',
+      "Since 2012 Ghil'ad Zuckermann has worked with the Barngarla community to revive the language from a dictionary recorded by the missionary Clamor Schürmann in 1844.",
   },
   {
     id: 'arikara',
@@ -1554,30 +1223,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Sáhniš',
     glottocode: 'arik1262',
     wikipedia: "https://en.wikipedia.org/wiki/Arikara_language",
-    egidsLevel: '9',
-    egidsLabel: 'Dormant',
-    speakerCount: 0,
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 10,
+    speakerSource: "Wikipedia: 10 (2007)",
     region: 'Americas',
     country: 'United States',
     coordinates: [47.5, -101.5],
     family: 'Caddoan',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No grammatical gender', 'No tone'],
+    characteristics: [],
     summary:
-      "Arikara (Sáhniš) is a Caddoan language of the Arikara people of Fort Berthold Reservation, North Dakota. One of the last fluent speakers, Maude Starr, died in 2010; revitalization continues.",
+      "Arikara (Sáhniš) is a Caddoan language of the Arikara people, who live mainly on the Fort Berthold Reservation in North Dakota.",
     reasonsForDecline: [
       {
         category: 'Colonial Policy',
-        description:
-          'Smallpox epidemics in the 1780s and 1830s killed the majority of Arikara speakers, reducing the population from thousands to a few hundred.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'Federal boarding schools and the flooding of the Fort Berthold reservation by the Garrison Dam (1953) dispersed Arikara families and disrupted remaining language transmission.',
+        description: "Smallpox epidemics from the late 18th century drastically reduced the Arikara population.",
       },
     ],
     revitalizationEfforts:
-      'The Three Affiliated Tribes Language Department offers Arikara classes, produces digital learning materials, and maintains a language archive with elder recordings and historical documentation.',
+      "The language is taught at Fort Berthold Community College, White Shield School and the Arikara Cultural Center.",
   },
   {
     id: 'nanticoke',
@@ -1587,28 +1252,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Nanticoke_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: extinct",
     region: 'Americas',
     country: 'United States',
     coordinates: [38.7, -75.7],
     family: 'Algonquian',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No grammatical gender', 'No tone'],
+    characteristics: [],
     summary:
-      'Nanticoke is an Algonquian language of the Nanticoke people of the Delmarva Peninsula. The language has been dormant since the 19th century, but the Nanticoke Indian Association maintains a cultural identity and is working to reclaim the language from historical records.',
-    reasonsForDecline: [
-      {
-        category: 'Colonial Policy',
-        description:
-          'European settlement of the Eastern Shore from the 17th century onward displaced Nanticoke communities and restricted access to traditional lands.',
-      },
-      {
-        category: 'Economic Displacement',
-        description:
-          'Integration into the English-speaking economy of the Chesapeake region shifted Nanticoke families to English within a few generations.',
-      },
-    ],
+      "Nanticoke is an Algonquian language once spoken in Delaware and Maryland, now extinct and known only from a few brief glossaries.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      "The Nanticoke Indian Association and linguists are working to revive the language; a revitalization book was published in 2023.",
+      "A book for the revitalisation of the language was published in 2023.",
   },
   {
     id: 'catawba',
@@ -1618,28 +1274,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Catawba_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last fluent native speaker died 1959",
     region: 'Americas',
     country: 'United States',
     coordinates: [34.5, -81.0],
     family: 'Siouan',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No grammatical gender', 'No tone'],
+    characteristics: ['No grammatical gender'],
     summary:
-      'Catawba is a Siouan language of the Catawba River valley in South Carolina. The last fluent speaker died in the 1950s, but the Catawba Indian Nation maintains a strong tribal identity and language reclamation efforts are ongoing.',
-    reasonsForDecline: [
-      {
-        category: 'Colonial Policy',
-        description:
-          'European disease and warfare in the 18th century reduced the Catawba population drastically; the tribe was confined to a small reservation by 1764.',
-      },
-      {
-        category: 'Forced Assimilation',
-        description:
-          'English-language schooling and economic integration with surrounding South Carolina communities eliminated Catawba as a home language by the mid-20th century.',
-      },
-    ],
+      "Catawba is one of two Catawban languages of the eastern United States. Its last native fluent speaker, Samuel Taylor Blue, died in 1959.",
+    reasonsForDecline: [],
     revitalizationEfforts:
-      "The Catawba people are working to revitalize the language, including through an alphabet and app from the Catawba Language Project.",
+      "The Catawba are working to revitalise the language, and the Catawba Language Project has created an alphabet.",
   },
   {
     id: 'sami-ak',
@@ -1649,19 +1296,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Akkala_S%C3%A1mi",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last fluent native speaker died 2003",
     region: 'Europe',
     country: 'Russia',
     coordinates: [67.5, 31.0],
     family: 'Uralic — Sámi',
-    characteristics: ['Consonant gradation', 'Agglutinative', 'No grammatical gender', 'Vowel length contrast'],
+    characteristics: ['Consonant gradation'],
     summary:
-      "Akkala Sámi was a Sámi language of the inland Kola Peninsula in Russia. The last fluent native speaker, Maria Sergina, died in 2003, and UNESCO listed the language as extinct in 2010.",
-    reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Soviet boarding school policies removed Sámi children from families and enforced Russian-only education, severing transmission.' },
-      { category: 'Urbanization', description: 'Relocation of Sámi families to industrial towns on the Kola Peninsula replaced daily Sámi use with Russian.' },
-    ],
-    revitalizationEfforts: 'Sámi cultural organizations on the Kola Peninsula work with archival documentation to teach Akkala Sámi words and phrases to community members.',
+      "Akkala Sámi was a Sámi language of villages on the Kola Peninsula in Russia. Its last fluent native speaker, Maria Sergina, died in 2003.",
+    reasonsForDecline: [],
   },
   {
     id: 'yaghan-8b',
@@ -1671,18 +1316,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Patwin_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
+    levelSource: "ELCat: critically endangered",
     speakerCount: 1,
+    speakerSource: "Wikipedia: one first-language speaker (2021)",
     region: 'Americas',
     country: 'United States',
     coordinates: [38.8, -122.0],
     family: 'Wintuan',
-    characteristics: ['Agglutinative', 'No grammatical gender', 'Small phoneme inventory', 'Vowel length contrast'],
+    characteristics: ['Vowel length contrast'],
     summary:
       "Patwin is a Wintuan language of northern California. One first-language speaker was documented as of 2021.",
-    reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'The California Gold Rush and subsequent state-sanctioned violence against Indigenous peoples devastated Patwín communities in the mid-19th century.' },
-      { category: 'Forced Assimilation', description: 'English-only boarding schools and the destruction of traditional village life eliminated Patwín as a home language within two generations.' },
-    ],
+    reasonsForDecline: [],
     revitalizationEfforts:
       "Patwin language classes have been taught at the Yocha Dehe Wintun Nation tribal school, and its cultural center holds a Patwin research collection.",
   },
@@ -1692,21 +1336,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Tsuut\'ina',
     glottocode: 'sars1236',
     wikipedia: "https://en.wikipedia.org/wiki/Tsuut%CA%BCina_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 150,
     speakerSource: "Wikipedia: 2016 Canadian census, 150 speakers",
     region: 'Americas',
     country: 'Canada',
     coordinates: [51.0, -114.0],
     family: 'Na-Dené',
-    characteristics: ['Polysynthetic', 'Tone system'],
+    characteristics: ['Tone system'],
     summary:
-      "Tsuut'ina (Sarsi) is an Athabaskan language of the Tsuut'ina Nation near Calgary, Alberta. It is critically endangered: the 2016 census counted 150 speakers, 80 of them with it as mother tongue.",
-    reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Canadian residential schools punished Tsuut\'ina children for speaking their language, breaking intergenerational transmission for multiple generations.' },
-      { category: 'Urbanization', description: 'Proximity to Calgary drew younger Tsuut\'ina into English-dominant urban life, leaving the language without a daily domain.' },
-    ],
+      "Tsuut'ina (Sarsi) is an Athabaskan language of the Tsuut'ina Nation near Calgary. The 2016 census counted 150 speakers, 80 of them with it as mother tongue.",
+    reasonsForDecline: [],
     revitalizationEfforts:
       "The Tsuut'ina Gunaha Institute works to create new fluent speakers, including full K–4 immersion schooling on the Nation.",
   },
@@ -1718,20 +1360,28 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Yurok_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
     speakerSource: "Wikipedia: last native speaker died 2013 (second-language speakers not counted)",
     region: 'Americas',
     country: 'United States',
     coordinates: [41.4, -124.0],
     family: 'Algic',
-    characteristics: ['Polysynthetic', 'Vowel length contrast', 'No grammatical gender', 'Agglutinative'],
+    characteristics: ['Vowel length contrast', 'No grammatical gender'],
     summary:
-      "Yurok is an Algic language of the Yurok people of northwestern California. The last known native speaker, Archie Thompson, died in 2013. A strong revival has produced second-language speakers.",
+      "Yurok is an Algic language of the Yurok people on the far north coast of California. The last known native speaker, Archie Thompson, died in 2013.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'The Gold Rush and the Hoopa Valley Reservation system concentrated Yurok people away from their river villages and into English-speaking institutions.' },
-      { category: 'Forced Assimilation', description: 'Boarding schools in California punished Yurok children for speaking their language, severing transmission by the mid-20th century.' },
+      {
+        category: 'Colonial Policy',
+        description: "Decline began during the California Gold Rush with the influx of settlers and the diseases they brought.",
+      },
+      {
+        category: 'Forced Assimilation',
+        description: "Native American boarding schools run by the US government contributed to the decline.",
+      },
     ],
-    revitalizationEfforts: 'The Yurok Tribe\'s Language Program runs immersion schools, a master-apprentice program, and digital learning tools, and has successfully produced new fluent speakers.',
+    revitalizationEfforts:
+      "As of 2014, six schools in Northern California taught Yurok.",
   },
   {
     id: 'kung-ekoka',
@@ -1741,19 +1391,16 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/%C7%83Kung_languages",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
-    speakerCount: 4,
+    levelSource: "not confirmed",
+    speakerCount: null,
     region: 'Africa',
     country: 'Namibia',
     coordinates: [-19.5, 21.0],
     family: 'Kx\'a',
-    characteristics: ['Click consonants', 'Tone system', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: ['Click consonants', 'Tone system'],
     summary:
-      "K'ung-Ekoka refers to a variety of the ǃKung (Ju) dialect continuum of Namibia, Botswana and Angola. ǃKung as a whole has roughly 15,000 speakers; the figure for this variety is not confirmed.",
-    reasonsForDecline: [
-      { category: 'Economic Displacement', description: 'Displacement from the Kalahari by conservation and ranching policies forced K\'ung communities into settlements where dominant languages prevail.' },
-      { category: 'Global Dominance', description: 'Afrikaans, English, and Tswana dominate education and employment, leaving K\'ung-Ekoka without a public domain.' },
-    ],
-    revitalizationEfforts: 'Community organizations document K\'ung-Ekoka with the last speakers and produce teaching materials for local schools.',
+      "K'ung-Ekoka refers to a variety of the ǃKung (Ju) dialect continuum of Namibia, Botswana and Angola.",
+    reasonsForDecline: [],
   },
   {
     id: 'taushiro-8b',
@@ -1763,20 +1410,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Oro_Win_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 12,
     speakerSource: "Wikipedia: 12 speakers reported (2015)",
     region: 'Americas',
     country: 'Brazil',
     coordinates: [-11.3, -65.5],
     family: 'Chapacuran',
-    characteristics: ['Agglutinative', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: [],
     summary:
-      'Oro Win is a Chapacuran language of the Amazon basin in Rondônia, Brazil. Only a handful of elderly speakers remain after the group was nearly exterminated by rubber tappers in the mid-20th century.',
-    reasonsForDecline: [
-      { category: 'War & Conflict', description: 'Rubber tappers massacred the Oro Win in the 1960s, reducing the population to a few families and destroying the speech community.' },
-      { category: 'Global Dominance', description: 'Portuguese dominates all public life in Rondônia; Oro Win survives only in the memories of a few elderly individuals.' },
-    ],
-    revitalizationEfforts: 'The Oro Win community works with linguists at the University of Brasília to document the language and teach it to younger members.',
+      "Oro Win is a moribund Chapacuran language spoken along the upper Pacaás Novos River in Brazil. Reports from 2010 and 2015 give six and twelve speakers.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "There are efforts to increase the use of Oro Win in the community.",
   },
   {
     id: 'pawnee-8b',
@@ -1786,19 +1432,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Pawnee_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
-    speakerCount: 6,
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 9,
+    speakerSource: "Wikipedia: fewer than 10 (2007)",
     region: 'Americas',
     country: 'United States',
     coordinates: [41.0, -97.5],
     family: 'Caddoan',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No grammatical gender', 'No tone'],
+    characteristics: ['Polysynthetic', 'No grammatical gender'],
     summary:
       "Pawnee is a Caddoan language of the Pawnee people of Oklahoma. Fewer than 10 native speakers remained as of 2007, and the Skiri dialect became extinct in 2001.",
-    reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'Forced removal from Nebraska to Indian Territory (Oklahoma) in the 1870s shattered Pawnee communities and their language ecology.' },
-      { category: 'Forced Assimilation', description: 'Federal boarding schools punished Pawnee children for speaking their language, breaking transmission across multiple generations.' },
-    ],
-    revitalizationEfforts: 'The Pawnee Nation Language Program offers classes, produces a dictionary and digital resources, and runs elder-led immersion sessions.',
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "The Pawnee Nation has been developing teaching materials for the local high school and adult classes.",
   },
   {
     id: 'sireniki',
@@ -1808,19 +1454,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Sirenik_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
+    speakerSource: "Wikipedia: last native speaker died 1997",
     region: 'Asia',
     country: 'Russia',
     coordinates: [64.0, -173.0],
     family: 'Eskimo-Aleut',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'Ergative alignment', 'Small phoneme inventory'],
+    characteristics: ['Polysynthetic', 'Agglutinative', 'Ergative alignment'],
     summary:
-      'Sireniki is an Eskimo language of the Chukchi Peninsula in far eastern Russia, possibly a distinct branch within the Eskimo family. The last fluent speaker died in 1997, though archival documentation preserves some of the language.',
-    reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Soviet boarding schools enforced Russian-only education for Indigenous children of Chukotka, eliminating Sireniki transmission.' },
-      { category: 'Urbanization', description: 'Consolidation of Sireniki villages into larger settlements replaced the language with Chukchi and Russian.' },
-    ],
-    revitalizationEfforts: 'Linguist Nikolai Vakhtin documented Sireniki with the last speakers, producing a grammar and vocabulary archive for academic use.',
+      "Sireniki is an extinct Eskaleut language once spoken in and around the village of Sireniki in Chukotka, Russia. Its last native speaker, Vyjye (Valentina Wye), died in 1997.",
+    reasonsForDecline: [],
   },
   {
     id: 'chemehuevi',
@@ -1830,19 +1474,16 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Colorado_River_Numic_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
-    speakerCount: 3,
+    levelSource: "not confirmed",
+    speakerCount: null,
     region: 'Americas',
     country: 'United States',
     coordinates: [34.3, -114.6],
     family: 'Uto-Aztecan',
-    characteristics: ['Agglutinative', 'No grammatical gender', 'Vowel length contrast', 'Small phoneme inventory'],
+    characteristics: ['Agglutinative'],
     summary:
-      'Chemehuevi is a Uto-Aztecan language of the Chemehuevi people of the Colorado River basin in California and Arizona. Only a few elderly speakers remain, but the tribe runs language classes.',
-    reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'European settlement of the Colorado River basin displaced Chemehuevi communities and restricted access to traditional lands and resources.' },
-      { category: 'Forced Assimilation', description: 'English-only schooling and integration into the regional economy shifted Chemehuevi families to English within two generations.' },
-    ],
-    revitalizationEfforts: 'The Colorado River Indian Tribes and Chemehuevi Tribe offer language classes using documentation by linguist Margaret Press and elder recordings.',
+      "Chemehuevi is one of the three major dialect groups of Colorado River Numic, a Uto-Aztecan dialect chain stretching from southeastern California to Colorado.",
+    reasonsForDecline: [],
   },
   {
     id: 'khalaj',
@@ -1852,20 +1493,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Khalaj_language",
     egidsLevel: '6b',
     egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 20000,
     speakerSource: 'ELCat: 20,000 (data from the 1970s)',
     region: 'Asia',
     country: 'Iran',
     coordinates: [34.8, 49.0],
     family: 'Turkic',
-    characteristics: ['Vowel harmony', 'Agglutinative', 'SOV word order', 'No grammatical gender'],
+    characteristics: ['Vowel harmony', 'SOV word order', 'No grammatical gender'],
     summary:
-      'Khalaj is a unique Turkic language spoken in central Iran, notable for preserving features not found in any other Turkic language.',
+      "Khalaj is a Turkic language of central Iran that forms its own branch of the family and keeps many old Turkic features, though it has become widely Persianised.",
     reasonsForDecline: [
-      { category: 'Global Dominance', description: 'Persian dominates education, media, and government in Iran, leaving Khalaj with no public domain of use.' },
-      { category: 'Urbanization', description: 'Younger Khalaj speakers have shifted to Persian and Azerbaijani Turkish for economic and social mobility.' },
+      {
+        category: 'Forced Assimilation',
+        description: "Surveys have found that most young Khalaj parents do not pass the language on to their children.",
+      },
     ],
-    revitalizationEfforts: 'Linguist Gerhard Doerfer documented Khalaj extensively in the 1960s–70s; the archive is used by scholars and interested community members.',
+    revitalizationEfforts:
+      "Gerhard Doerfer first described Khalaj scientifically and showed it to be a separate branch of Turkic.",
   },
   {
     id: 'wardaman',
@@ -1873,21 +1518,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Wardaman',
     glottocode: 'ward1246',
     wikipedia: "https://en.wikipedia.org/wiki/Wardaman_language",
-    egidsLevel: '8b',
-    egidsLabel: 'Nearly Extinct',
-    speakerCount: 4,
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 50,
+    speakerSource: "ELCat: 50 (1983)",
     region: 'Oceania',
     country: 'Australia',
     coordinates: [-15.5, 131.0],
     family: 'Australian — non-Pama-Nyungan',
-    characteristics: ['Polysynthetic', 'Ergative alignment', 'Small phoneme inventory'],
+    characteristics: ['Ergative alignment', 'Small phoneme inventory'],
     summary:
-      'Wardaman is an Australian Aboriginal language of the Katherine region of the Northern Territory. Only a handful of elderly speakers remain, but the community is documenting the language with linguists.',
-    reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'European pastoral expansion in the Northern Territory displaced Wardaman people from their country and introduced disease and violence.' },
-      { category: 'Forced Assimilation', description: 'Mission schools and the Stolen Generations policies removed children from families and punished Aboriginal languages, severing transmission.' },
-    ],
-    revitalizationEfforts: 'The Wardaman community works with linguists to produce a dictionary and teaching materials; elder recordings are used in local cultural programs.',
+      "Wardaman is an Australian Aboriginal language isolate, one of the northern non-Pama–Nyungan languages.",
+    reasonsForDecline: [],
   },
   {
     id: 'ngalakan',
@@ -1895,22 +1538,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Ngalakan',
     glottocode: 'ngal1293',
     wikipedia: "https://en.wikipedia.org/wiki/Ngalakgan_language",
-    egidsLevel: '8b',
-    egidsLabel: 'Nearly Extinct',
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 2,
     speakerSource: "Wikipedia: two partial speakers (2018)",
     region: 'Oceania',
     country: 'Australia',
     coordinates: [-14.0, 134.5],
     family: 'Australian — non-Pama-Nyungan',
-    characteristics: ['Polysynthetic', 'Ergative alignment', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: ['Polysynthetic', 'Ergative alignment'],
     summary:
-      "Ngalakan is an Aboriginal language of the Northern Territory that children have not fully acquired since the 1930s. Only two partial speakers remained as of 2018.",
-    reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Mission settlements and government assimilation policies concentrated Ngalakan people into mixed-language communities, replacing daily language use.' },
-      { category: 'Global Dominance', description: 'English and Kriol have become the dominant languages in Arnhem Land communities, leaving Ngalakan without a daily domain.' },
-    ],
-    revitalizationEfforts: 'Community organizations document Ngalakan with the last speakers and use archival recordings in cultural education programs.',
+      "Ngalakan is an Aboriginal language of the Roper River region in the Northern Territory that children have not fully acquired since the 1930s. Only two partial speakers remained as of 2018.",
+    reasonsForDecline: [],
   },
   {
     id: 'wappo',
@@ -1920,20 +1560,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Wappo_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
     speakerSource: "Wikipedia: last fluent speaker died 1990",
     region: 'Americas',
     country: 'United States',
     coordinates: [38.5, -122.5],
     family: 'Language Isolate',
-    characteristics: ['Language Isolate', 'Agglutinative', 'Small phoneme inventory'],
+    characteristics: [],
     summary:
-      "Wappo was spoken in the Alexander Valley north of San Francisco. The last fluent speaker, Laura Fish Somersal, died in 1990; there are some revival efforts.",
+      "Wappo was spoken in the Alexander Valley north of San Francisco. Its last fluent speaker, Laura Fish Somersal, died in 1990.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'Spanish missions, Mexican ranchos, and American settlement successively displaced Wappo communities from their ancestral lands in the Napa Valley.' },
-      { category: 'Forced Assimilation', description: 'English-only schooling and the economic dominance of English eliminated Wappo as a home language by the mid-20th century.' },
+      {
+        category: 'Global Dominance',
+        description: "The loss of the language is attributed to a preference for English in schools and workplaces.",
+      },
     ],
-    revitalizationEfforts: 'The Wappo community uses documentation by linguists Robert Oswalt and others to develop language learning resources.',
+    revitalizationEfforts:
+      "There are some plans and efforts to revive the language.",
   },
   {
     id: 'ainu-8b',
@@ -1941,20 +1585,23 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Aynu itak',
     glottocode: 'sakh1245',
     wikipedia: "https://en.wikipedia.org/wiki/Sakhalin_Ainu_language",
-    egidsLevel: '9',
-    egidsLabel: 'Dormant',
+    egidsLevel: '10',
+    egidsLabel: 'Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
     speakerSource: "Wikipedia: extinct since 1994",
     region: 'Asia',
     country: 'Japan',
     coordinates: [46.5, 142.0],
     family: 'Language Isolate',
-    characteristics: ['Language Isolate', 'Agglutinative', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: [],
     summary:
-      "Sakhalin Ainu was the Ainu language, or group of languages, of Sakhalin Island. It became extinct in 1994 with the death of Tahkonanna in Japan.",
+      "Sakhalin Ainu was the Ainu language, or group of languages, of Sakhalin Island. It became extinct in Japan in 1994 with the death of Tahkonanna.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'Japanese colonization of Hokkaido and Sakhalin from the 19th century onward imposed Japanese as the sole language of education and government.' },
-      { category: 'Forced Assimilation', description: 'The Former Aborigines Protection Act (1899) forced Ainu into Japanese-language schooling and agriculture, eliminating language transmission.' },
+      {
+        category: 'War & Conflict',
+        description: "After the Second World War, when Sakhalin came under Soviet control, all but about 100 of its Ainu were deported to Japan.",
+      },
     ],
     revitalizationEfforts:
       "Recorded narratives, including those collected by Piłsudski, document the language.",
@@ -1967,42 +1614,45 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Tofa_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 40,
     speakerSource: "Wikipedia: estimates range from fewer than 40 to 67",
     region: 'Asia',
     country: 'Russia',
-    coordinates: [53.0, 93.5],
+    coordinates: [53.71, 98.38],
     family: 'Turkic',
-    characteristics: ['Vowel harmony', 'Agglutinative', 'SOV word order', 'Evidentiality'],
+    characteristics: ['Vowel harmony', 'Agglutinative'],
     summary:
-      'Tofa is a severely endangered Turkic language spoken by the Tofalar (Tofa) people of the Sayan Mountains in southern Siberia. Only a handful of elderly speakers remain.',
+      "Tofa is a Turkic language of the Tofalar, an Indigenous people of Irkutsk Oblast in Siberia.",
     reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Soviet boarding schools enforced Russian-only education for Tofalar children, eliminating intergenerational transmission.' },
-      { category: 'Economic Displacement', description: 'The Soviet collectivization of reindeer herding forced Tofalar into settled communities where Russian became the daily language.' },
+      {
+        category: 'Economic Displacement',
+        description: "Reindeer herding, the traditional livelihood, has greatly declined since the 20th century.",
+      },
+      {
+        category: 'Global Dominance',
+        description: "Contact with Russian has been extensive since 1926, with Russian migration and intermarriage.",
+      },
     ],
-    revitalizationEfforts: 'Linguists have documented Tofa extensively; community members and academics use the documentation to develop language learning materials.',
   },
   {
     id: 'diamond',
     name: 'Homshetsi',
     autonym: 'Հոմշեցի',
-    glottocode: 'degi1238',
+    glottocode: 'hams1239',
     wikipedia: "https://en.wikipedia.org/wiki/Homshetsi_dialect",
-    egidsLevel: '8b',
-    egidsLabel: 'Nearly Extinct',
-    speakerCount: 4,
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: null,
     region: 'Asia',
     country: 'Turkey',
     coordinates: [41.39, 41.42],
     family: 'Indo-European — Armenian',
-    characteristics: ['Agglutinative', 'No grammatical gender', 'Vowel length contrast', 'Small phoneme inventory'],
+    characteristics: [],
     summary:
-      "Homshetsi is an archaic Armenian variety spoken by some Hemshin communities in northeastern Turkey, Abkhazia, Russia and Central Asia. UNESCO classes it as severely endangered. The speaker figure shown here is not confirmed.",
-    reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Turkish national policy enforces Turkish as the sole language of education and public life, leaving no domain for Homshetsi.' },
-      { category: 'Urbanization', description: 'Migration from Hemshin villages to Turkish cities has shifted younger generations entirely to Turkish.' },
-    ],
-    revitalizationEfforts: 'Academic linguists document Homshetsi; the diaspora community in Armenia and Russia maintains cultural organizations.',
+      "Homshetsi is an archaic Armenian dialect or language spoken by Hemshin groups in northeastern Turkey, Abkhazia, Russia and Central Asia. UNESCO classes it as severely endangered.",
+    reasonsForDecline: [],
   },
   {
     id: 'muru-8b',
@@ -2012,16 +1662,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Womo_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
-    speakerCount: 2,
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 6,
+    speakerSource: "Wikipedia: 6 (2016)",
     region: 'Oceania',
     country: 'Papua New Guinea',
     coordinates: [-2.946, 141.848],
     family: 'Sko',
-    characteristics: ['Agglutinative', 'No grammatical gender', 'Small phoneme inventory', 'SOV word order'],
+    characteristics: ['SOV word order'],
     summary:
-      "Womo is a Papuan language of Sandaun Province, Papua New Guinea, spoken in Onei village. It is closely paired with Sumararu.",
+      "Womo and Sumararu are closely paired Papuan varieties; Womo is spoken in Onei village, Sandaun Province, Papua New Guinea.",
     reasonsForDecline: [],
-    
   },
   {
     id: 'chickasaw',
@@ -2029,22 +1680,30 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Chikasha',
     glottocode: 'chic1270',
     wikipedia: "https://en.wikipedia.org/wiki/Chickasaw_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 50,
     speakerSource: "Wikipedia: UNESCO, about 50 speakers (2019)",
     region: 'Americas',
     country: 'United States',
     coordinates: [34.5, -96.5],
     family: 'Muskogean',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No grammatical gender', 'No tone'],
+    characteristics: ['Agglutinative', 'No grammatical gender', 'No tone'],
     summary:
-      'Chickasaw is a Muskogean language of the Chickasaw Nation in south-central Oklahoma. Only a small number of elderly fluent speakers remain, but the Chickasaw Nation runs one of the most well-funded language programs in the US.',
+      "Chickasaw is a Muskogean language of the Chickasaw people. Most speakers are older and their number has been declining rapidly.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'Forced removal from Mississippi and Alabama to Indian Territory (Oklahoma) on the Trail of Tears in the 1830s devastated Chickasaw communities.' },
-      { category: 'Forced Assimilation', description: 'Federal boarding schools punished Chickasaw children for speaking their language, severing transmission for multiple generations.' },
+      {
+        category: 'Colonial Policy',
+        description: "The Chickasaw were forced to sell their country in 1832 and move to Indian Territory during the era of Indian Removal.",
+      },
+      {
+        category: 'Forced Assimilation',
+        description: "Boarding schools in the 20th century, along with removal, left knowledge of the language much diminished.",
+      },
     ],
-    revitalizationEfforts: 'The Chickasaw Nation Language Department runs immersion schools, a master-apprentice program, an online learning platform, and a language app.',
+    revitalizationEfforts:
+      "Chickasaw is taught through a master-apprentice programme, community and self-study programmes, and at East Central University.",
   },
   {
     id: 'choctaw-8a',
@@ -2054,20 +1713,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Choctaw_language",
     egidsLevel: '6b',
     egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 10000,
     speakerSource: 'ELCat: 9,000–11,000 (year not given)',
     region: 'Americas',
     country: 'United States',
     coordinates: [34.0, -95.5],
     family: 'Muskogean',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No grammatical gender', 'No tone'],
+    characteristics: ['No grammatical gender'],
     summary:
-      'Choctaw is a Muskogean language of the Choctaw Nation of Oklahoma and the Mississippi Band of Choctaw Indians.',
-    reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'The Treaty of Dancing Rabbit Creek (1830) and subsequent removal to Indian Territory displaced the majority of Choctaw speakers from their homeland.' },
-      { category: 'Forced Assimilation', description: 'Boarding schools and English-only education policies broke transmission of Choctaw to children over multiple generations.' },
-    ],
-    revitalizationEfforts: 'The Choctaw Nation and Mississippi Band operate language programs, community classes, school programs, and a digital learning platform.',
+      "Choctaw is a Muskogean language of the Choctaw people, closely related to Chickasaw.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "The Choctaw Nation of Oklahoma published a new Choctaw dictionary in 2016.",
   },
   {
     id: 'comanche-8a',
@@ -2075,22 +1733,30 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Nʉmʉ tekwapʉ',
     glottocode: 'coma1245',
     wikipedia: "https://en.wikipedia.org/wiki/Comanche_language",
-    egidsLevel: '8b',
-    egidsLabel: 'Nearly Extinct',
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 8,
     speakerSource: "Wikipedia: fewer than nine fluent native speakers (2022)",
     region: 'Americas',
     country: 'United States',
     coordinates: [34.5, -99.0],
     family: 'Uto-Aztecan',
-    characteristics: ['Polysynthetic', 'No grammatical gender', 'Agglutinative'],
+    characteristics: ['Polysynthetic', 'No grammatical gender'],
     summary:
       "Comanche is a Uto-Aztecan language closely related to Shoshone. As of 2022 there were fewer than nine fluent native speakers, although efforts are under way to keep it alive.",
     reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Boarding schools and the imposition of English-only education broke Comanche transmission across multiple generations.' },
-      { category: 'Economic Displacement', description: 'The transition from horse-based buffalo economy to reservation life and wage labor drew Comanche families into English-speaking contexts.' },
+      {
+        category: 'Forced Assimilation',
+        description: "Children in boarding schools were discouraged from speaking Comanche and severely punished for doing so.",
+      },
+      {
+        category: 'Forced Assimilation',
+        description: "The next generation grew up speaking English, in the belief that it was better for them not to know Comanche.",
+      },
     ],
-    revitalizationEfforts: 'The Comanche Nation Language Preservation Committee offers classes, a master-apprentice program, and digital learning tools.',
+    revitalizationEfforts:
+      "The Comanche Language and Cultural Preservation Committee offers dictionaries and learning materials.",
   },
   {
     id: 'rose-springs',
@@ -2098,21 +1764,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Nakoda',
     glottocode: 'assi1247',
     wikipedia: "https://en.wikipedia.org/wiki/Assiniboine_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 150,
+    speakerSource: "Wikipedia: estimates from under 50 to about 150 (year not given)",
     region: 'Americas',
     country: 'United States',
     coordinates: [48.0, -105.5],
     family: 'Siouan',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No tone'],
+    characteristics: ['Agglutinative'],
     summary:
       "Assiniboine (Nakoda) is a Siouan language of the Northern Plains. Estimates of native speakers range from under 50 to about 150, most of them elderly.",
-    reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Federal boarding schools punished Assiniboine children for speaking their language, severing transmission across multiple generations.' },
-      { category: 'Global Dominance', description: 'English dominates education, media, and employment on and around the reservations, leaving Assiniboine without a daily domain.' },
-    ],
-    revitalizationEfforts: 'The Fort Peck and Fort Belknap tribes offer Assiniboine language classes in schools and community centers, supported by elder recordings and digital resources.',
+    reasonsForDecline: [],
   },
   {
     id: 'galice-8a',
@@ -2122,19 +1786,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Gros_Ventre_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 0,
     speakerSource: "Wikipedia: last fluent speaker died 2007",
     region: 'Americas',
     country: 'United States',
     coordinates: [48.5, -108.5],
     family: 'Algonquian',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No tone'],
+    characteristics: [],
     summary:
-      "Gros Ventre (A'ani) is an Algonquian language of Montana. The last fluent speaker, Theresa Lamebull, died in 2007, and revitalization efforts are under way.",
-    reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Boarding schools and English-only education policies broke Gros Ventre transmission by the mid-20th century.' },
-      { category: 'Economic Displacement', description: 'The shift to a reservation economy drew Gros Ventre families into English-dominant contexts, eliminating daily language use.' },
-    ],
+      "Gros Ventre (A'ani) is the ancestral language of the Gros Ventre people of today's Montana. The last fluent speaker, Theresa Lamebull, died in 2007, and revitalisation efforts are under way.",
+    reasonsForDecline: [],
     revitalizationEfforts:
       "The White Clay Immersion School at Aaniiih Nakoda College teaches the language; it had 26 students in 2012.",
   },
@@ -2144,22 +1806,30 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'X̱aat Kíl',
     glottocode: 'nort2938',
     wikipedia: "https://en.wikipedia.org/wiki/Haida_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 105,
     speakerSource: "Wikipedia: 105 native speakers (2021)",
     region: 'Americas',
     country: 'Canada',
     coordinates: [53.0, -132.0],
     family: 'Language Isolate',
-    characteristics: ['Language Isolate', 'Polysynthetic', 'Ergative alignment', 'Vowel length contrast'],
+    characteristics: ['Language Isolate', 'Vowel length contrast'],
     summary:
-      "Haida is a language isolate of Haida Gwaii in British Columbia and Prince of Wales Island in Alaska. It is endangered, with 105 native speakers reported in 2021 and revitalization under way.",
+      "Haida is the language of the Haida people of Haida Gwaii off British Columbia and of Prince of Wales Island in Alaska. It is endangered, with 105 native speakers reported in 2021 and revitalisation under way.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'Residential schools in Canada and the US punished Haida children for speaking their language, severing transmission for multiple generations.' },
-      { category: 'Global Dominance', description: 'English dominates education, media, and employment in Haida communities, leaving the language with limited daily domains.' },
+      {
+        category: 'Forced Assimilation',
+        description: "A ban on speaking Haida in residential schools, together with positive attitudes towards assimilation, led to a sharp decline.",
+      },
+      {
+        category: 'Global Dominance',
+        description: "From the 1930s, families spread the practice of using English with their children to help them at school.",
+      },
     ],
-    revitalizationEfforts: 'The Haida Language Program offers immersion programs, a digital dictionary, and community classes in Massett, Skidegate, and Hydaburg.',
+    revitalizationEfforts:
+      "Haida classes are offered in many Haida communities and at the University of Alaska Southeast.",
   },
   {
     id: 'inuktitut-8a',
@@ -2169,20 +1839,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Innu_language",
     egidsLevel: '6b',
     egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 10495,
     speakerSource: 'ELCat: 10,495 (2016)',
     region: 'Americas',
     country: 'Canada',
     coordinates: [52.0, -66.0],
     family: 'Algonquian',
-    characteristics: ['Polysynthetic', 'Agglutinative', 'No tone'],
+    characteristics: ['Polysynthetic'],
     summary:
-      'Innu-aimun is an Algonquian language of the Innu people of Labrador and Quebec. The language is still spoken in Innu communities.',
-    reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Canadian residential schools and provincial education policies shifted Innu children to English or French, reducing language transmission.' },
-      { category: 'Global Dominance', description: 'English and French increasingly dominate education and media in Innu communities, particularly among younger generations.' },
-    ],
-    revitalizationEfforts: 'The Innu Education Authority and community schools offer Innu-aimun classes; cultural organizations produce media and learning resources in the language.',
+      "Innu-aimun (Montagnais) is an Algonquian language of the Innu in Labrador and Quebec, part of the Cree–Montagnais–Naskapi dialect continuum.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "A pan-Innu dictionary in Innu, English and French was published in 2013, and the rock band Kashtin brought the language into popular culture in Canada and France.",
   },
   {
     id: 'breton-8a',
@@ -2192,6 +1861,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Breton_language",
     egidsLevel: '8a',
     egidsLabel: 'Moribund',
+    levelSource: "Wikipedia: UNESCO, severely endangered",
     speakerCount: 107000,
     speakerSource: "Wikipedia: 107,000 speakers (2024)",
     region: 'Europe',
@@ -2200,12 +1870,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European — Celtic',
     characteristics: ['Initial consonant mutation', 'Vowel length contrast'],
     summary:
-      "Breton is a Celtic language of Brittany in northwestern France. Speakers declined from over a million around 1950 to 107,000 in 2024, and UNESCO classes it as severely endangered.",
+      "Breton is a Brittonic Celtic language of Brittany. Speakers declined from more than a million around 1950 to 107,000 in 2024, and UNESCO classes it as severely endangered.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'French government policy from the Revolution onward suppressed Breton in schools; children were punished for speaking it as late as the 1950s.' },
-      { category: 'Global Dominance', description: 'French dominates education, media, and employment; Breton is no longer transmitted to children in most families.' },
+      {
+        category: 'Colonial Policy',
+        description: "The French monarchy required French for government business as part of a policy of national unity.",
+      },
+      {
+        category: 'Global Dominance',
+        description: "Political centralisation, the influence of the media and increasing mobility have sharply reduced the number of active speakers.",
+      },
     ],
-    revitalizationEfforts: 'Diwan immersion schools teach Breton to thousands of children; cultural organizations produce media, music, and digital resources in Breton.',
+    revitalizationEfforts:
+      "Diwan schools, founded in 1977 to teach by immersion, have educated thousands of students.",
   },
   {
     id: 'irish-8a',
@@ -2213,8 +1890,9 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Gaeilge',
     glottocode: 'iris1253',
     wikipedia: "https://en.wikipedia.org/wiki/Irish_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 72000,
     speakerSource: "Wikipedia: about 72,000 daily speakers outside education in the Republic of Ireland (2022)",
     region: 'Europe',
@@ -2223,12 +1901,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European — Celtic',
     characteristics: ['VSO word order', 'Initial consonant mutation', 'Vowel length contrast'],
     summary:
-      "Irish is a Celtic language of Ireland and its first official language. In 2022 about 72,000 people used it daily outside the education system, around 20,000 of them in the Gaeltacht.",
+      "Irish is a Celtic language of Ireland and the Republic's first official language. In 2022 about 72,000 people used it daily outside the education system, around 20,000 of them in the Gaeltacht.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'British colonial rule marginalized Irish from government, law, and education; the National Schools system imposed English from 1831 onward.' },
-      { category: 'Economic Displacement', description: 'The Great Famine (1845–52) devastated Irish-speaking communities, and emigration made English essential for economic survival.' },
+      {
+        category: 'Colonial Policy',
+        description: "The Anglo-Irish administration discouraged its use.",
+      },
+      {
+        category: 'Global Dominance',
+        description: "The Catholic Church supported English over Irish, and bilingualism spread from the 1750s.",
+      },
     ],
-    revitalizationEfforts: 'Irish is a mandatory school subject; Gaeltacht areas receive government support; TG4 broadcasts in Irish; and the 20-Year Strategy for the Irish Language 2010–2030 aims to increase daily speakers.',
+    revitalizationEfforts:
+      "The government's 20-Year Strategy for the Irish Language 2010–2030 aims to increase the number of daily speakers.",
   },
   {
     id: 'romansh-8a',
@@ -2236,21 +1921,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Rumantsch',
     glottocode: 'roma1326',
     wikipedia: "https://en.wikipedia.org/wiki/Romansh_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
-    speakerCount: 60000,
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 35100,
+    speakerSource: "ELCat: 35,100 (2000)",
     region: 'Europe',
     country: 'Switzerland',
     coordinates: [46.8, 9.5],
     family: 'Indo-European — Romance',
-    characteristics: ['Agglutinative', 'Vowel length contrast'],
+    characteristics: ['Vowel length contrast'],
     summary:
-      'Romansh is a Romance language of the Grisons (Grischun) canton in southeastern Switzerland. It is one of Switzerland\'s four national languages. About 60,000 people speak it, but children in many Romansh-speaking valleys are increasingly shifting to German.',
+      "Romansh is a Romance language spoken predominantly in the Swiss canton of the Grisons and recognised as a national language of Switzerland since 1938.",
     reasonsForDecline: [
-      { category: 'Global Dominance', description: 'German dominates education, media, and employment in Switzerland, creating strong pressure for Romansh speakers to shift.' },
-      { category: 'Urbanization', description: 'Migration from Romansh-speaking valleys to German-speaking cities for work has reduced daily use and transmission.' },
+      {
+        category: 'Urbanization',
+        description: "Many Romansh speakers moved to the larger German-speaking cities, while German speakers settled in Romansh villages.",
+      },
     ],
-    revitalizationEfforts: 'Romansh is a co-official language of Switzerland; the Lia Rumantscha organization promotes the language, and schools in the Grisons teach it.',
+    revitalizationEfforts:
+      "The Lia Rumantscha, founded in 1919, is the umbrella organisation for the regional language societies.",
   },
   {
     id: 'sami-8a',
@@ -2260,19 +1950,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Ter_S%C3%A1mi",
     egidsLevel: '8a',
     egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 2,
+    speakerSource: "Wikipedia: two speakers (2011)",
     region: 'Europe',
     country: 'Russia',
     coordinates: [69.0, 35.0],
     family: 'Uralic — Sámi',
-    characteristics: ['Consonant gradation', 'Agglutinative', 'No grammatical gender', 'Vowel length contrast'],
+    characteristics: ['Vowel length contrast'],
     summary:
-      'Ter Sámi is the easternmost Sámi language, spoken on the Kola Peninsula in Russia. Only two elderly speakers are known to remain. The language is critically endangered despite being part of the broader Sámi cultural revival.',
+      "Ter Sámi is the easternmost Sámi language, traditionally spoken in the northeast of the Kola Peninsula. It is moribund, with two speakers reported in 2011.",
     reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Soviet boarding school policies enforced Russian-only education for Sámi children, severing intergenerational transmission.' },
-      { category: 'Urbanization', description: 'Relocation of Sámi families to industrial towns on the Kola Peninsula replaced daily Sámi use with Russian.' },
+      {
+        category: 'Forced Assimilation',
+        description: "Soviet collectivisation in the 1930s and the forced relocation of the inhabitants of Yokanga, the largest Ter Sámi village, caused a rapid decline.",
+      },
     ],
-    revitalizationEfforts: 'Sámi cultural organizations work with archival documentation to teach Ter Sámi words and phrases to interested community members.',
+    revitalizationEfforts:
+      "Text samples, audio recordings and dictionaries exist for linguistic purposes.",
   },
   {
     id: 'sorbian-8a',
@@ -2280,22 +1975,30 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Hornjoserbšćina',
     glottocode: 'uppe1395',
     wikipedia: "https://en.wikipedia.org/wiki/Upper_Sorbian_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 18000,
     speakerSource: "Wikipedia: estimated 18,000 speakers",
     region: 'Europe',
     country: 'Germany',
     coordinates: [51.5, 14.3],
     family: 'Indo-European — West Slavic',
-    characteristics: ['Agglutinative', 'No grammatical gender'],
+    characteristics: [],
     summary:
-      "Upper Sorbian is a West Slavic language of Upper Lusatia in Saxony, Germany. An estimated 18,000 people speak it, and the number is declining as German dominates daily life.",
+      "Upper Sorbian is a West Slavic language of the Sorbs in Upper Lusatia, Saxony. It has an estimated 18,000 speakers, and their number is declining.",
     reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'German unification and Nazi policy suppressed Sorbian; the GDR supported the language but forced industrialization destroyed Sorbian villages.' },
-      { category: 'Global Dominance', description: 'German dominates education, media, and employment in Lusatia; Sorbian children increasingly grow up as German monolinguals.' },
+      {
+        category: 'Global Dominance',
+        description: "German dominates all areas of life in Upper Lusatia, and Sorbian has low prestige.",
+      },
+      {
+        category: 'Urbanization',
+        description: "Heavy out-migration and the administrative division of Sorbian areas hinder the language.",
+      },
     ],
-    revitalizationEfforts: 'The Witaj Project runs Sorbian immersion schools; the Domowina federation promotes Sorbian culture; Sorbian is recognized as a minority language in Saxony.',
+    revitalizationEfforts:
+      "Saxony's state law provides for Sorbian or bilingual kindergarten groups.",
   },
   {
     id: 'duala-8a',
@@ -2303,19 +2006,23 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Gurr El Molo',
     glottocode: 'elmo1238',
     wikipedia: "https://en.wikipedia.org/wiki/El_Molo_language",
-    egidsLevel: '8b',
-    egidsLabel: 'Nearly Extinct',
-    speakerCount: 50,
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 8,
+    speakerSource: "ELCat: 8 (2007)",
     region: 'Africa',
     country: 'Kenya',
     coordinates: [3.6, 36.0],
     family: 'Afroasiatic — Cushitic',
-    characteristics: ['Agglutinative', 'Small phoneme inventory', 'Tone system'],
+    characteristics: [],
     summary:
-      "El Molo is a Cushitic language of the southeastern shore of Lake Turkana in Kenya. It is moribund or extinct: most El Molo have shifted to Samburu and only semi-speakers remain. The speaker figure shown is not confirmed.",
+      "El Molo is a Cushitic language of the southeastern shore of Lake Turkana in Kenya. It is moribund or extinct: most El Molo have shifted to Samburu and only semi-speakers remain.",
     reasonsForDecline: [
-      { category: 'Global Dominance', description: 'Swahili and English dominate education and government in Kenya, leaving El Molo with no public domain.' },
-      { category: 'Economic Displacement', description: 'Integration into the regional economy and intermarriage with neighboring Turkana and Samburu communities has shifted El Molo families to Samburu.' },
+      {
+        category: 'Economic Displacement',
+        description: "Most El Molo have shifted to the neighbouring Samburu language.",
+      },
     ],
     revitalizationEfforts:
       "The remaining speakers are trying to keep the language alive.",
@@ -2326,22 +2033,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Dahalo',
     glottocode: 'daha1245',
     wikipedia: "https://en.wikipedia.org/wiki/Dahalo_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 500,
     speakerSource: "Wikipedia: around 500 to 600",
     region: 'Africa',
     country: 'Kenya',
     coordinates: [-2.5, 40.5],
     family: 'Afroasiatic — Cushitic',
-    characteristics: ['Click consonants', 'Tone system', 'Agglutinative'],
+    characteristics: ['Click consonants', 'Tone system'],
     summary:
       "Dahalo is an endangered Cushitic language of coastal Kenya near the mouth of the Tana River, notable for using clicks. Children are reported no longer to learn it.",
     reasonsForDecline: [
-      { category: 'Economic Displacement', description: 'Integration into the Swahili-speaking coastal economy has shifted Dahalo families to Swahili for daily life.' },
-      { category: 'Global Dominance', description: 'Swahili and English dominate education and media in coastal Kenya, leaving Dahalo with no public domain.' },
+      {
+        category: 'Economic Displacement',
+        description: "The Dahalo are dispersed among Swahili and other Bantu peoples, have no villages of their own and are bilingual in those languages.",
+      },
     ],
-    revitalizationEfforts: 'Linguists have documented Dahalo; the community uses the documentation in local cultural education programs.',
   },
   {
     id: 'evenki-8a',
@@ -2351,21 +2060,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Oroch_language",
     egidsLevel: '9',
     egidsLabel: 'Dormant',
+    levelSource: "Wikipedia: last active speaker died in 2008",
     speakerCount: 0,
     speakerSource: "Wikipedia: last fluent speaker died 2008",
     region: 'Asia',
     country: 'Russia',
     coordinates: [49.0, 139.5],
     family: 'Tungusic',
-    characteristics: ['Agglutinative', 'Vowel harmony', 'SOV word order', 'No grammatical gender'],
+    characteristics: ['Vowel harmony', 'No grammatical gender'],
     summary:
-      "Oroch is a Tungusic language of the Russian Far East. A regional Indigenous association states that the last fluent speaker died in 2008; some people still remember parts of it.",
-    reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Soviet boarding schools enforced Russian-only education for Oroch children, severing intergenerational transmission.' },
-      { category: 'Urbanization', description: 'Relocation of Oroch families to larger settlements replaced daily language use with Russian.' },
-    ],
-    revitalizationEfforts:
-      "Existing documentation can be used in cultural education.",
+      "Oroch is a potentially extinct Tungusic language of the Russian Far East. A regional Indigenous association states that the last fluent speaker died in 2008; some people still remember parts of it.",
+    reasonsForDecline: [],
   },
   {
     id: 'kavalan-8a',
@@ -2375,20 +2080,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Kavalan_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 24,
     speakerSource: "Wikipedia: 24 speakers (2000)",
     region: 'Asia',
     country: 'Taiwan',
     coordinates: [24.8, 121.8],
     family: 'Austronesian',
-    characteristics: ['Austronesian alignment', 'Agglutinative', 'No grammatical gender', 'Reduplication'],
+    characteristics: ['No grammatical gender'],
     summary:
-      "Kavalan is an East Formosan language once spoken on the northeast coast of Taiwan. It is critically endangered; 24 speakers were reported in 2000.",
-    reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Successive regimes (Qing, Japanese, KMT) imposed Mandarin and Japanese on Taiwan\'s Indigenous peoples, suppressing Kavalan.' },
-      { category: 'Global Dominance', description: 'Mandarin Chinese dominates education, media, and employment in Taiwan, leaving Kavalan with no public domain.' },
-    ],
-    revitalizationEfforts: 'The Indigenous Languages Development Act (2017) supports Kavalan classes; community organizations and academics teach the language and produce digital resources.',
+      "Kavalan is an East Formosan language formerly spoken on the northeast coast of Taiwan. It is critically endangered; 24 speakers were reported in 2000.",
+    reasonsForDecline: [],
   },
   {
     id: 'thao-8a',
@@ -2398,20 +2100,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Thao_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
+    levelSource: "ELCat: critically endangered",
     speakerCount: 4,
     speakerSource: "Wikipedia: four elderly first-language speakers (2021)",
     region: 'Asia',
     country: 'Taiwan',
     coordinates: [23.8, 120.9],
     family: 'Austronesian',
-    characteristics: ['Austronesian alignment', 'Agglutinative', 'No grammatical gender', 'Reduplication'],
+    characteristics: ['No grammatical gender', 'Reduplication'],
     summary:
       "Thao is a nearly extinct Austronesian language of the Sun Moon Lake region in central Taiwan. Four elderly first-language speakers and some semi-speakers were reported in 2021.",
     reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Japanese and KMT regimes imposed Japanese and Mandarin on the Thao, eliminating language transmission by the late 20th century.' },
-      { category: 'Economic Displacement', description: 'Tourism development around Sun Moon Lake drew Thao families into Mandarin-dominant economic contexts.' },
+      {
+        category: 'Colonial Policy',
+        description: "Speaking Thao was criminalised under Japanese rule and later under the Kuomintang.",
+      },
     ],
-    revitalizationEfforts: 'The Indigenous Languages Development Act supports Thao language classes; community organizations teach the language using documentation by linguists Robert Blust and others.',
+    revitalizationEfforts:
+      "Robert Blust's audio recordings of Thao are archived with Kaipuleohone.",
   },
   {
     id: 'nauru-8a',
@@ -2419,21 +2125,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Dorerin Naoero',
     glottocode: 'naur1243',
     wikipedia: "https://en.wikipedia.org/wiki/Nauruan_language",
-    egidsLevel: '8a',
-    egidsLabel: 'Moribund',
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 6000,
+    speakerSource: "ELCat: 6,000 (year not given)",
     region: 'Oceania',
     country: 'Nauru',
     coordinates: [-0.5, 166.9],
     family: 'Austronesian — Micronesian',
-    characteristics: ['Agglutinative', 'Small phoneme inventory', 'Reduplication'],
+    characteristics: ['Reduplication'],
     summary:
-      'Nauruan is an Austronesian language of Nauru, spoken by about 6,000 people. While still spoken at home by older generations, younger Nauruans are shifting to English, and the language is losing ground in education and media.',
-    reasonsForDecline: [
-      { category: 'Global Dominance', description: 'English dominates education, government, and media in Nauru; younger generations increasingly prefer English.' },
-      { category: 'Economic Displacement', description: 'Nauru\'s economy is heavily dependent on Australian aid and phosphate mining, making English essential for employment.' },
-    ],
-    revitalizationEfforts: 'The Nauru Education Department supports Nauruan-language instruction in primary schools; community organizations produce media content in Nauruan.',
+      "Nauruan is an Austronesian language spoken natively in Nauru.",
+    reasonsForDecline: [],
   },
   {
     id: 'dieri-8a',
@@ -2441,22 +2145,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Diyari',
     glottocode: 'dier1241',
     wikipedia: "https://en.wikipedia.org/wiki/Diyari_language",
-    egidsLevel: '8b',
-    egidsLabel: 'Nearly Extinct',
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 5,
     speakerSource: "Wikipedia: Ethnologue, from the 2016 census",
     region: 'Oceania',
     country: 'Australia',
     coordinates: [-28.0, 138.0],
     family: 'Pama-Nyungan',
-    characteristics: ['Polysynthetic', 'Ergative alignment', 'Small phoneme inventory'],
+    characteristics: ['Ergative alignment'],
     summary:
-      "Dieri (Diyari) is a Pama-Nyungan language of northern South Australia. Very few speakers remain, but early missionary writing and later linguistic work document it extensively.",
+      "Dieri (Diyari) is an Aboriginal language of the far north of South Australia, east of Lake Eyre. Only a few fluent speakers remained by the early 21st century.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'European pastoral expansion from the 1860s displaced Dieri people from their country; mission settlements concentrated them into mixed-language communities.' },
-      { category: 'Forced Assimilation', description: 'Mission schools and the Stolen Generations policies removed children from families and punished Aboriginal languages, severing transmission.' },
+      {
+        category: 'Urbanization',
+        description: "After the mission closed in 1914, most Diyari moved to towns and stations outside their traditional territory, leading to loss of the language.",
+      },
     ],
-    revitalizationEfforts: 'The Dieri Aboriginal Corporation runs language workshops using the extensive documentation by Lutheran missionary Johann Reuther and linguist Peter Austin.',
+    revitalizationEfforts:
+      "A dictionary and grammar have been produced, building on an extensive written record that began with German Lutheran missionaries.",
   },
   {
     id: 'murle-8a',
@@ -2466,17 +2174,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Murle_language",
     egidsLevel: '6b',
     egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 60200,
     speakerSource: 'ELCat: 60,200 (SIL 1982, counted in Sudan)',
     region: 'Africa',
     country: 'South Sudan',
     coordinates: [6.70, 33.99],
     family: 'Nilo-Saharan — Surmic',
-    characteristics: ['Tone system', 'Agglutinative', 'No grammatical gender', 'Small phoneme inventory'],
+    characteristics: ['Tone system', 'No grammatical gender'],
     summary:
       "Murle is a Surmic language of the Murle people, spoken in southeastern South Sudan near the Ethiopian border, with a very small number of speakers across the border in Ethiopia.",
     reasonsForDecline: [],
-    
   },
   {
     id: 'quechua-7',
@@ -2484,8 +2192,9 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Runa Simi',
     glottocode: 'cusc1236',
     wikipedia: "https://en.wikipedia.org/wiki/Quechuan_languages",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 7000000,
     speakerSource: "Wikipedia: roughly 7 million",
     region: 'Americas',
@@ -2494,12 +2203,15 @@ const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Quechuan',
     characteristics: ['Agglutinative', 'SOV word order', 'No grammatical gender', 'Evidentiality'],
     summary:
-      "Quechua is a family of Indigenous languages of the Andes with roughly 7 million speakers, more than any other Indigenous language family in the Americas. Many communities are shifting to Spanish.",
+      "Quechua is a family of Indigenous languages of the Andes with roughly 7 million speakers, more than any other Indigenous language family in the Americas.",
     reasonsForDecline: [
-      { category: 'Global Dominance', description: 'Spanish dominates education, media, and employment throughout the Andes, creating strong pressure for Quechua-speaking families to shift.' },
-      { category: 'Urbanization', description: 'Migration from Andean villages to cities like Lima and La Paz places Quechua speakers in Spanish-dominant environments, reducing daily use.' },
+      {
+        category: 'Colonial Policy',
+        description: "It was banned from public use in Peru after the Túpac Amaru II rebellion.",
+      },
     ],
-    revitalizationEfforts: 'Quechua is an official language in Peru and Bolivia; bilingual education programs, Quechua-language radio and TV, and digital resources support ongoing vitality.',
+    revitalizationEfforts:
+      "Quechua has been introduced in intercultural bilingual education in Peru, Bolivia and Ecuador, and Radio Nacional del Perú broadcasts in it.",
   },
   {
     id: 'guarani-7',
@@ -2509,6 +2221,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Guarani_language",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
+    levelSource: "not confirmed; Glottolog 5.4 rates it not endangered",
     speakerCount: 4000000,
     speakerSource: "Wikipedia: more than 4 million",
     region: 'Americas',
@@ -2517,12 +2230,15 @@ const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Tupian',
     characteristics: ['Agglutinative', 'Nasalized vowels', 'No grammatical gender'],
     summary:
-      'Guaraní is a Tupian language and one of the two official languages of Paraguay, spoken by the majority of the population. It is unique among indigenous American languages for its co-official status and widespread use. Despite its prestige, rural-to-urban migration is causing a gradual shift toward Spanish-dominant bilingualism.',
+      "Guaraní is a Tupian language and one of Paraguay's two official languages, spoken by the majority of the population.",
     reasonsForDecline: [
-      { category: 'Global Dominance', description: 'Spanish dominates higher education, formal employment, and media in Paraguay, creating pressure for urban Guaraní speakers to shift toward Spanish.' },
-      { category: 'Urbanization', description: 'Rural-to-urban migration brings Guaraní speakers into Spanish-dominant environments, reducing intergenerational transmission of Guaraní in cities.' },
+      {
+        category: 'Forced Assimilation',
+        description: "It was prohibited in state schools for over 100 years.",
+      },
     ],
-    revitalizationEfforts: 'Guaraní is a mandatory subject in Paraguayan schools; the Guaraní Language Academy standardizes the language, and media outlets produce content in Guaraní.',
+    revitalizationEfforts:
+      "Its official status in Paraguay has supported recent standardisation projects.",
   },
   {
     id: 'mapudungun-7',
@@ -2532,20 +2248,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Mapudungun",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 120000,
     speakerSource: "Wikipedia: about 120,000 active speakers in Chile",
     region: 'Americas',
     country: 'Chile',
     coordinates: [-38.5, -72.5],
     family: 'Araucanian',
-    characteristics: ['Agglutinative', 'Small phoneme inventory'],
+    characteristics: ['Agglutinative'],
     summary:
       "Mapudungun is the language of the Mapuche people of south-central Chile and Argentina. A 2002 study found only 16% of Mapuche in Chile actively speak it, and few pass it to children.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'The Chilean state\'s occupation of Mapuche territory (1860s–1880s) and assimilation policies marginalized Mapudungun from public life.' },
-      { category: 'Global Dominance', description: 'Spanish dominates education, media, and employment in Chile, creating strong pressure for Mapuche families to shift.' },
+      {
+        category: 'Global Dominance',
+        description: "It is not used as a language of instruction in either Chile's or Argentina's school system, and few young people are highly competent in it.",
+      },
     ],
-    revitalizationEfforts: 'The Mapuche community runs language classes and cultural programs; Chile introduced Mapudungun as an elective in some schools, though progress has been limited.',
+    revitalizationEfforts:
+      "Revitalisation efforts have mostly been in rural communities, and a few Chilean universities offer courses.",
   },
   {
     id: 'maori-7',
@@ -2555,19 +2275,28 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/M%C4%81ori_language",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
-    speakerCount: 150000,
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 50000,
+    speakerSource: "Wikipedia: about 50,000 speak it well (2015)",
     region: 'Oceania',
     country: 'New Zealand',
     coordinates: [-38.0, 175.0],
     family: 'Austronesian — Polynesian',
-    characteristics: ['Agglutinative', 'No grammatical gender', 'Small phoneme inventory', 'Reduplication'],
+    characteristics: ['No grammatical gender', 'Small phoneme inventory', 'Reduplication'],
     summary:
-      'Māori is the indigenous language of New Zealand and an official language of the country. About 150,000 people can speak it, but the language went through a period of rapid decline in the mid-20th century. Revitalization efforts have been among the most successful in the world, though children are still not universally learning it as a first language.',
+      "Māori is the Eastern Polynesian language of New Zealand's Indigenous people and an official language. In 2015 about 50,000 people could speak it well.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'The Native Schools Act (1867) imposed English-medium education, punishing Māori children for speaking their language and stigmatizing it as backward.' },
-      { category: 'Urbanization', description: 'Post-WWII migration of Māori from rural areas to cities placed families in English-dominant environments, accelerating the shift away from Māori.' },
+      {
+        category: 'Colonial Policy',
+        description: "Government education policies contributed to the decline; by the early 20th century the language was banned in school playgrounds and classrooms.",
+      },
+      {
+        category: 'Urbanization',
+        description: "Urban migration after the Second World War led to a widespread shift from Māori to English.",
+      },
     ],
-    revitalizationEfforts: 'The Māori Language Act (1987) made Māori official; kōhanga reo (language nests), kura kaupapa (immersion schools), Māori TV, and the Māori Language Commission support revitalization.',
+    revitalizationEfforts:
+      "The Kōhanga Reo movement has immersed infants in Māori since 1982, and the Māori Language Act 1987 gave the language official status.",
   },
   {
     id: 'hawaiian-7',
@@ -2577,19 +2306,17 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Niuean_language",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 8000,
+    speakerSource: "Wikipedia: around 8,000 (1991)",
     region: 'Oceania',
     country: 'Niue',
     coordinates: [-19.0, -170.0],
     family: 'Austronesian — Polynesian',
-    characteristics: ['Agglutinative', 'No grammatical gender', 'Small phoneme inventory', 'Reduplication'],
+    characteristics: ['No grammatical gender', 'Reduplication'],
     summary:
-      "Niuean is a Polynesian language of Niue, closely related to Tongan. It has around 8,000 speakers, more of them living outside the island than on it.",
-    reasonsForDecline: [
-      { category: 'Global Dominance', description: 'English dominates education, government, and media in Niue (a self-governing state in free association with New Zealand).' },
-      { category: 'Urbanization', description: 'Large-scale emigration to New Zealand has placed Niuean families in English-dominant environments, reducing daily language use.' },
-    ],
-    revitalizationEfforts: 'The Niue Language Commission and the Niuean community in New Zealand run language classes and produce learning resources and media content.',
+      "Niuean is a Polynesian language closely related to Tongan. A 1991 figure gives around 8,000 speakers, most of them outside Niue.",
+    reasonsForDecline: [],
   },
   {
     id: 'tlingit-7',
@@ -2597,21 +2324,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Lingít',
     glottocode: 'tlin1245',
     wikipedia: "https://en.wikipedia.org/wiki/Tlingit_language",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
-    speakerCount: 500,
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 685,
+    speakerSource: "Wikipedia: at most 500 in Alaska and 185 in Canada (2007)",
     region: 'Americas',
     country: 'United States',
     coordinates: [57.0, -133.0],
     family: 'Na-Dené',
     characteristics: ['Polysynthetic', 'Tone system', 'Glottalized consonants'],
     summary:
-      'Tlingit is a Na-Dené language of southeastern Alaska and adjacent Canada. Several hundred mostly elderly speakers remain, but the language is no longer being learned by children as a first language despite active revitalization efforts.',
+      "Tlingit is a Na-Dené language of Southeast Alaska and western Canada. It is endangered and the number of speakers is declining.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'American boarding schools punished Tlingit children for speaking their language, severing transmission across multiple generations.' },
-      { category: 'Global Dominance', description: 'English dominates education, media, and employment in southeastern Alaska, leaving Tlingit with limited daily domains.' },
+      {
+        category: 'Forced Assimilation',
+        description: "After the 1867 Alaska Purchase, the United States government suppressed Native languages in favour of English.",
+      },
     ],
-    revitalizationEfforts: 'The Sealaska Heritage Institute and Tlingit communities run immersion programs, a master-apprentice program, and digital language resources.',
+    revitalizationEfforts:
+      "There are several revitalisation and second-language programmes in Southeast Alaska, and Tlingit children's books and animated videos have been released since 2023.",
   },
   {
     id: 'cherokee-7',
@@ -2621,20 +2353,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Cherokee_language",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 2100,
     speakerSource: "Wikipedia: about 2,100 speakers (2019 tally by the three Cherokee tribes)",
     region: 'Americas',
     country: 'United States',
     coordinates: [35.6, -83.2],
     family: 'Iroquoian',
-    characteristics: ['Polysynthetic', 'Tone system', 'Agglutinative'],
+    characteristics: ['Polysynthetic', 'Tone system'],
     summary:
-      "Cherokee is an Iroquoian language written with its own syllabary. A 2019 tally recorded about 2,100 speakers, most of them elderly, and the three Cherokee tribes declared a state of emergency for the language.",
-    reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'The Trail of Tears (1838) forcibly removed the Cherokee from their homeland to Indian Territory, fragmenting the speech community.' },
-      { category: 'Forced Assimilation', description: 'Boarding schools punished Cherokee children for speaking their language, severing transmission across multiple generations.' },
-    ],
-    revitalizationEfforts: 'The Cherokee Nation runs immersion schools, a language technology program, and adult language classes; the Cherokee syllabary is used in signage and media.',
+      "Cherokee is an Iroquoian language written with its own syllabary. A 2019 tally recorded about 2,100 speakers, and the three Cherokee tribes declared a state of emergency for the language.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "In 2008 the Cherokee Nation began a ten-year plan to grow new fluent speakers, including through school immersion programmes.",
   },
   {
     id: 'apache-7',
@@ -2644,19 +2375,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Western_Apache_language",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
-    speakerCount: 14000,
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 13000,
+    speakerSource: "Wikipedia: about 6,000 at San Carlos and 7,000 at Fort Apache (year not given)",
     region: 'Americas',
     country: 'United States',
     coordinates: [33.8, -110.0],
     family: 'Na-Dené',
-    characteristics: ['Polysynthetic', 'Tone system'],
+    characteristics: ['Tone system'],
     summary:
-      'Western Apache is a Na-Dené language of the White Mountain, San Carlos, and Tonto Apache tribes in east-central Arizona. About 14,000 speakers remain, but children are increasingly shifting to English.',
-    reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Federal boarding schools punished Apache children for speaking their language, disrupting transmission across generations.' },
-      { category: 'Global Dominance', description: 'English dominates education, media, and employment on and around the Apache reservations, creating pressure to shift.' },
-    ],
-    revitalizationEfforts: 'The White Mountain and San Carlos Apache tribes run language programs, immersion schools, and digital learning resources for community members.',
+      "Western Apache is a Southern Athabaskan language spoken in east-central Arizona, including the San Carlos and Fort Apache reservations.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "The San Carlos Apache Tribe has run a Language Preservation Program with community outreach since 2011.",
   },
   {
     id: 'manchu-7',
@@ -2666,6 +2397,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Manchu_language",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 18,
     speakerSource: "Wikipedia: 18 elderly native speakers in Sanjiazi (2007)",
     region: 'Asia',
@@ -2674,12 +2406,13 @@ const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Tungusic',
     characteristics: ['Agglutinative', 'Vowel harmony', 'SOV word order', 'No grammatical gender'],
     summary:
-      "Manchu was the national language of the Qing dynasty. Virtually no native speakers remain; as of 2007 they were thought to be 18 elderly residents of Sanjiazi village. The related Xibe language is spoken in Xinjiang.",
+      "Manchu is a critically endangered Tungusic language and was the national language of the Qing dynasty. There are virtually no native speakers left.",
     reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'The assimilation of Manchu elites into Han Chinese culture over centuries of Qing rule led to the adoption of Mandarin as the daily language.' },
-      { category: 'Global Dominance', description: 'Mandarin Chinese dominates education, government, and all public life in China, leaving Manchu with no domain of use.' },
+      {
+        category: 'Global Dominance',
+        description: "Mandarin replaced it: today the vast majority of Manchus speak only Mandarin Chinese.",
+      },
     ],
-    revitalizationEfforts: 'Academic institutions in China and abroad teach Manchu from archival sources; the Xibe community in Xinjiang maintains a related spoken variety.',
   },
   {
     id: 'evenki-7',
@@ -2689,6 +2422,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Evenki_language",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 5831,
     speakerSource: "Wikipedia: 2021 Russian census, 5,831 speakers",
     region: 'Asia',
@@ -2697,12 +2431,15 @@ const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Tungusic',
     characteristics: ['Agglutinative', 'Vowel harmony', 'SOV word order', 'No grammatical gender'],
     summary:
-      'Evenki is a Tungusic language spoken across a vast area of Siberia from the Yenisei River to Sakhalin. About 5,000 speakers remain scattered across small communities, and children are no longer learning the language in most areas.',
+      "Evenki is a Tungusic language spoken over a wide area, in Russia from the Yenisei River to Sakhalin, as well as in China.",
     reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Soviet boarding schools enforced Russian-only education for Evenki children, severing intergenerational transmission.' },
-      { category: 'Urbanization', description: 'Consolidation of Evenki villages into larger settlements and migration to cities has replaced daily Evenki use with Russian.' },
+      {
+        category: 'Forced Assimilation',
+        description: "Evenki children were made to learn Russian at Soviet residential schools and returned with a poor ability to speak their mother tongue.",
+      },
     ],
-    revitalizationEfforts: 'Evenki is taught in a few schools in the Evenk Autonomous Okrug; academic linguists maintain documentation and learning materials.',
+    revitalizationEfforts:
+      "Textbooks up to the 8th grade have been published, and in 1998 the language was taught in preschools and primary schools.",
   },
   {
     id: 'yakut-7',
@@ -2710,21 +2447,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Саха тыла',
     glottocode: 'yaku1245',
     wikipedia: "https://en.wikipedia.org/wiki/Yakut_language",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 450000,
+    speakerSource: "Wikipedia: around 450,000 native speakers (year not given)",
     region: 'Asia',
     country: 'Russia',
     coordinates: [62.0, 130.0],
     family: 'Turkic',
     characteristics: ['Vowel harmony', 'Agglutinative', 'SOV word order', 'No grammatical gender'],
     summary:
-      'Yakut (Sakha) is a Turkic language of the Sakha Republic (Yakutia) in northeastern Siberia, spoken by about 450,000 people. While it is one of the more robust minority languages of Russia, younger urban Yakut are increasingly bilingual with Russian.',
-    reasonsForDecline: [
-      { category: 'Global Dominance', description: 'Russian dominates federal education, media, and employment, creating pressure for younger Yakut to shift.' },
-      { category: 'Urbanization', description: 'Migration from rural villages to Yakutsk and other cities places Yakut speakers in Russian-dominant environments.' },
-    ],
-    revitalizationEfforts: 'Yakut is an official language of the Sakha Republic, used in regional government and education; Sakha-language media and literature are widely produced.',
+      "Yakut (Sakha) is a Siberian Turkic language with around 450,000 native speakers, and one of the official languages of the Sakha Republic.",
+    reasonsForDecline: [],
   },
   {
     id: 'tuvan-7',
@@ -2734,19 +2469,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Tuvan_language",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
-    speakerCount: 280000,
+    levelSource: "not confirmed; Glottolog 5.4 rates it not endangered",
+    speakerCount: 242754,
+    speakerSource: "ELCat: 2002 Russian census, 242,754",
     region: 'Asia',
     country: 'Russia',
     coordinates: [52.0, 95.0],
     family: 'Turkic',
-    characteristics: ['Vowel harmony', 'Agglutinative', 'SOV word order', 'No grammatical gender'],
+    characteristics: ['Vowel harmony', 'SOV word order', 'No grammatical gender'],
     summary:
-      'Tuvan is a Turkic language of the Tuva Republic in southern Siberia, spoken by about 280,000 people. While still widely spoken in rural areas, younger urban Tuvans are increasingly shifting to Russian.',
-    reasonsForDecline: [
-      { category: 'Global Dominance', description: 'Russian dominates federal education, media, and employment, creating pressure for younger Tuvans to shift.' },
-      { category: 'Urbanization', description: 'Migration from rural communities to Kyzyl and other cities places Tuvan speakers in Russian-dominant environments.' },
-    ],
-    revitalizationEfforts: 'Tuvan is an official language of the Tuva Republic, used in regional education and media; Tuvan-language newspapers, TV, and literature are produced.',
+      "Tuvan is a Turkic language of the Republic of Tuva in southern Siberia, with small groups of speakers in China and Mongolia.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "A Tuvan talking dictionary is produced by the Living Tongues Institute.",
   },
   {
     id: 'kurdish-7',
@@ -2754,21 +2489,24 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Kurmancî',
     glottocode: 'nort2641',
     wikipedia: "https://en.wikipedia.org/wiki/Kurmanji",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
-    speakerCount: 20000000,
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 17100000,
+    speakerSource: "Wikipedia: 17.1 million (2017–2024)",
     region: 'Asia',
     country: 'Turkey',
     coordinates: [38.0, 41.0],
     family: 'Indo-European — Iranian',
-    characteristics: ['Agglutinative', 'Ergative alignment', 'SOV word order', 'No grammatical gender'],
+    characteristics: [],
     summary:
-      'Kurmanji (Northern Kurdish) is the most widely spoken Kurdish language, with about 20 million speakers across Turkey, Syria, Iraq, and Iran. While it has a large speaker base, decades of suppression in Turkey and the dominance of Turkish have caused many younger Kurds to shift.',
+      "Kurmanji (Northern Kurdish) is the most widely spoken form of Kurdish, used mainly in southeast Turkey, Iran, northern Iraq, northern Syria and the Caucasus.",
     reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'Turkey historically banned Kurdish in public life, education, and media; the language was stigmatized and its use punished through the late 20th century.' },
-      { category: 'Global Dominance', description: 'Turkish dominates education, employment, and media in Turkey, creating pressure for younger Kurdish speakers to shift.' },
+      {
+        category: 'Global Dominance',
+        description: "Ethnologue reports that its use is declining in Turkey.",
+      },
     ],
-    revitalizationEfforts: 'Kurdish language rights have expanded in Turkey since the 2000s; Kurmanji is used in some schools, TV channels, and publications, and is official in the Kurdish Region of Iraq.',
   },
   {
     id: 'breton-7',
@@ -2776,8 +2514,9 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Cymraeg',
     glottocode: 'wels1247',
     wikipedia: "https://en.wikipedia.org/wiki/Welsh_language",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 538300,
     speakerSource: "Wikipedia: 2021 census, 538,300 able to speak Welsh in Wales",
     region: 'Europe',
@@ -2786,12 +2525,15 @@ const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European — Celtic',
     characteristics: ['VSO word order', 'Initial consonant mutation', 'Vowel length contrast'],
     summary:
-      "Welsh is a Celtic language of Wales with official status. At the 2021 census, 538,300 residents of Wales aged three or over (17.8%) could speak it.",
+      "Welsh is a Brittonic Celtic language with official status in Wales. At the 2021 census, 538,300 residents of Wales aged three or over could speak it.",
     reasonsForDecline: [
-      { category: 'Global Dominance', description: 'English dominates education, employment, and media in Wales, creating pressure for Welsh speakers to shift, particularly in urban areas.' },
-      { category: 'Urbanization', description: 'In-migration of English speakers to traditionally Welsh-speaking areas and out-migration of Welsh speakers to England has reduced daily use.' },
+      {
+        category: 'Economic Displacement',
+        description: "During industrialisation in the late 19th century, immigration from England led to a decline in Welsh speakers, particularly in the South Wales Valleys.",
+      },
     ],
-    revitalizationEfforts: 'Welsh is an official language; Welsh-medium education serves about 20% of pupils; S4C broadcasts in Welsh; the Welsh Language Measure (2011) created a Language Commissioner.',
+    revitalizationEfforts:
+      "In 2014/15 over 100,000 children and young people were educated in Welsh-medium schools, and a Welsh Language Commissioner protects speakers' rights.",
   },
   {
     id: 'scots-gaelic-7',
@@ -2801,20 +2543,19 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Scottish_Gaelic",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 57375,
     speakerSource: "Wikipedia: 2011 census of Scotland, 57,375 speakers",
     region: 'Europe',
     country: 'United Kingdom',
     coordinates: [57.0, -5.0],
     family: 'Indo-European — Celtic',
-    characteristics: ['VSO word order', 'Initial consonant mutation', 'Vowel length contrast'],
+    characteristics: ['VSO word order', 'Vowel length contrast'],
     summary:
       "Scottish Gaelic is a Celtic language of Scotland, with its highest share of speakers in the Outer Hebrides. The 2011 census recorded 57,375 speakers.",
-    reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'The Statutes of Iona (1609) and the Highland Clearances (18th–19th centuries) displaced Gaelic-speaking communities and marginalized the language.' },
-      { category: 'Global Dominance', description: 'English dominates education, employment, and media in Scotland, creating pressure for Gaelic speakers to shift.' },
-    ],
-    revitalizationEfforts: 'Gaelic is recognized under the Gaelic Language Act (2005); Gaelic-medium education is growing; BBC Alba broadcasts in Gaelic; Bòrd na Gàidhlig promotes the language.',
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "The Gaelic Language (Scotland) Act 2005 recognises the language, and Gaelic-medium education and the BBC Alba channel support it.",
   },
   {
     id: 'occitan-7',
@@ -2824,6 +2565,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/Occitan_language",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
+    levelSource: "not confirmed; Glottolog 5.4 rates it not endangered",
     speakerCount: 540000,
     speakerSource: "Wikipedia: about 540,000 in Nouvelle-Aquitaine and Occitanie (2020 study)",
     region: 'Europe',
@@ -2832,12 +2574,15 @@ const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European — Romance',
     characteristics: [],
     summary:
-      "Occitan is a Romance language of southern France, parts of Italy and the Val d’Aran in Spain. A 2020 study estimated about 540,000 speakers in two French regions, and spoken use is declining rapidly.",
+      "Occitan is a Romance language of southern France, Monaco, Italy's Occitan Valleys and the Val d'Aran in Spain. Its spoken use is declining rapidly in much of southern France.",
     reasonsForDecline: [
-      { category: 'Colonial Policy', description: 'French government policy from the Revolution onward suppressed regional languages in schools; the Abbé Grégoire Report (1794) branded them "patois."' },
-      { category: 'Global Dominance', description: 'French dominates education, media, and employment throughout France, leaving Occitan with no public domain.' },
+      {
+        category: 'Colonial Policy',
+        description: "During the French Revolution linguistic diversity was treated as a threat, and in the early 1900s the government moved to restrict minority languages in public schools.",
+      },
     ],
-    revitalizationEfforts: 'Occitan is taught in some schools (calandretas); the Institut d\'Estudis Occitans standardizes and promotes the language; cultural organizations produce media and literature.',
+    revitalizationEfforts:
+      "Calandreta schools teach in Occitan.",
   },
   {
     id: 'sardinian-7',
@@ -2845,21 +2590,30 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Sardu',
     glottocode: 'camp1261',
     wikipedia: "https://en.wikipedia.org/wiki/Sardinian_language",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 1000000,
+    speakerSource: "Wikipedia: 1 million (2010, 2016)",
     region: 'Europe',
     country: 'Italy',
     coordinates: [40.0, 9.0],
     family: 'Indo-European — Romance',
     characteristics: [],
     summary:
-      'Sardinian is a Romance language of the island of Sardinia, spoken by about 1 million people. While still used by older generations, younger Sardinians increasingly shift to Italian, particularly in urban areas.',
+      "Sardinian is a Romance language of the island of Sardinia.",
     reasonsForDecline: [
-      { category: 'Global Dominance', description: 'Italian dominates education, media, and employment in Sardinia, creating pressure for younger speakers to shift.' },
-      { category: 'Urbanization', description: 'Migration from rural communities to cities like Cagliari places Sardinian speakers in Italian-dominant environments.' },
+      {
+        category: 'Global Dominance',
+        description: "Schooling in Italian spread the new dominant language to the villages, and Sardinian is receding in all domains of use.",
+      },
+      {
+        category: 'Urbanization',
+        description: "Migration from the rural interior to towns, where far fewer people speak Sardinian, adds to the shift.",
+      },
     ],
-    revitalizationEfforts: 'Sardinian is recognized under Italy\'s Law 482 (1999) as a protected minority language; regional language programs support teaching in schools and media production.',
+    revitalizationEfforts:
+      "Italy formally recognised Sardinian as a protected minority language in 1999.",
   },
   {
     id: 'catalan-7',
@@ -2867,21 +2621,26 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Català',
     glottocode: 'stan1289',
     wikipedia: "https://en.wikipedia.org/wiki/Catalan_language",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
-    speakerCount: 9000000,
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 4100000,
+    speakerSource: "Wikipedia: 4.1 million first-language speakers (2022)",
     region: 'Europe',
     country: 'Spain',
     coordinates: [41.5, 1.5],
     family: 'Indo-European — Romance',
-    characteristics: ['Small phoneme inventory'],
+    characteristics: [],
     summary:
-      'Catalan is a Romance language of Catalonia, Valencia, the Balearic Islands, and parts of southern France and Sardinia, with about 9 million speakers. While it is one of the most robust regional languages in Europe, Spanish dominance and political tensions have created pressure in some domains.',
+      "Catalan is a Western Romance language of eastern Spain, official in Catalonia, the Balearic Islands and, as Valencian, the Valencian Community.",
     reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'The Franco dictatorship (1939–1975) banned Catalan from public life, education, and media, severely disrupting transmission.' },
-      { category: 'Global Dominance', description: 'Spanish dominates national media, employment, and inter-regional communication, creating pressure in bilingual contexts.' },
+      {
+        category: 'Forced Assimilation',
+        description: "The Franco dictatorship (1939–1975) crushed the Catalan language and culture to an unprecedented degree.",
+      },
     ],
-    revitalizationEfforts: 'Catalan is co-official in Catalonia, Valencia, and the Balearics; Catalan-medium education is standard; TV3 and other media broadcast in Catalan; the Institut d\'Estudis Catalans standardizes the language.',
+    revitalizationEfforts:
+      "Since Spain's transition to democracy, Catalan has been established as an official language and a language of education and mass media.",
   },
   {
     id: 'basque-7',
@@ -2889,8 +2648,9 @@ const CURATED_LANGUAGES: LanguageData[] = [
     autonym: 'Euskara',
     glottocode: 'basq1248',
     wikipedia: "https://en.wikipedia.org/wiki/Basque_language",
-    egidsLevel: '7',
-    egidsLabel: 'Shifting',
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: 806000,
     speakerSource: "Wikipedia: 806,000 speakers",
     region: 'Europe',
@@ -2899,13 +2659,15 @@ const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Language Isolate',
     characteristics: ['Language Isolate', 'Agglutinative', 'Ergative alignment', 'No grammatical gender'],
     summary:
-      "Basque (Euskara) is a language isolate of the western Pyrenees in Spain and France, with about 806,000 speakers, most of them on the Spanish side.",
+      "Basque (Euskara) is a language isolate of the western Pyrenees in Spain and France, the only known isolate in Europe.",
     reasonsForDecline: [
-      { category: 'Forced Assimilation', description: 'The Franco dictatorship suppressed Basque in public life; the language was banned from administration, education, and media.' },
-      { category: 'Global Dominance', description: 'Spanish and French dominate national media, employment, and inter-regional communication, creating pressure in bilingual contexts.' },
+      {
+        category: 'Forced Assimilation',
+        description: "The Franco regime suppressed Basque in official discourse, education and publishing.",
+      },
     ],
     revitalizationEfforts:
-      "Basque is co-official in the Basque Country and part of Navarre; Basque-medium schooling and broadcaster EITB support it, and the Euskaltzaindia regulates the language.",
+      "Basque-language schools for children and teaching centres for adults have brought the language back to areas where it had been lost.",
   },
   {
     id: 'frisian-7',
@@ -2915,6 +2677,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     wikipedia: "https://en.wikipedia.org/wiki/West_Frisian_language",
     egidsLevel: '7',
     egidsLabel: 'Shifting',
+    levelSource: "not confirmed; Glottolog 5.4 rates it not endangered",
     speakerCount: 354000,
     speakerSource: "Wikipedia: about 354,000 native speakers of West Frisian",
     region: 'Europe',
@@ -2923,12 +2686,15 @@ const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European — Germanic',
     characteristics: ['No grammatical gender', 'Vowel length contrast'],
     summary:
-      "West Frisian is a Germanic language of the Dutch province of Friesland, where it has official status. About 354,000 people there have it as their native language.",
+      "West Frisian is a Germanic language spoken mostly in Friesland, where it has had official status alongside Dutch since 1956. About 354,000 people there have it as their native language.",
     reasonsForDecline: [
-      { category: 'Global Dominance', description: 'Dutch dominates national media, higher education, and employment, creating pressure for younger Frisians to shift.' },
-      { category: 'Urbanization', description: 'Migration from Frisian villages to Dutch cities and the influx of non-Frisian speakers into Friesland reduce daily language use.' },
+      {
+        category: 'Global Dominance',
+        description: "After the Netherlands became independent, Dutch became the dominant language.",
+      },
     ],
-    revitalizationEfforts: 'Frisian is co-official in Friesland; it is a mandatory subject in primary and secondary schools; the Fryske Akademy researches and promotes the language.',
+    revitalizationEfforts:
+      "West Frisian has been a required subject in primary schools since 1980 and in secondary schools since 1993.",
   },
 ];
 

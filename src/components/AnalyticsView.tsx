@@ -45,7 +45,7 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
         />
         <StatCard
           icon={<TrendingDown className="h-4 w-4" />}
-          label="Speakers (shown)"
+          label="Known speakers (shown)"
           value={formatCompact(speakers)}
         />
         <StatCard
@@ -100,7 +100,7 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
         </Panel>
 
         {/* Decline drivers */}
-        <Panel title="Primary Drivers of Endangerment" subtitle="Causes listed on the shown entries (unverified)">
+        <Panel title="Primary Drivers of Endangerment" subtitle="Causes confirmed for the shown entries; many have none">
           <div className="space-y-3 pt-2">
             {declineCounts.map((d) => {
               const color = DECLINE_CATEGORY_COLORS[d.category as keyof typeof DECLINE_CATEGORY_COLORS];

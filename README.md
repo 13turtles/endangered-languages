@@ -44,21 +44,28 @@ for updates (`.github/dependabot.yml`).
 
 ## Data
 
-**The data is unverified and under review.** Entries live in
-[`src/data/languages.ts`](src/data/languages.ts) (see `src/data/types.ts` for the schema).
-Speaker counts, EGIDS levels, coordinates and descriptions may be wrong. Most language codes
-were corrected against Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026,
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Speaker figures with a
-`speakerSource` of "ELCat" come from the
-[Catalogue of Endangered Languages, CLDF v2024](https://zenodo.org/records/10794044) (CC BY 4.0);
-a published range is stored as its midpoint. Characteristic tags contradicted by
-[WALS](https://wals.info), [Grambank](https://grambank.clld.org) or [PHOIBLE](https://phoible.org)
-(all CC BY 4.0) were removed; the remaining tags are not all confirmed.
+**Aim: only show what can be verified.** Every statement should be traceable to a published source;
+what cannot be should be removed or shown as unknown.
 
-Entry text and some speaker figures were compared with the Wikipedia article in each entry's
-`wikipedia` field and partly rewritten from it
-([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), by Wikipedia contributors).
-Only key passages were compared, so claims the article does not cover remain unchecked. For
+**The data is not there yet: it is partly unverified.** Each entry lists its sources, what has not been
+checked and the date of the last check (`LAST_CHECKED` in `src/data/types.ts`). Entries live in
+[`src/data/languages.ts`](src/data/languages.ts) (see `src/data/types.ts` for the schema).
+Speaker counts, levels, coordinates and descriptions may be wrong. Most language codes
+were corrected against Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Every speaker figure has a `speakerSource`;
+where no usable figure was found it is `null` and shown as unknown. Those marked "ELCat" come from the
+[Catalogue of Endangered Languages, CLDF v2024](https://zenodo.org/records/10794044) (CC BY 4.0);
+a published range is stored as its midpoint. Characteristic tags are shown only where Glottolog,
+[WALS](https://wals.info), [Grambank](https://grambank.clld.org), [PHOIBLE](https://phoible.org)
+(all CC BY 4.0) or the entry's Wikipedia article supports them.
+
+Summaries, causes of decline, revitalization notes and some speaker figures were checked against
+the Wikipedia article in each entry's `wikipedia` field; what it did not support was cut or
+rewritten from it ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), by Wikipedia
+contributors). A missing cause or revitalization note means none was confirmed, not that none
+exists. Endangerment levels follow Glottolog 5.4's endangerment status mapped onto EGIDS
+(threatened 6b, shifting 7, moribund 8a, nearly extinct 8b, extinct 9 or 10), with exceptions named
+in each entry's `levelSource`. Names, families, countries and coordinates have not all been checked. For
 authoritative data see [Glottolog](https://glottolog.org), [Ethnologue](https://www.ethnologue.com)
 and the [UNESCO Atlas of the World's Languages in Danger](https://www.unesco.org/languages-atlas/).
 
