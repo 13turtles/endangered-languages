@@ -85,6 +85,8 @@ for (const fact of FACTS) {
 }
 
 for (const term of GLOSSARY) {
+  const example = term.example?.languageId;
+  if (example && !LANGUAGES.some((l) => l.id === example)) problems.push(`Glossary "${term.term}": no language has the id ${example}`);
   for (const trait of term.traits ?? []) {
     if (!LANGUAGES.some((l) => l.characteristics.includes(trait))) {
       problems.push(`Glossary "${term.term}": no language has "${trait}"`);
