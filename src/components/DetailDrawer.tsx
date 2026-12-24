@@ -35,10 +35,10 @@ export function DetailDrawer({ language, onClose }: DetailDrawerProps) {
   const cfg = EGIDS_CONFIG[language.egidsLevel];
 
   return (
-    <div className="fixed inset-0 z-[1100]">
+    <div className="fixed inset-0 z-1100">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/55 backdrop-blur-sm animate-fadeIn"
+        className="absolute inset-0 bg-black/55 backdrop-blur-xs animate-fadeIn"
         onClick={onClose}
       />
 

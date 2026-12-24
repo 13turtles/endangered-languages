@@ -34,16 +34,16 @@ export function Header({
   const speakers = totalSpeakers(languages);
 
   return (
-    <header className="border-b border-ink-700/80 bg-ink-900/80 backdrop-blur-md sticky top-0 z-[1000]">
+    <header className="border-b border-ink-700/80 bg-ink-900/80 backdrop-blur-md sticky top-0 z-1000">
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6">
         {/* Title row */}
         <div className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
           <button onClick={() => onViewChange('home')} className="flex items-center gap-3 text-left">
-            <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-gradient-to-br from-orange-600 to-red-700 shadow-sm">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-orange-600 to-red-700 shadow-xs">
               <MessageCircleHeart className="h-6 w-6 text-white" />
             </div>
             <div>
-              <h1 className="font-serif text-lg font-semibold leading-tight text-slate-100 sm:text-xl">
+              <h1 className="font-serif text-lg font-semibold leading-tight text-slate-100 sm:text-xl sm:leading-7">
                 Endangered Tongues
               </h1>
               <p className="text-xs text-slate-400">Last words? Not while we&rsquo;re still talking.</p>
@@ -72,7 +72,7 @@ export function Header({
                     onClick={() => onViewChange(v.id)}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all ${
                       active
-                        ? 'bg-ink-700 text-slate-100 shadow-sm ring-1 ring-slate-400/15'
+                        ? 'bg-ink-700 text-slate-100 shadow-xs ring-1 ring-slate-400/15'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >

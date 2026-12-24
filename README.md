@@ -3,11 +3,25 @@
 *A private, non-commercial hobby project, put together on a best-effort basis. Spotted a mistake or see
 something differently? [Open an issue](https://github.com/13turtles/endangered-languages/issues).*
 
-An interactive atlas of endangered, dormant, and extinct languages, classified by
-[EGIDS](https://en.wikipedia.org/wiki/Expanded_Graded_Intergenerational_Disruption_Scale)
-level. Explore languages on a map, browse them as a list, or view aggregate analytics.
+**Last words? Not while we're still talking.**
+[Visit the atlas](https://13turtles.github.io/endangered-languages/)
 
-Built with React, TypeScript, Vite, Tailwind CSS and Leaflet. Fully static — no backend.
+A map of 110 threatened, dormant and extinct languages: where they are spoken, why they are
+fading and who is bringing them back. Inspired by Sophia Smith Galer's book
+*How to Kill a Language* (not affiliated with the author or publisher).
+
+## What's inside
+
+- **Map**: every language at its own spot, coloured by
+  [EGIDS](https://en.wikipedia.org/wiki/Expanded_Graded_Intergenerational_Disruption_Scale) level
+- **Grid**: one card per language, with details, causes of decline and revival efforts
+- **Analytics**: levels, regions and causes at a glance
+- Search and filters, light and dark themes
+
+## Tech
+
+React 19, TypeScript, Vite 8, Tailwind CSS 4 and Leaflet. Fully static, no backend.
+Needs a recent browser (Safari 16.4+, Chrome 111+, Firefox 128+).
 
 ## Develop
 
@@ -15,10 +29,16 @@ Requires Node 22.12 or newer.
 
 ```bash
 npm install
+```
+
+```bash
 npm run dev
 ```
 
 Other scripts: `npm run build`, `npm run preview`, `npm run lint`, `npm run typecheck`.
+
+Pull requests run lint, type-check and build (`.github/workflows/ci.yml`). Dependabot checks
+for updates (`.github/dependabot.yml`).
 
 ## Data
 

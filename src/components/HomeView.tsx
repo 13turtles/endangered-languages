@@ -14,7 +14,7 @@ export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v:
   return (
     <div className="mx-auto max-w-3xl pb-10">
       <section className="py-6 sm:py-10">
-        <h2 className="font-serif text-3xl font-semibold leading-tight text-slate-100 sm:text-4xl">
+        <h2 className="font-serif text-3xl font-semibold leading-tight text-slate-100 sm:text-4xl sm:leading-10">
           Some words are on their last legs. Come meet them.
         </h2>
         <p className="mt-3 text-base leading-relaxed text-slate-300">
@@ -79,7 +79,7 @@ export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v:
                   className="flex items-start gap-3 rounded-lg border border-ink-700/60 bg-ink-900/40 p-3"
                 >
                   <span
-                    className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 rounded-full"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-full"
                     style={{ backgroundColor: cfg.hex, boxShadow: `0 0 6px ${cfg.hex}66` }}
                   />
                   <div className="min-w-0 flex-1">

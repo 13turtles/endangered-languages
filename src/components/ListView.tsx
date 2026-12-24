@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { MapPin, Users, Layers, ArrowUpRight, ChevronDown } from 'lucide-react';
 import type { LanguageData } from '@/data/types';
 import { EGIDS_CONFIG } from '@/data/types';
@@ -14,9 +14,13 @@ const PAGE_SIZE = 48;
 export function ListView({ languages, onSelect }: ListViewProps) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  useEffect(() => {
+  // Back to the first page when the filtered list changes. Adjusted during render
+  // rather than in an effect, which would render the stale page first.
+  const [pagedList, setPagedList] = useState(languages);
+  if (pagedList !== languages) {
+    setPagedList(languages);
     setVisibleCount(PAGE_SIZE);
-  }, [languages]);
+  }
 
   if (languages.length === 0) {
     return (
@@ -61,7 +65,7 @@ export function ListView({ languages, onSelect }: ListViewProps) {
                   )}
                 </div>
                 <span
-                  className="flex-shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold"
+                  className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold"
                   style={{ backgroundColor: `${cfg.hex}1A`, color: cfg.hex, border: `1px solid ${cfg.hex}55` }}
                 >
                   {cfg.level}
