@@ -15,7 +15,7 @@ fading and who is bringing them back. Inspired by Sophia Smith Galer's book
 - **Map**: every language at its own spot, coloured by
   [EGIDS](https://en.wikipedia.org/wiki/Expanded_Graded_Intergenerational_Disruption_Scale) level
 - **Grid**: one card per language, with details, causes of decline and revival efforts
-- **Analytics**: levels, speakers, families, regions and causes at a glance; select a bar to see those languages in the grid
+- **Analytics**: levels, speakers, families, regions, causes and a timeline of last speakers; select a bar to see those languages in the grid
 - **Did you know?**: titbits from the entries (`src/data/facts.ts`)
 - **Glossary**: linguistic terms in plain words, linked to the grid's filters (`src/data/glossary.ts`)
 - **Filters**: level, region, speakers, language family, characteristic and cause of decline, kept in the URL
@@ -46,7 +46,7 @@ Other scripts: `npm run build`, `npm run preview`, `npm run lint`, `npm run type
 ## Data checks
 
 `npm run check:data` runs on every pull request and before each deploy. It fails if entries
-contradict each other (ids, levels and labels, isolate tags, speaker sources, facts, glossary) or
+contradict each other (ids, levels and labels, isolate tags, speaker sources, last-speaker dates, facts, glossary) or
 differ from the Glottolog families and levels saved in `scripts/glottolog.json`. It cannot tell
 whether a claim is true.
 

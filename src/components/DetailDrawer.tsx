@@ -270,6 +270,17 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm, onSele
                 <dt className="font-semibold text-slate-300">Speaker figure</dt>
                 <dd>{language.speakerSource ?? 'no reliable source found'}</dd>
               </div>
+              {language.lastSpeaker && (
+                <div>
+                  <dt className="font-semibold text-slate-300">Last speaker</dt>
+                  <dd>
+                    {[language.lastSpeaker.name, language.lastSpeaker.year ?? language.lastSpeaker.about]
+                      .filter(Boolean)
+                      .join(', ')}{' '}
+                    (Wikipedia)
+                  </dd>
+                </div>
+              )}
               {language.wikipedia && (
                 <div>
                   <dt className="font-semibold text-slate-300">Text</dt>
