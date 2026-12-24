@@ -47,8 +47,8 @@ function App() {
   const [view, setViewState] = useState<ViewMode>(() => readUrl().view);
   const [theme, setTheme] = useState<Theme>('light');
   const [selected, setSelected] = useState<LanguageData | null>(() => readUrl().selected);
-  // The glossary entry to scroll to.
-  const [anchor, setAnchor] = useState(() => window.location.hash.slice(1));
+  // The glossary entry to scroll to. A new object scrolls again, even to the same entry.
+  const [anchor, setAnchor] = useState(() => ({ id: window.location.hash.slice(1) }));
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const [filters, setFilters] = useState<FilterState>(() => filtersFromSearch(readUrl().search));
@@ -58,7 +58,8 @@ function App() {
       const next = readUrl();
       setViewState(next.view);
       setSelected(next.selected);
-      setAnchor(window.location.hash.slice(1));
+      const id = window.location.hash.slice(1);
+      setAnchor((a) => (a.id === id ? a : { id }));
       // The search text is not in the URL, so keep it.
       if (isBrowse(next.view)) setFilters((f) => ({ ...filtersFromSearch(next.search), query: f.query }));
     };
@@ -94,7 +95,7 @@ function App() {
       window.history.pushState(null, '', pathFor(v, window.location.pathname) + search + (hash && `#${hash}`));
     }
     setSelected(null);
-    setAnchor(hash);
+    setAnchor({ id: hash });
     setFilters(nextFilters);
     setViewState(v);
   };
@@ -184,7 +185,7 @@ function App() {
           )}
           {view === 'glossary' && (
             <div className="relative h-full overflow-y-auto pr-1">
-              <GlossaryView anchor={anchor} onOpenGrid={openGrid} />
+              <GlossaryView anchor={anchor} onSelect={setSelected} onOpenGrid={openGrid} />
             </div>
           )}
         </main>

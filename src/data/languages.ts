@@ -4597,7 +4597,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     speakerCount: null,
     region: 'Europe',
     country: 'Greece',
-    coordinates: [31.8, 35.11],
+    coordinates: [39.66, 20.85], // Ioannina, home of a large Romaniote community; Glottolog's point is near Jerusalem
     family: 'Indo-European, Greek',
     characteristics: [],
     summary:
@@ -6038,9 +6038,9 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     egidsLabel: 'Shifting',
     levelSource: "Glottolog 5.4 endangerment status",
     speakerCount: null,
-    region: 'Asia',
+    region: 'Europe',
     country: 'Ukraine, Georgia, Greece and 1 more',
-    coordinates: [42.04, 43.99],
+    coordinates: [47.1, 37.55], // Mariupol area; Glottolog's point is in Georgia
     family: 'Turkic',
     characteristics: ['Vowel harmony'],
     summary:
@@ -20655,6 +20655,31 @@ export const CURATED_LANGUAGES: LanguageData[] = [
       {
         category: 'Global Dominance',
         description: "On some islands it has largely been replaced by Torres Strait Creole.",
+      },
+    ],
+  },
+  {
+    id: 'teiwa',
+    name: 'Teiwa',
+    autonym: 'pitarau',
+    glottocode: 'teiw1235',
+    wikipedia: "https://en.wikipedia.org/wiki/Teiwa_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 4000,
+    speakerSource: "Wikipedia: 4,000 (2010)",
+    region: 'Asia',
+    country: 'Indonesia',
+    coordinates: [-8.38, 124.17],
+    family: 'Timor-Alor-Pantar',
+    characteristics: ['Pharyngeal consonants', 'SOV word order', 'Reduplication', 'No grammatical gender'],
+    summary:
+      "Teiwa is a Papuan language of Pantar, an island in eastern Indonesia. Its name means tree leaf and comes from its speakers' main clan, but they themselves call it pitarau, our language. It has 20 consonants, many for a Papuan language.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Younger people tend to speak Indonesian and Alor Malay, which are also used for teaching in schools.",
       },
     ],
   },

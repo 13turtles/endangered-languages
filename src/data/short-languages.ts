@@ -403,7 +403,6 @@ const ROWS: Row[] = [
   ["tana1281","Tanapag","tanapag","7","Shifting","Oceania","Northern Mariana Islands",15.24,145.76,"Austronesian",4400,"ELCat: 4,400 (2004)"],
   ["tani1255","Tanimbili","tanimbili","8a","Moribund","Oceania","Solomon Islands",-11.3,166.51,"Austronesian",50,"ELCat: 50 (year not given)"],
   ["tapi1253","Tapieté","tapiete","7","Shifting","Americas","Argentina, Bolivia and Paraguay",-21.42,-62.68,"Tupian",207,"ELCat: 207 (year not given)"],
-  ["teiw1235","Teiwa","teiwa","7","Shifting","Asia","Indonesia",-8.38,124.17,"Timor-Alor-Pantar",4000,"ELCat: 4,000 (year not given)"],
   ["temi1246","Temiar","temiar","6b","Threatened","Asia","Malaysia",4.97,101.44,"Austroasiatic",null,""],
   ["teni1244","Tenis","tenis","8a","Moribund","Oceania","Papua New Guinea",-1.65,150.67,"Austronesian",30,"ELCat: 30 (year not given)"],
   ["tepi1241","Tepinapa Chinantec","tepinapa-chinantec","6b","Threatened","Americas","Mexico",17.67,-96.14,"Otomanguean",77087,"ELCat: 77,087 (1980)"],
