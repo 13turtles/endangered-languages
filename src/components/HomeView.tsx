@@ -1,4 +1,4 @@
-import { Map, Globe2, BarChart3, ExternalLink, ArrowRight, Lightbulb, BookOpen } from 'lucide-react';
+import { Map, Globe2, BarChart3, ExternalLink, ArrowRight, Lightbulb, BookOpen, Shuffle } from 'lucide-react';
 import { EGIDS_CONFIG, EGIDS_ORDER, LAST_CHECKED } from '@/data/types';
 import type { ViewMode } from '@/components/Header';
 import { pathFor, rootPath } from '@/lib/routes';
@@ -14,7 +14,13 @@ const CARDS = [
   { view: 'glossary', title: 'Glossary', text: 'Ergative what? The terms in plain words.', icon: BookOpen },
 ] as const;
 
-export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v: ViewMode) => void }) {
+interface HomeViewProps {
+  count: number;
+  onNavigate: (v: ViewMode) => void;
+  onSurprise: () => void;
+}
+
+export function HomeView({ count, onNavigate, onSurprise }: HomeViewProps) {
   return (
     <div className="mx-auto max-w-3xl pb-10">
       <section className="flex flex-col-reverse items-center gap-6 py-6 sm:flex-row sm:py-10">
@@ -26,6 +32,13 @@ export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v:
             {count} languages that are threatened, fading, asleep or gone: who speaks them, what happened,
             and who is bringing them back.
           </p>
+          <button
+            onClick={onSurprise}
+            className="mt-5 inline-flex items-center gap-2 rounded-xl border border-ink-700 bg-ink-800 px-4 py-2.5 font-serif font-semibold text-slate-100 transition hover:border-orange-500/60"
+          >
+            <Shuffle className="h-4 w-4 text-orange-500" />
+            Surprise me
+          </button>
         </div>
         <SpeechBubbles />
       </section>

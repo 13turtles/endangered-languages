@@ -40,6 +40,8 @@ const readUrl = () => {
   };
 };
 
+const randomLanguage = () => LANGUAGES[Math.floor(Math.random() * LANGUAGES.length)];
+
 function App() {
   const [view, setViewState] = useState<ViewMode>(() => readUrl().view);
   const [theme, setTheme] = useState<Theme>('light');
@@ -152,7 +154,7 @@ function App() {
         <main className="relative min-h-0 flex-1 p-3 sm:p-4">
           {view === 'home' && (
             <div className="relative h-full overflow-y-auto pr-1">
-              <HomeView count={LANGUAGES.length} onNavigate={(v) => setView(v)} />
+              <HomeView count={LANGUAGES.length} onNavigate={(v) => setView(v)} onSurprise={() => setSelected(randomLanguage())} />
             </div>
           )}
           {view === 'map' && (
