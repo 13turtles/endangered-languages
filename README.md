@@ -18,15 +18,15 @@ fading and who is bringing them back. Inspired by Sophia Smith Galer's book
 - **Analytics**: levels, regions and causes at a glance; select a bar to see those languages in the grid
 - **Did you know?**: titbits from the entries (`src/data/facts.ts`)
 - **Glossary**: linguistic terms in plain words, linked to the grid's filters (`src/data/glossary.ts`)
-- **Filters**: level, region, characteristic and cause of decline, kept in the URL
-- **Links**: each language has its own address (`?lang=manx`); characteristics lead to the glossary, causes to the grid
+- **Filters**: level, region, language family, characteristic and cause of decline, kept in the URL
+- **Language pages**: each language has its own page (`language/manx/`) with related languages; characteristics lead to the glossary, causes to the grid
 - Search and filters, light and dark themes
 
 ## Tech
 
 React 19, TypeScript, Vite 8, Tailwind CSS 4 and Leaflet. Fully static, no backend.
 `map/`, `grid/`, `analytics/`, `did-you-know/` and `glossary/` are real pages, generated from `index.html` at build time
-(titles and descriptions are in `src/lib/routes.ts`).
+(titles and descriptions are in `src/lib/routes.ts`), as is one page per language under `language/` and a `404.html`.
 Needs a recent browser (Safari 16.4+, Chrome 111+, Firefox 128+).
 
 ## Develop
@@ -79,7 +79,8 @@ and the [UNESCO Atlas of the World's Languages in Danger](https://www.unesco.org
 2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 The workflow in `.github/workflows/deploy.yml` lints, type-checks, builds and publishes
-`dist/`. Asset paths are relative, so the site works at `https://<user>.github.io/<repo>/`
+`dist/`. Asset paths are relative, so the site works at
+[13turtles.github.io/endangered-languages](https://13turtles.github.io/endangered-languages/)
 or on a custom domain without configuration.
 
 ## Credits

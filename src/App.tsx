@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { LANGUAGES } from '@/data/languages';
-import { HOME_TITLE, PAGES, languageFromSearch, pathFor, viewFromPath } from '@/lib/routes';
+import { HOME_TITLE, PAGES, languageFromUrl, languageHref, languageTitle, pathFor, viewFromPath } from '@/lib/routes';
 import { applyFilters, filtersFromSearch, searchFromFilters, type FilterState } from '@/lib/filters';
 import type { LanguageData } from '@/data/types';
 import { Header, type ViewMode, type Theme } from '@/components/Header';
@@ -24,44 +24,64 @@ if (oldHash === 'map' || oldHash === 'list' || oldHash === 'analytics') {
 /** The views that show the filtered list of languages. */
 const isBrowse = (v: ViewMode) => v === 'map' || v === 'list' || v === 'analytics';
 
+/** What a history entry remembers, since a language's address says nothing about the view behind it. */
+interface Entry {
+  view: ViewMode;
+  search: string;
+}
+
+const readUrl = () => {
+  const entry = window.history.state as Entry | null;
+  const { pathname, search } = window.location;
+  return {
+    view: entry?.view ?? viewFromPath(pathname),
+    search: entry?.search ?? search,
+    selected: languageFromUrl(pathname, search),
+  };
+};
+
 function App() {
-  const [view, setViewState] = useState<ViewMode>(() => viewFromPath(window.location.pathname));
+  const [view, setViewState] = useState<ViewMode>(() => readUrl().view);
   const [theme, setTheme] = useState<Theme>('light');
-  const [selected, setSelected] = useState<LanguageData | null>(() => languageFromSearch(window.location.search));
+  const [selected, setSelected] = useState<LanguageData | null>(() => readUrl().selected);
   // The glossary entry to scroll to.
   const [anchor, setAnchor] = useState(() => window.location.hash.slice(1));
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  const [filters, setFilters] = useState<FilterState>(() => filtersFromSearch(window.location.search));
+  const [filters, setFilters] = useState<FilterState>(() => filtersFromSearch(readUrl().search));
 
   useEffect(() => {
     const onPopState = () => {
-      const next = viewFromPath(window.location.pathname);
-      setViewState(next);
-      setSelected(languageFromSearch(window.location.search));
+      const next = readUrl();
+      setViewState(next.view);
+      setSelected(next.selected);
       setAnchor(window.location.hash.slice(1));
       // The search text is not in the URL, so keep it.
-      if (isBrowse(next)) setFilters((f) => ({ ...filtersFromSearch(window.location.search), query: f.query }));
+      if (isBrowse(next.view)) setFilters((f) => ({ ...filtersFromSearch(next.search), query: f.query }));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   useEffect(() => {
-    if (selected) document.title = `${selected.name} | Endangered Tongues`;
+    if (selected) document.title = languageTitle(selected);
     else document.title = view === 'home' ? HOME_TITLE : PAGES[view].title;
   }, [view, selected]);
 
-  // Keeps the address shareable: the filters on browse views, and the open language on any view.
+  // Keeps the address shareable: an open language has its own page, browse views carry the filters.
   useEffect(() => {
-    const { pathname, search, hash } = window.location;
-    const params = new URLSearchParams(isBrowse(view) ? searchFromFilters(filters) : search);
-    if (selected) params.set('lang', selected.id);
-    else params.delete('lang');
-    const query = params.toString();
-    const url = pathname + (query ? `?${query}` : '') + hash;
-    if (url !== pathname + search + hash) window.history.replaceState(null, '', url);
+    const { pathname, hash } = window.location;
+    const query = isBrowse(view) ? searchFromFilters(filters) : '';
+    const url = selected ? languageHref(selected, pathname) : pathFor(view, pathname) + query + hash;
+    window.history.replaceState({ view, search: query } satisfies Entry, '', url);
   }, [view, filters, selected]);
+
+  // From one language to another: a new history entry, so Back returns to the first.
+  const followLanguage = (lang: LanguageData) => {
+    const state = window.history.state as Entry | null;
+    window.history.pushState(state, '', languageHref(lang, window.location.pathname));
+    setSelected(lang);
+  };
 
   // Switches view without reloading, so filters and theme are kept. Leaving an open language
   // adds a history entry even on the same view, so Back returns to it.
@@ -169,6 +189,7 @@ function App() {
         language={selected}
         onClose={() => setSelected(null)}
         onOpenGrid={openGrid}
+        onSelect={followLanguage}
         onOpenTerm={(id) => setView('glossary', filters, id)}
       />
     </div>

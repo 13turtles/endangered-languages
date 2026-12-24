@@ -1,6 +1,7 @@
 // One real page per view, so URLs need no "#". Used by the app and by vite.config.ts,
 // which writes an HTML file for each page at build time.
 import { LANGUAGES } from '../data/languages.ts';
+import type { LanguageData } from '../data/types.ts';
 
 export type PageView = 'map' | 'list' | 'analytics' | 'facts' | 'glossary';
 
@@ -36,24 +37,38 @@ export const PAGES: Record<PageView, { slug: string; title: string; description:
 };
 
 const VIEWS = Object.keys(PAGES) as PageView[];
-const PAGE_PATH = new RegExp(`(?<=/)(${VIEWS.map((v) => PAGES[v].slug).join('|')})(/(index\\.html)?)?$`);
+const PAGE_PATH = new RegExp(`(?<=/)(${VIEWS.map((v) => PAGES[v].slug).join('|')}|language/[^/]+)(/(index\\.html)?)?$`);
 
 /** The site root, whatever folder the site is served from. */
 export const rootPath = (pathname: string) => pathname.replace(PAGE_PATH, '').replace(/index\.html$/, '');
 
 export const viewFromPath = (pathname: string): PageView | 'home' => {
   const slug = pathname.match(PAGE_PATH)?.[1];
+  // A language's own page shows the grid behind its details.
+  if (slug?.startsWith('language/')) return 'list';
   return VIEWS.find((v) => PAGES[v].slug === slug) ?? 'home';
 };
 
 export const pathFor = (view: PageView | 'home', pathname: string) =>
   rootPath(pathname) + (view === 'home' ? '' : `${PAGES[view].slug}/`);
 
-/** The language named by `?lang=` in the URL, whose details are open. */
-export const languageFromSearch = (search: string) => {
-  const id = new URLSearchParams(search).get('lang');
-  return LANGUAGES.find((l) => l.id === id) ?? null;
-};
+/** "N|uu" becomes "n-uu", "Wôpanâak" becomes "wopanaak". */
+export const languageSlug = (l: LanguageData) =>
+  l.name
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/'/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 
-export const languageHref = (id: string, pathname: string) =>
-  `${pathFor('list', pathname)}?lang=${encodeURIComponent(id)}`;
+export const languageTitle = (l: LanguageData) => `${l.name} language | Endangered Tongues`;
+
+export const languageHref = (l: LanguageData, pathname: string) => `${rootPath(pathname)}language/${languageSlug(l)}/`;
+
+/** The language whose own page this is. `?lang=` links from earlier still work. */
+export const languageFromUrl = (pathname: string, search: string) => {
+  const slug = pathname.match(PAGE_PATH)?.[1];
+  const id = new URLSearchParams(search).get('lang');
+  return LANGUAGES.find((l) => slug === `language/${languageSlug(l)}` || l.id === id) ?? null;
+};

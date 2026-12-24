@@ -2,12 +2,13 @@ interface AppLinkProps {
   href: string;
   onOpen: () => void;
   className?: string;
+  style?: React.CSSProperties;
   label?: string;
   children: React.ReactNode;
 }
 
 /** A real link which switches view without reloading. */
-export function AppLink({ href, onOpen, className, label, children }: AppLinkProps) {
+export function AppLink({ href, onOpen, className, style, label, children }: AppLinkProps) {
   return (
     <a
       href={href}
@@ -18,6 +19,7 @@ export function AppLink({ href, onOpen, className, label, children }: AppLinkPro
         onOpen();
       }}
       className={className}
+      style={style}
       aria-label={label}
       title={label}
     >

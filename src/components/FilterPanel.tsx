@@ -1,8 +1,9 @@
-import { Search, X, Filter } from 'lucide-react';
+import { Search, X, Filter, ChevronDown } from 'lucide-react';
 import { LANGUAGES } from '@/data/languages';
 import { EGIDS_CONFIG, EGIDS_ORDER, REGIONS } from '@/data/types';
 import type { EgidsLevel } from '@/data/types';
 import { defaultFilters, hasActiveFilters, type FilterState } from '@/lib/filters';
+import { FAMILIES } from '@/lib/families';
 import { countDeclineCategories, type DeclineCategory } from '@/lib/stats';
 
 const TRAITS = [...new Set(LANGUAGES.flatMap((l) => l.characteristics))]
@@ -43,7 +44,7 @@ export function FilterPanel({ filters, onChange, resultCount }: FilterPanelProps
         <input
           value={filters.query}
           onChange={(e) => onChange({ ...filters, query: e.target.value })}
-          placeholder="Search language, country, or family…"
+          placeholder="Name, country or family…"
           className="w-full rounded-lg border border-ink-600/70 bg-ink-900/60 py-2 pl-9 pr-3 text-sm text-slate-200 placeholder-slate-500 outline-hidden transition focus:border-slate-500 focus:ring-2 focus:ring-slate-500/20"
         />
       </div>
@@ -127,6 +128,12 @@ export function FilterPanel({ filters, onChange, resultCount }: FilterPanelProps
       </div>
 
       <FilterSelect
+        label="Language family"
+        value={filters.family}
+        options={FAMILIES}
+        onChange={(family) => onChange({ ...filters, family })}
+      />
+      <FilterSelect
         label="Characteristic"
         value={filters.trait}
         options={TRAITS}
@@ -172,18 +179,22 @@ function FilterSelect({
   return (
     <label className="block">
       <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-ink-600/70 bg-ink-900/60 px-2.5 py-2 text-sm text-slate-200 outline-hidden focus:border-slate-500 focus:ring-2 focus:ring-slate-500/20"
-      >
-        <option value="all">All</option>
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.value} ({o.count})
-          </option>
-        ))}
-      </select>
+      {/* Our own arrow: the browser's sits hard against the edge. */}
+      <span className="relative block">
+        <select
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full appearance-none rounded-lg border border-ink-600/70 bg-ink-900/60 py-2 pl-2.5 pr-9 text-sm text-slate-200 outline-hidden focus:border-slate-500 focus:ring-2 focus:ring-slate-500/20"
+        >
+          <option value="all">All</option>
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.value} ({o.count})
+            </option>
+          ))}
+        </select>
+        <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+      </span>
     </label>
   );
 }
