@@ -70,6 +70,7 @@ export function MapView({ languages, onSelect, selectedId }: MapViewProps) {
         maxZoom={8}
         zoomControl={true}
         worldCopyJump
+        preferCanvas
         scrollWheelZoom
         className="h-full w-full"
         ref={(m) => {

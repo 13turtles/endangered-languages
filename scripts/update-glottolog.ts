@@ -2,42 +2,17 @@
 // https://github.com/glottolog/glottolog-cldf), for the codes used in the atlas.
 //
 //   npm run update:glottolog -- <folder with languages.csv and values.csv> <version>
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LANGUAGES } from '../src/data/languages.ts';
+import { readCsv } from './csv.ts';
 
 const [folder, version] = process.argv.slice(2);
 if (!folder || !version) throw new Error('Usage: npm run update:glottolog -- <cldf folder> <version>');
 
-function readCsv(file: string): Record<string, string>[] {
-  const text = readFileSync(join(folder, file), 'utf8');
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let cell = '';
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c !== '"') cell += c;
-      else if (text[i + 1] === '"') cell += text[++i];
-      else quoted = false;
-    } else if (c === '"') quoted = true;
-    else if (c === ',' || c === '\n') {
-      row.push(cell);
-      cell = '';
-      if (c === '\n') {
-        rows.push(row);
-        row = [];
-      }
-    } else if (c !== '\r') cell += c;
-  }
-  const [header, ...body] = rows;
-  return body.map((r) => Object.fromEntries(header.map((name, i) => [name, r[i]])));
-}
-
-const languoids = new Map(readCsv('languages.csv').map((l) => [l.ID, l]));
+const languoids = new Map(readCsv(join(folder, 'languages.csv')).map((l) => [l.ID, l]));
 const endangerment = new Map(
-  readCsv('values.csv')
+  readCsv(join(folder, 'values.csv'))
     .filter((v) => v.Parameter_ID === 'aes')
     .map((v) => [v.Language_ID, Number(v.Value)]),
 );

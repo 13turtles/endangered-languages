@@ -12,6 +12,11 @@ const TRAITS = [...new Set(LANGUAGES.flatMap((l) => l.characteristics))]
   .map((t) => ({ value: t, count: LANGUAGES.filter((l) => l.characteristics.includes(t)).length }));
 const CAUSES = countDeclineCategories(LANGUAGES).map((c) => ({ value: c.category, count: c.count }));
 
+const ENTRIES = [
+  { value: 'full', label: 'Full entries', count: LANGUAGES.filter((l) => !l.short).length },
+  { value: 'short', label: 'Short entries', count: LANGUAGES.filter((l) => l.short).length },
+];
+
 const SPEAKERS = SPEAKER_GROUPS.map(({ value, label }) => ({
   value,
   label,
@@ -134,6 +139,12 @@ export function FilterPanel({ filters, onChange, resultCount }: FilterPanelProps
         </div>
       </div>
 
+      <FilterSelect
+        label="Entries"
+        value={filters.entry}
+        options={ENTRIES}
+        onChange={(entry) => onChange({ ...filters, entry: entry as FilterState['entry'] })}
+      />
       <FilterSelect
         label="Speakers"
         value={filters.speakers}

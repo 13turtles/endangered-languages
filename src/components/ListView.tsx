@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { MapPin, Users, Layers, ArrowUpRight } from 'lucide-react';
 import type { LanguageData } from '@/data/types';
 import { EGIDS_CONFIG } from '@/data/types';
@@ -10,7 +11,7 @@ interface ListViewProps {
   onSelect: (lang: LanguageData) => void;
 }
 
-export function ListView({ languages, onSelect }: ListViewProps) {
+export const ListView = memo(function ListView({ languages, onSelect }: ListViewProps) {
   if (languages.length === 0) {
     return (
       <div className="flex h-full items-center justify-center">
@@ -39,7 +40,7 @@ export function ListView({ languages, onSelect }: ListViewProps) {
               href={languageHref(lang, window.location.pathname)}
               onOpen={() => onSelect(lang)}
               style={{ animationDelay: `${Math.min(i, 12) * 20}ms` }}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink-700/70 bg-ink-800/60 p-4 text-left transition-all hover:-translate-y-0.5 hover:border-ink-600 hover:bg-ink-800 animate-riseIn"
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-ink-700/70 bg-ink-800/60 p-4 text-left transition-all hover:-translate-y-0.5 hover:border-ink-600 hover:bg-ink-800 [contain-intrinsic-size:auto_170px] [content-visibility:auto] ${i < 24 ? 'animate-riseIn' : ''}`}
             >
               <div className="absolute inset-x-0 top-0 h-0.5 opacity-80" style={{ backgroundColor: cfg.hex }} />
               <div className="mb-3 flex items-start justify-between gap-2">
@@ -70,7 +71,9 @@ export function ListView({ languages, onSelect }: ListViewProps) {
                 </span>
               </div>
 
-              <p className="mb-3 line-clamp-2 text-xs leading-relaxed text-slate-500">{lang.summary}</p>
+              <p className="mb-3 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                {lang.short ? 'Short entry: level, family and place only.' : lang.summary}
+              </p>
 
               <div className="mt-auto flex items-center justify-between border-t border-ink-700/50 pt-2.5">
                 <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
@@ -88,4 +91,4 @@ export function ListView({ languages, onSelect }: ListViewProps) {
       </div>
     </div>
   );
-}
+});

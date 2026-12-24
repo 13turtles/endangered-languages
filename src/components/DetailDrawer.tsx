@@ -128,7 +128,14 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm, onSele
               <ScrollText className="h-3.5 w-3.5" />
               Overview
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">{language.summary}</p>
+            {language.short ? (
+              <p className="text-sm leading-relaxed text-slate-400">
+                This is a short entry, generated from Glottolog and ELCat. It has not been researched
+                individually, so it has no description or speaker figure.
+              </p>
+            ) : (
+              <p className="text-sm leading-relaxed text-slate-300">{language.summary}</p>
+            )}
           </section>
 
           {/* Characteristics */}
@@ -259,6 +266,14 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm, onSele
                       </a>
                     </>
                   )}
+                  {language.short && (
+                    <>
+                      {' · '}
+                      <a className="underline hover:text-slate-200" href="https://zenodo.org/records/10794044" target="_blank" rel="noopener noreferrer">
+                        ELCat v2024
+                      </a>
+                    </>
+                  )}
                 </dd>
               </div>
               <div>
@@ -268,7 +283,7 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm, onSele
               </div>
               <div>
                 <dt className="font-semibold text-slate-300">Speaker figure</dt>
-                <dd>{language.speakerSource ?? 'no reliable source found'}</dd>
+                <dd>{language.speakerSource ?? (language.short ? 'not collected for short entries' : 'no reliable source found')}</dd>
               </div>
               {language.lastSpeaker && (
                 <div>
@@ -301,7 +316,7 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm, onSele
               )}
               <div>
                 <dt className="font-semibold text-slate-300">Not checked</dt>
-                <dd>Native name, country and map position.</dd>
+                <dd>{language.short ? 'Country and map position (as Glottolog gives them).' : 'Native name, country and map position.'}</dd>
               </div>
             </dl>
             <p className="mt-3 text-[11px] text-slate-500">

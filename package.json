@@ -15,6 +15,7 @@
     "preview": "vite preview",
     "check:data": "node --experimental-strip-types scripts/check-data.ts",
     "update:glottolog": "node --experimental-strip-types scripts/update-glottolog.ts",
+    "generate:short": "node --experimental-strip-types scripts/generate-short.ts",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json"
   },
   "dependencies": {

@@ -26,6 +26,10 @@ export type Region = 'Africa' | 'Americas' | 'Asia' | 'Europe' | 'Oceania';
 
 export interface LanguageData {
   id: string;
+  /** Generated from Glottolog and ELCat alone: no researched text or speaker figure. */
+  short?: true;
+  /** The address of the language's page, where the name alone would not do. */
+  slug?: string;
   name: string;
   autonym: string;
   glottocode: string;

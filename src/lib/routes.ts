@@ -2,6 +2,7 @@
 // which writes an HTML file for each page at build time.
 import { LANGUAGES } from '../data/languages.ts';
 import type { LanguageData } from '../data/types.ts';
+import { slugify } from './slug.ts';
 
 export type PageView = 'map' | 'list' | 'analytics' | 'facts' | 'glossary';
 
@@ -52,17 +53,13 @@ export const viewFromPath = (pathname: string): PageView | 'home' => {
 export const pathFor = (view: PageView | 'home', pathname: string) =>
   rootPath(pathname) + (view === 'home' ? '' : `${PAGES[view].slug}/`);
 
-/** "N|uu" becomes "n-uu", "Wôpanâak" becomes "wopanaak". */
-export const languageSlug = (l: LanguageData) =>
-  l.name
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/'/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+export const languageSlug = (l: LanguageData) => l.slug ?? slugify(l.name);
 
 export const languageTitle = (l: LanguageData) => `${l.name} language | Endangered Tongues`;
+
+/** Short entries have no summary, so their page is described by what is known. */
+export const languageDescription = (l: LanguageData) =>
+  l.summary || `${l.name}: ${l.egidsLabel.toLowerCase()} (level ${l.egidsLevel}), ${l.family}, ${l.country}.`;
 
 export const languageHref = (l: LanguageData, pathname: string) => `${rootPath(pathname)}language/${languageSlug(l)}/`;
 

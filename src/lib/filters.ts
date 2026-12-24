@@ -12,6 +12,8 @@ export interface FilterState {
   family: string | 'all';
   speakers: string | 'all';
   cause: DeclineCategory | 'all';
+  /** Hand-written entries, generated short ones, or both. */
+  entry: 'full' | 'short' | 'all';
   query: string;
 }
 
@@ -22,6 +24,7 @@ export const defaultFilters = (): FilterState => ({
   family: 'all',
   speakers: 'all',
   cause: 'all',
+  entry: 'all',
   query: '',
 });
 
@@ -32,6 +35,7 @@ export const hasActiveFilters = (f: FilterState) =>
   f.family !== 'all' ||
   f.speakers !== 'all' ||
   f.cause !== 'all' ||
+  f.entry !== 'all' ||
   f.query.trim() !== '';
 
 export function applyFilters(languages: LanguageData[], f: FilterState): LanguageData[] {
@@ -44,6 +48,7 @@ export function applyFilters(languages: LanguageData[], f: FilterState): Languag
       (f.family === 'all' || familyGroup(l) === f.family) &&
       (f.speakers === 'all' || speakerGroup(l) === f.speakers) &&
       (f.cause === 'all' || l.reasonsForDecline.some((r) => r.category === f.cause)) &&
+      (f.entry === 'all' || (f.entry === 'short') === !!l.short) &&
       (!q || `${l.name} ${l.autonym} ${l.country} ${l.family}`.toLowerCase().includes(q)),
   );
 }
@@ -58,6 +63,7 @@ export function searchFromFilters(f: FilterState): string {
   if (f.family !== 'all') p.set('family', f.family);
   if (f.speakers !== 'all') p.set('speakers', f.speakers);
   if (f.cause !== 'all') p.set('cause', f.cause);
+  if (f.entry !== 'all') p.set('entry', f.entry);
   const s = p.toString();
   return s ? `?${s}` : '';
 }
@@ -72,6 +78,7 @@ export function filtersFromSearch(search: string): FilterState {
     family: p.get('family') ?? 'all',
     speakers: p.get('speakers') ?? 'all',
     cause: DECLINE_CATEGORIES.find((c) => c === p.get('cause')) ?? 'all',
+    entry: (['full', 'short'] as const).find((e) => e === p.get('entry')) ?? 'all',
     query: '',
   };
 }
