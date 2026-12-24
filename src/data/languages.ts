@@ -42,7 +42,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Latvia',
     coordinates: [57.5, 22.0],
-    family: 'Uralic — Finnic',
+    family: 'Uralic, Finnic',
     characteristics: ['Stød-like creaky tone', 'No grammatical gender'],
     summary:
       "Livonian is a Finnic language of the Livonian Coast in Latvia. Its last known native speaker of the older generation died in 2013. Revival is under way, and a child born in 2020 is reported to be a native speaker.",
@@ -69,7 +69,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [35.3, -109.4],
-    family: 'Na-Dené — Athabaskan',
+    family: 'Na-Dené, Athabaskan',
     characteristics: ['Polysynthetic', 'Classifier verb stems', 'Tone system', 'Evidentiality'],
     summary:
       "Navajo is the most widely spoken Indigenous language north of the US–Mexico border. It has struggled to keep a healthy speaker base, a problem eased to some extent by education programmes on the Navajo Nation.",
@@ -127,7 +127,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'Canada',
     coordinates: [67.0, -135.0],
-    family: 'Na-Dené — Athabaskan',
+    family: 'Na-Dené, Athabaskan',
     characteristics: ['Tone system', 'Classifier verb stems', 'Evidentiality'],
     summary:
       "Gwich'in is an Athabaskan language of Gwich'in communities in the Northwest Territories, Yukon and Alaska.",
@@ -179,7 +179,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Asia',
     country: 'Indonesia',
     coordinates: [-3.5, 126.5],
-    family: 'Austronesian — Malayo-Polynesian',
+    family: 'Austronesian, Malayo-Polynesian',
     characteristics: ['No grammatical gender'],
     summary:
       "Buru is a Malayo-Polynesian language of Buru Island in Maluku, Indonesia, also kept up in Buru communities on other islands, in Jakarta and in the Netherlands.",
@@ -219,7 +219,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Isle of Man',
     coordinates: [54.2, -4.5],
-    family: 'Indo-European — Goidelic',
+    family: 'Indo-European, Goidelic',
     characteristics: ['VSO word order', 'Initial consonant mutation'],
     summary:
       'Manx is the Goidelic Celtic language of the Isle of Man. The last traditional native speaker died in 1974, but the ethnic community has led a sustained revival movement.',
@@ -246,7 +246,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'United Kingdom',
     coordinates: [50.3, -5.1],
-    family: 'Indo-European — Brythonic',
+    family: 'Indo-European, Brythonic',
     characteristics: ['Initial consonant mutation', 'Brythonic phonology'],
     summary:
       "Cornish is a Brittonic Celtic language of Cornwall. It died out as a community language by the end of the 18th century. A revival began in the early 20th century, and UNESCO reclassified it as critically endangered in 2010.",
@@ -273,7 +273,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Oceania',
     country: 'United States',
     coordinates: [19.5, -155.5],
-    family: 'Austronesian — Polynesian',
+    family: 'Austronesian, Polynesian',
     characteristics: ['Open syllables', 'Small phoneme inventory', 'Reduplication', 'No grammatical gender'],
     summary:
       "Hawaiian is the Polynesian language native to the Hawaiian Islands. After English became the dominant language of children, immersion schools have been rebuilding the number of speakers.",
@@ -300,7 +300,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Asia',
     country: 'Taiwan',
     coordinates: [22.4, 121.5],
-    family: 'Austronesian — Malayo-Polynesian',
+    family: 'Austronesian, Malayo-Polynesian',
     characteristics: ['No grammatical gender'],
     summary:
       "Yami (Tao) is the language of the Tao people of Orchid Island, off southeastern Taiwan.",
@@ -320,7 +320,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Finland',
     coordinates: [68.9, 27.6],
-    family: 'Uralic — Sámi',
+    family: 'Uralic, Sámi',
     characteristics: ['Consonant gradation'],
     summary:
       "Inari Sámi is spoken by the Inari Sámi of Finland, around Lake Inari. Language nests have produced new young speakers.",
@@ -391,7 +391,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Africa',
     country: 'South Africa',
     coordinates: [-28.0, 22.0],
-    family: 'Tuu — ǃKwi',
+    family: 'Tuu, ǃKwi',
     characteristics: ['Click consonants', 'Tone system', 'Complex phonology'],
     summary:
       "N|uu (Nǁng) is a Tuu language of South Africa, displaced mainly by Afrikaans and Nama. As of October 2025, all but one of the remaining fluent speakers of the N|uu dialect had died.",
@@ -444,7 +444,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Russia',
     coordinates: [57.0, 52.5],
-    family: 'Uralic — Permic',
+    family: 'Uralic, Permic',
     characteristics: ['Agglutinative', 'No grammatical gender'],
     summary:
       "Udmurt is a Permic language of the Udmurt people, co-official with Russian in Udmurtia.",
@@ -464,8 +464,8 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'Brazil',
     coordinates: [-7.0, -62.0],
-    family: 'Mura — Pirahã',
-    characteristics: ['No recursion (claimed)', 'Tone system', 'No numerals'],
+    family: 'Mura, Pirahã',
+    characteristics: ['Tone system', 'No numerals'],
     summary:
       "Pirahã is the only surviving dialect of the Mura language, spoken along the Maici River in Amazonas, Brazil. Its use is vigorous and the community is mostly monolingual.",
     reasonsForDecline: [],
@@ -506,7 +506,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Oceania',
     country: 'Papua New Guinea',
     coordinates: [-5.5, 150.0],
-    family: 'Creole — German-based',
+    family: 'Creole, German-based',
     characteristics: ['Creole', 'German lexicon', 'SVO word order'],
     summary:
       "Unserdeutsch (Rabaul Creole German) is a German-based creole that emerged among mixed-race children at a Catholic orphanage and school in Vunapope, Papua New Guinea. Most speakers and their families moved to Australia after 1975.",
@@ -571,7 +571,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [35.4, -118.0],
-    family: 'Uto-Aztecan — Numic',
+    family: 'Uto-Aztecan, Numic',
     characteristics: ['Agglutinative'],
     summary:
       "Kawaiisu is a Uto-Aztecan language spoken by the Kawaiisu people of California. As of 2025 only one native speaker remains, Lucille Girado.",
@@ -592,7 +592,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'United Kingdom',
     coordinates: [52.0, -3.0],
-    family: 'Indo-European — Indo-Aryan',
+    family: 'Indo-European, Indo-Aryan',
     characteristics: [],
     summary:
       "Welsh Romani, or Romnimus, is a dialect of Romani associated with the Kale, who have been present in Wales since the 16th century.",
@@ -612,7 +612,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Finland',
     coordinates: [68.7, 28.5],
-    family: 'Uralic — Sámi',
+    family: 'Uralic, Sámi',
     characteristics: ['Consonant gradation', 'No grammatical gender'],
     summary:
       "Skolt Sámi is the Sámi language of the Skolts, spoken mainly in Finland. It is seriously endangered; language nests have helped create a new generation of speakers.",
@@ -639,7 +639,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Asia',
     country: 'Georgia',
     coordinates: [42.4, 44.6],
-    family: 'Nakh-Dagestanian — Nakh',
+    family: 'Nakh-Dagestanian, Nakh',
     characteristics: ['Ergative alignment'],
     summary:
       "Batsbi (Tsova-Tush) is a Nakh language of the Bats people of Georgia, mostly spoken in the village of Zemo Alvani. It is used only for speaking; its speakers tend to write in Georgian.",
@@ -873,7 +873,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Russia',
     coordinates: [54.5, 21.0],
-    family: 'Indo-European — Baltic',
+    family: 'Indo-European, Baltic',
     characteristics: [],
     summary:
       "Old Prussian was a West Baltic language of the Prussian region. It ceased to be spoken around the beginning of the 18th century; a revival movement exists today.",
@@ -904,7 +904,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Germany',
     coordinates: [53.5, 11.5],
-    family: 'Indo-European — West Slavic',
+    family: 'Indo-European, West Slavic',
     characteristics: [],
     summary:
       "Polabian was a West Slavic language spoken around the Elbe in what is now northeastern Germany. Its last native speaker died in 1756.",
@@ -931,7 +931,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Asia',
     country: 'Turkey',
     coordinates: [40.0, 34.6],
-    family: 'Indo-European — Anatolian',
+    family: 'Indo-European, Anatolian',
     characteristics: ['Cuneiform script', 'SOV word order'],
     summary:
       "Hittite was an Indo-European language of Bronze Age Anatolia, the oldest attested Indo-European language. It is known from cuneiform texts, mainly from the archives of Hattusa, dating from the 17th to the 13th century BC.",
@@ -958,7 +958,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Asia',
     country: 'China',
     coordinates: [41.7, 82.9],
-    family: 'Indo-European — Tocharian',
+    family: 'Indo-European, Tocharian',
     characteristics: ['Brahmi script'],
     summary:
       "Tocharian is an extinct branch of Indo-European from the Tarim Basin in today's northwest China, comprising two related languages known from manuscripts of the 5th to 8th centuries AD.",
@@ -983,7 +983,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Ukraine',
     coordinates: [44.5, 34.0],
-    family: 'Indo-European — East Germanic',
+    family: 'Indo-European, East Germanic',
     characteristics: ['Germanic lexicon'],
     summary:
       "Crimean Gothic was a Germanic, probably East Germanic, language spoken in isolated places in Crimea until the late 18th century. Only about a hundred words survive, in a 1562 letter by the Flemish diplomat Busbecq.",
@@ -1302,7 +1302,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Russia',
     coordinates: [67.5, 31.0],
-    family: 'Uralic — Sámi',
+    family: 'Uralic, Sámi',
     characteristics: ['Consonant gradation'],
     summary:
       "Akkala Sámi was a Sámi language of villages on the Kola Peninsula in Russia. Its last fluent native speaker, Maria Sergina, died in 2003.",
@@ -1526,7 +1526,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Oceania',
     country: 'Australia',
     coordinates: [-15.5, 131.0],
-    family: 'Australian — non-Pama-Nyungan',
+    family: 'Australian, non-Pama-Nyungan',
     characteristics: ['Ergative alignment', 'Small phoneme inventory'],
     summary:
       "Wardaman is an Australian Aboriginal language isolate, one of the northern non-Pama–Nyungan languages.",
@@ -1546,7 +1546,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Oceania',
     country: 'Australia',
     coordinates: [-14.0, 134.5],
-    family: 'Australian — non-Pama-Nyungan',
+    family: 'Australian, non-Pama-Nyungan',
     characteristics: ['Polysynthetic', 'Ergative alignment'],
     summary:
       "Ngalakan is an Aboriginal language of the Roper River region in the Northern Territory that children have not fully acquired since the 1930s. Only two partial speakers remained as of 2018.",
@@ -1648,7 +1648,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Asia',
     country: 'Turkey',
     coordinates: [41.39, 41.42],
-    family: 'Indo-European — Armenian',
+    family: 'Indo-European, Armenian',
     characteristics: [],
     summary:
       "Homshetsi is an archaic Armenian dialect or language spoken by Hemshin groups in northeastern Turkey, Abkhazia, Russia and Central Asia. UNESCO classes it as severely endangered.",
@@ -1867,7 +1867,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'France',
     coordinates: [48.0, -3.5],
-    family: 'Indo-European — Celtic',
+    family: 'Indo-European, Celtic',
     characteristics: ['Initial consonant mutation', 'Vowel length contrast'],
     summary:
       "Breton is a Brittonic Celtic language of Brittany. Speakers declined from more than a million around 1950 to 107,000 in 2024, and UNESCO classes it as severely endangered.",
@@ -1898,7 +1898,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Ireland',
     coordinates: [53.0, -8.0],
-    family: 'Indo-European — Celtic',
+    family: 'Indo-European, Celtic',
     characteristics: ['VSO word order', 'Initial consonant mutation', 'Vowel length contrast'],
     summary:
       "Irish is a Celtic language of Ireland and the Republic's first official language. In 2022 about 72,000 people used it daily outside the education system, around 20,000 of them in the Gaeltacht.",
@@ -1929,7 +1929,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Switzerland',
     coordinates: [46.8, 9.5],
-    family: 'Indo-European — Romance',
+    family: 'Indo-European, Romance',
     characteristics: ['Vowel length contrast'],
     summary:
       "Romansh is a Romance language spoken predominantly in the Swiss canton of the Grisons and recognised as a national language of Switzerland since 1938.",
@@ -1956,7 +1956,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Russia',
     coordinates: [69.0, 35.0],
-    family: 'Uralic — Sámi',
+    family: 'Uralic, Sámi',
     characteristics: ['Vowel length contrast'],
     summary:
       "Ter Sámi is the easternmost Sámi language, traditionally spoken in the northeast of the Kola Peninsula. It is moribund, with two speakers reported in 2011.",
@@ -1983,7 +1983,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Germany',
     coordinates: [51.5, 14.3],
-    family: 'Indo-European — West Slavic',
+    family: 'Indo-European, West Slavic',
     characteristics: [],
     summary:
       "Upper Sorbian is a West Slavic language of the Sorbs in Upper Lusatia, Saxony. It has an estimated 18,000 speakers, and their number is declining.",
@@ -2014,7 +2014,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Africa',
     country: 'Kenya',
     coordinates: [3.6, 36.0],
-    family: 'Afroasiatic — Cushitic',
+    family: 'Afroasiatic, Cushitic',
     characteristics: [],
     summary:
       "El Molo is a Cushitic language of the southeastern shore of Lake Turkana in Kenya. It is moribund or extinct: most El Molo have shifted to Samburu and only semi-speakers remain.",
@@ -2041,7 +2041,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Africa',
     country: 'Kenya',
     coordinates: [-2.5, 40.5],
-    family: 'Afroasiatic — Cushitic',
+    family: 'Afroasiatic, Cushitic',
     characteristics: ['Click consonants', 'Tone system'],
     summary:
       "Dahalo is an endangered Cushitic language of coastal Kenya near the mouth of the Tana River, notable for using clicks. Children are reported no longer to learn it.",
@@ -2133,7 +2133,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Oceania',
     country: 'Nauru',
     coordinates: [-0.5, 166.9],
-    family: 'Austronesian — Micronesian',
+    family: 'Austronesian, Micronesian',
     characteristics: ['Reduplication'],
     summary:
       "Nauruan is an Austronesian language spoken natively in Nauru.",
@@ -2180,7 +2180,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Africa',
     country: 'South Sudan',
     coordinates: [6.70, 33.99],
-    family: 'Nilo-Saharan — Surmic',
+    family: 'Nilo-Saharan, Surmic',
     characteristics: ['Tone system', 'No grammatical gender'],
     summary:
       "Murle is a Surmic language of the Murle people, spoken in southeastern South Sudan near the Ethiopian border, with a very small number of speakers across the border in Ethiopia.",
@@ -2281,7 +2281,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Oceania',
     country: 'New Zealand',
     coordinates: [-38.0, 175.0],
-    family: 'Austronesian — Polynesian',
+    family: 'Austronesian, Polynesian',
     characteristics: ['No grammatical gender', 'Small phoneme inventory', 'Reduplication'],
     summary:
       "Māori is the Eastern Polynesian language of New Zealand's Indigenous people and an official language. In 2015 about 50,000 people could speak it well.",
@@ -2312,7 +2312,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Oceania',
     country: 'Niue',
     coordinates: [-19.0, -170.0],
-    family: 'Austronesian — Polynesian',
+    family: 'Austronesian, Polynesian',
     characteristics: ['No grammatical gender', 'Reduplication'],
     summary:
       "Niuean is a Polynesian language closely related to Tongan. A 1991 figure gives around 8,000 speakers, most of them outside Niue.",
@@ -2497,7 +2497,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Asia',
     country: 'Turkey',
     coordinates: [38.0, 41.0],
-    family: 'Indo-European — Iranian',
+    family: 'Indo-European, Iranian',
     characteristics: [],
     summary:
       "Kurmanji (Northern Kurdish) is the most widely spoken form of Kurdish, used mainly in southeast Turkey, Iran, northern Iraq, northern Syria and the Caucasus.",
@@ -2522,7 +2522,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'United Kingdom',
     coordinates: [52.3, -3.8],
-    family: 'Indo-European — Celtic',
+    family: 'Indo-European, Celtic',
     characteristics: ['VSO word order', 'Initial consonant mutation', 'Vowel length contrast'],
     summary:
       "Welsh is a Brittonic Celtic language with official status in Wales. At the 2021 census, 538,300 residents of Wales aged three or over could speak it.",
@@ -2549,7 +2549,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'United Kingdom',
     coordinates: [57.0, -5.0],
-    family: 'Indo-European — Celtic',
+    family: 'Indo-European, Celtic',
     characteristics: ['VSO word order', 'Vowel length contrast'],
     summary:
       "Scottish Gaelic is a Celtic language of Scotland, with its highest share of speakers in the Outer Hebrides. The 2011 census recorded 57,375 speakers.",
@@ -2571,7 +2571,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'France',
     coordinates: [44.0, 2.0],
-    family: 'Indo-European — Romance',
+    family: 'Indo-European, Romance',
     characteristics: [],
     summary:
       "Occitan is a Romance language of southern France, Monaco, Italy's Occitan Valleys and the Val d'Aran in Spain. Its spoken use is declining rapidly in much of southern France.",
@@ -2598,7 +2598,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Italy',
     coordinates: [40.0, 9.0],
-    family: 'Indo-European — Romance',
+    family: 'Indo-European, Romance',
     characteristics: [],
     summary:
       "Sardinian is a Romance language of the island of Sardinia.",
@@ -2629,7 +2629,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Spain',
     coordinates: [41.5, 1.5],
-    family: 'Indo-European — Romance',
+    family: 'Indo-European, Romance',
     characteristics: [],
     summary:
       "Catalan is a Western Romance language of eastern Spain, official in Catalonia, the Balearic Islands and, as Valencian, the Valencian Community.",
@@ -2683,7 +2683,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Netherlands',
     coordinates: [53.2, 5.8],
-    family: 'Indo-European — Germanic',
+    family: 'Indo-European, Germanic',
     characteristics: ['No grammatical gender', 'Vowel length contrast'],
     summary:
       "West Frisian is a Germanic language spoken mostly in Friesland, where it has had official status alongside Dutch since 1956. About 354,000 people there have it as their native language.",

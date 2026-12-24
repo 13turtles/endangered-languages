@@ -9,12 +9,34 @@ import {
   formatCompact,
   DECLINE_CATEGORY_COLORS,
 } from '@/lib/stats';
+import type { FilterState } from '@/lib/filters';
+import { GridLink } from './GridLink';
 
 interface AnalyticsViewProps {
   languages: LanguageData[];
+  filters: FilterState;
+  onOpenGrid: (filters: FilterState) => void;
 }
 
-export function AnalyticsView({ languages }: AnalyticsViewProps) {
+export function AnalyticsView({ languages, filters, onOpenGrid }: AnalyticsViewProps) {
+  // Wraps a chart row in a link to the grid, filtered to what the row counts.
+  const row = (key: string, count: number, patch: Partial<FilterState>, label: string, children: React.ReactNode) =>
+    count > 0 ? (
+      <GridLink
+        key={key}
+        filters={{ ...filters, ...patch }}
+        onOpen={onOpenGrid}
+        label={`Show ${label} in the grid`}
+        className="flex items-center gap-3 rounded-md transition hover:bg-ink-700/60"
+      >
+        {children}
+      </GridLink>
+    ) : (
+      <div key={key} className="flex items-center gap-3">
+        {children}
+      </div>
+    );
+
   const byLevel = useMemo(() => countByLevel(languages), [languages]);
   const declineCounts = useMemo(() => countDeclineCategories(languages), [languages]);
   const speakers = useMemo(() => totalSpeakers(languages), [languages]);
@@ -64,14 +86,14 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* EGIDS distribution */}
-        <Panel title="Distribution by EGIDS Level" subtitle="Count of languages at each vitality stage">
+        <Panel title="Distribution by EGIDS Level" subtitle="Count of languages at each vitality stage. Select a bar to see them.">
           <div className="space-y-3 pt-2">
             {EGIDS_ORDER.map((lvl) => {
               const cfg = EGIDS_CONFIG[lvl];
               const count = byLevel[lvl];
               const pct = (count / maxLevel) * 100;
-              return (
-                <div key={lvl} className="flex items-center gap-3">
+              return row(lvl, count, { levels: new Set([lvl]) }, `level ${lvl} languages`, (
+                <>
                   <div className="flex w-32 shrink-0 items-center gap-2">
                     <span
                       className="h-2.5 w-2.5 rounded-full"
@@ -93,8 +115,8 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
                       {count}
                     </span>
                   </div>
-                </div>
-              );
+                </>
+              ));
             })}
           </div>
         </Panel>
@@ -105,8 +127,9 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
             {declineCounts.map((d) => {
               const color = DECLINE_CATEGORY_COLORS[d.category as keyof typeof DECLINE_CATEGORY_COLORS];
               const pct = (d.count / maxDecline) * 100;
-              return (
-                <div key={d.category} className="flex items-center gap-3">
+              const linkable = filters.cause === 'all' || filters.cause === d.category ? d.count : 0;
+              return row(d.category, linkable, { cause: d.category }, `${d.category} languages`, (
+                <>
                   <div className="w-40 shrink-0 truncate text-xs font-medium text-slate-300">
                     {d.category}
                   </div>
@@ -123,8 +146,8 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
                       {d.count}
                     </span>
                   </div>
-                </div>
-              );
+                </>
+              ));
             })}
           </div>
           <p className="mt-3 border-t border-ink-700/50 pt-2 text-[10px] text-slate-500">
@@ -135,8 +158,8 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
         {/* Geographic hotspots */}
         <Panel title="Geographic Hotspots" subtitle="Shown languages by world region, with those at levels 8a–10">
           <div className="space-y-3 pt-2">
-            {hotspots.map((h) => (
-              <div key={h.region} className="flex items-center gap-3">
+            {hotspots.map((h) => row(h.region, h.total, { region: h.region }, `${h.region} languages`, (
+              <>
                 <div className="w-28 shrink-0 text-xs font-medium text-slate-300">{h.region}</div>
                 <div className="relative h-6 flex-1 overflow-hidden rounded-md bg-ink-900/60">
                   <div
@@ -152,8 +175,8 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
                     {h.critical > 0 && <span className="text-red-400"> ({h.critical} at 8a–10)</span>}
                   </span>
                 </div>
-              </div>
-            ))}
+              </>
+            )))}
           </div>
           <div className="mt-3 flex items-center gap-4 border-t border-ink-700/50 pt-2 text-[10px] text-slate-500">
             <span className="inline-flex items-center gap-1.5">

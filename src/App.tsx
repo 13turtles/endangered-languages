@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { LANGUAGES } from '@/data/languages';
-import { HOME_TITLE, PAGES, pathFor, viewFromPath } from '@/lib/routes';
-import { EGIDS_ORDER } from '@/data/types';
+import { HOME_TITLE, PAGES, languageFromSearch, pathFor, viewFromPath } from '@/lib/routes';
+import { applyFilters, filtersFromSearch, searchFromFilters, type FilterState } from '@/lib/filters';
 import type { LanguageData } from '@/data/types';
 import { Header, type ViewMode, type Theme } from '@/components/Header';
-import { FilterPanel, type FilterState } from '@/components/FilterPanel';
+import { FilterPanel } from '@/components/FilterPanel';
+import { FactsView } from '@/components/FactsView';
+import { GlossaryView } from '@/components/GlossaryView';
 import { MapView } from '@/components/MapView';
 import { ListView } from '@/components/ListView';
 import { AnalyticsView } from '@/components/AnalyticsView';
@@ -19,46 +21,63 @@ if (oldHash === 'map' || oldHash === 'list' || oldHash === 'analytics') {
   window.history.replaceState(null, '', pathFor(oldHash, window.location.pathname));
 }
 
+/** The views that show the filtered list of languages. */
+const isBrowse = (v: ViewMode) => v === 'map' || v === 'list' || v === 'analytics';
+
 function App() {
   const [view, setViewState] = useState<ViewMode>(() => viewFromPath(window.location.pathname));
   const [theme, setTheme] = useState<Theme>('light');
-  const [selected, setSelected] = useState<LanguageData | null>(null);
+  const [selected, setSelected] = useState<LanguageData | null>(() => languageFromSearch(window.location.search));
+  // The glossary entry to scroll to.
+  const [anchor, setAnchor] = useState(() => window.location.hash.slice(1));
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  const [filters, setFilters] = useState<FilterState>({
-    levels: new Set(EGIDS_ORDER),
-    region: 'all',
-    query: '',
-  });
+  const [filters, setFilters] = useState<FilterState>(() => filtersFromSearch(window.location.search));
 
   useEffect(() => {
-    const onPopState = () => setViewState(viewFromPath(window.location.pathname));
+    const onPopState = () => {
+      const next = viewFromPath(window.location.pathname);
+      setViewState(next);
+      setSelected(languageFromSearch(window.location.search));
+      setAnchor(window.location.hash.slice(1));
+      // The search text is not in the URL, so keep it.
+      if (isBrowse(next)) setFilters((f) => ({ ...filtersFromSearch(window.location.search), query: f.query }));
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   useEffect(() => {
-    document.title = view === 'home' ? HOME_TITLE : PAGES[view].title;
-  }, [view]);
+    if (selected) document.title = `${selected.name} | Endangered Tongues`;
+    else document.title = view === 'home' ? HOME_TITLE : PAGES[view].title;
+  }, [view, selected]);
 
-  // Switches view without reloading, so filters and theme are kept.
-  const setView = (v: ViewMode) => {
-    if (v !== view) window.history.pushState(null, '', pathFor(v, window.location.pathname));
+  // Keeps the address shareable: the filters on browse views, and the open language on any view.
+  useEffect(() => {
+    const { pathname, search, hash } = window.location;
+    const params = new URLSearchParams(isBrowse(view) ? searchFromFilters(filters) : search);
+    if (selected) params.set('lang', selected.id);
+    else params.delete('lang');
+    const query = params.toString();
+    const url = pathname + (query ? `?${query}` : '') + hash;
+    if (url !== pathname + search + hash) window.history.replaceState(null, '', url);
+  }, [view, filters, selected]);
+
+  // Switches view without reloading, so filters and theme are kept. Leaving an open language
+  // adds a history entry even on the same view, so Back returns to it.
+  const setView = (v: ViewMode, nextFilters = filters, hash = '') => {
+    if (v !== view || selected) {
+      const search = isBrowse(v) ? searchFromFilters(nextFilters) : '';
+      window.history.pushState(null, '', pathFor(v, window.location.pathname) + search + (hash && `#${hash}`));
+    }
+    setSelected(null);
+    setAnchor(hash);
+    setFilters(nextFilters);
     setViewState(v);
   };
+  const openGrid = (next: FilterState) => setView('list', next);
 
-  const filtered = useMemo(() => {
-    const q = filters.query.trim().toLowerCase();
-    return LANGUAGES.filter((lang) => {
-      if (!filters.levels.has(lang.egidsLevel)) return false;
-      if (filters.region !== 'all' && lang.region !== filters.region) return false;
-      if (q) {
-        const hay = `${lang.name} ${lang.autonym} ${lang.country} ${lang.family}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }, [filters]);
+  const filtered = useMemo(() => applyFilters(LANGUAGES, filters), [filters]);
 
   return (
     <div className={`flex h-screen flex-col bg-ink-900 text-slate-200 ${theme === 'dark' ? 'theme-dark' : ''}`}>
@@ -66,21 +85,21 @@ function App() {
         languages={LANGUAGES}
         filteredCount={filtered.length}
         view={view}
-        onViewChange={setView}
+        onViewChange={(v) => setView(v)}
         theme={theme}
         onThemeChange={setTheme}
       />
 
       <div className="flex min-h-0 flex-1">
         {/* Desktop sidebar */}
-        {view !== 'home' && (
+        {isBrowse(view) && (
         <aside className="hidden w-72 shrink-0 overflow-y-auto border-r border-ink-700/70 bg-ink-900/40 p-3 lg:block xl:w-80">
           <FilterPanel filters={filters} onChange={setFilters} resultCount={filtered.length} />
         </aside>
         )}
 
         {/* Mobile filter toggle */}
-        {view !== 'home' && (
+        {isBrowse(view) && (
         <button
           onClick={() => setMobileFiltersOpen(true)}
           className="fixed bottom-4 left-4 z-900 inline-flex items-center gap-2 rounded-full bg-ink-700 px-4 py-2.5 text-sm font-medium text-slate-100 shadow-xl ring-1 ring-slate-400/15 lg:hidden"
@@ -112,8 +131,8 @@ function App() {
         {/* Main content */}
         <main className="relative min-h-0 flex-1 p-3 sm:p-4">
           {view === 'home' && (
-            <div className="h-full overflow-y-auto pr-1">
-              <HomeView count={LANGUAGES.length} onNavigate={setView} />
+            <div className="relative h-full overflow-y-auto pr-1">
+              <HomeView count={LANGUAGES.length} onNavigate={(v) => setView(v)} />
             </div>
           )}
           {view === 'map' && (
@@ -124,19 +143,34 @@ function App() {
             />
           )}
           {view === 'list' && (
-            <div className="h-full overflow-y-auto pr-1">
+            <div className="relative h-full overflow-y-auto pr-1">
               <ListView languages={filtered} onSelect={setSelected} />
             </div>
           )}
           {view === 'analytics' && (
-            <div className="h-full overflow-y-auto pr-1">
-              <AnalyticsView languages={filtered} />
+            <div className="relative h-full overflow-y-auto pr-1">
+              <AnalyticsView languages={filtered} filters={filters} onOpenGrid={openGrid} />
+            </div>
+          )}
+          {view === 'facts' && (
+            <div className="relative h-full overflow-y-auto pr-1">
+              <FactsView onSelect={setSelected} onOpenGrid={openGrid} />
+            </div>
+          )}
+          {view === 'glossary' && (
+            <div className="relative h-full overflow-y-auto pr-1">
+              <GlossaryView anchor={anchor} onOpenGrid={openGrid} />
             </div>
           )}
         </main>
       </div>
 
-      <DetailDrawer language={selected} onClose={() => setSelected(null)} />
+      <DetailDrawer
+        language={selected}
+        onClose={() => setSelected(null)}
+        onOpenGrid={openGrid}
+        onOpenTerm={(id) => setView('glossary', filters, id)}
+      />
     </div>
   );
 }

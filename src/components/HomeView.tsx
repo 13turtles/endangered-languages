@@ -1,4 +1,4 @@
-import { Map, Globe2, BarChart3, ExternalLink, ArrowRight } from 'lucide-react';
+import { Map, Globe2, BarChart3, ExternalLink, ArrowRight, Lightbulb, BookOpen } from 'lucide-react';
 import { EGIDS_CONFIG, EGIDS_ORDER, LAST_CHECKED } from '@/data/types';
 import type { ViewMode } from '@/components/Header';
 import { pathFor, rootPath } from '@/lib/routes';
@@ -10,6 +10,8 @@ const CARDS = [
   { view: 'map', title: 'Map', text: 'Wander the world and see where each language lives.', icon: Map },
   { view: 'list', title: 'Grid', text: 'Flip through them one by one, with their own names.', icon: Globe2 },
   { view: 'analytics', title: 'Analytics', text: 'The big picture: how endangered, where, and why.', icon: BarChart3 },
+  { view: 'facts', title: 'Did you know?', text: 'Titbits: two vowels, clay tablets and a rock band.', icon: Lightbulb },
+  { view: 'glossary', title: 'Glossary', text: 'Ergative what? The terms in plain words.', icon: BookOpen },
 ] as const;
 
 export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v: ViewMode) => void }) {
@@ -28,8 +30,8 @@ export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v:
         <SpeechBubbles />
       </section>
 
-      <nav aria-label="Explore" className="grid gap-3 sm:grid-cols-3">
-        {CARDS.map(({ view, title, text, icon: Icon }) => (
+      <nav aria-label="Explore" className="grid gap-3 sm:grid-cols-6">
+        {CARDS.map(({ view, title, text, icon: Icon }, i) => (
           <a
             key={view}
             href={pathFor(view, window.location.pathname)}
@@ -39,7 +41,7 @@ export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v:
               e.preventDefault();
               onNavigate(view);
             }}
-            className="group rounded-2xl border border-ink-700 bg-ink-800 p-4 transition hover:-translate-y-0.5 hover:border-orange-500/60 hover:shadow-lg"
+            className={`group rounded-2xl border border-ink-700 bg-ink-800 p-4 transition hover:-translate-y-0.5 hover:border-orange-500/60 hover:shadow-lg ${i < 3 ? 'sm:col-span-2' : 'sm:col-span-3'}`}
           >
             <div className="flex items-center justify-between">
               <Icon className="h-6 w-6 text-orange-500" />
@@ -87,7 +89,7 @@ export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v:
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-300">
             This atlas focuses on levels{' '}
-            <strong className="text-slate-100">6b through 10</strong> — languages that are
+            <strong className="text-slate-100">6b through 10</strong>, languages that are
             threatened, shifting, moribund, nearly extinct, dormant, or fully extinct.
           </p>
 

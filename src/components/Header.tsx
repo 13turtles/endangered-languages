@@ -1,10 +1,10 @@
-import { Globe2, Map, BarChart3, MessageCircleHeart, Sun, Moon, Home } from 'lucide-react';
+import { Globe2, Map, BarChart3, MessageCircleHeart, Sun, Moon, Home, Lightbulb, BookOpen } from 'lucide-react';
 import { EGIDS_CONFIG, EGIDS_ORDER } from '@/data/types';
 import type { LanguageData } from '@/data/types';
-import { rootPath } from '@/lib/routes';
+import { rootPath, type PageView } from '@/lib/routes';
 import { formatCompact, countByLevel, totalSpeakers } from '@/lib/stats';
 
-export type ViewMode = 'home' | 'map' | 'list' | 'analytics';
+export type ViewMode = 'home' | PageView;
 export type Theme = 'dark' | 'light';
 
 interface HeaderProps {
@@ -21,6 +21,8 @@ const VIEWS: { id: ViewMode; label: string; icon: typeof Map }[] = [
   { id: 'map', label: 'Map', icon: Map },
   { id: 'list', label: 'Grid', icon: Globe2 },
   { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+  { id: 'facts', label: 'Did you know', icon: Lightbulb },
+  { id: 'glossary', label: 'Glossary', icon: BookOpen },
 ];
 
 export function Header({
@@ -71,14 +73,15 @@ export function Header({
                   <button
                     key={v.id}
                     onClick={() => onViewChange(v.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all ${
+                    title={v.label}
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm sm:px-3 font-medium transition-all ${
                       active
                         ? 'bg-ink-700 text-slate-100 shadow-xs ring-1 ring-slate-400/15'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     <Icon className="h-4 w-4" />
-                    <span className="hidden sm:inline">{v.label}</span>
+                    <span className="sr-only xl:not-sr-only">{v.label}</span>
                   </button>
                 );
               })}
@@ -87,7 +90,7 @@ export function Header({
         </div>
 
         {/* Stats bar */}
-        {view !== 'home' && (
+        {(view === 'map' || view === 'list' || view === 'analytics') && (
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink-700/60 py-2.5 text-xs">
           <div className="flex items-center gap-1.5">
             <span className="font-mono text-base font-semibold text-slate-100">{languages.length}</span>
