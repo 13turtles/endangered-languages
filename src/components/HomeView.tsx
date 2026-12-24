@@ -164,7 +164,8 @@ export function HomeView({ count, onNavigate, onSurprise }: HomeViewProps) {
             <a className="underline hover:text-slate-200" href="https://phoible.org" target="_blank" rel="noopener noreferrer">PHOIBLE</a>{' '}
             (all CC BY 4.0) or the linked Wikipedia article supports them.
             Short entries take their name, level, family, country and map position from Glottolog, with no
-            text or speaker figure. In full entries, summaries, causes of decline and revitalisation notes were checked against the{' '}
+            text. Their speaker figures come from ELCat, and are left out where unclear or at odds with
+            the level. In full entries, summaries, causes of decline and revitalisation notes were checked against the{' '}
             <a className="underline hover:text-slate-200" href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a>{' '}
             article linked on each entry, and what it did not support was cut or rewritten (
             <a className="underline hover:text-slate-200" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>). An entry with no cause or revitalisation note means none was confirmed, not that none exists.

@@ -80,22 +80,49 @@ const aes = new Map(
 
 // ELCat can hold several records for one Glottolog code.
 const elcatRecords = readCsv(join(elcatDir, 'languages.csv')).filter((r) => r.Glottocode);
-const preferredBand = new Map(
+const preferred = new Map(
   readCsv(join(elcatDir, 'values.csv'))
     .filter((v) => v.Parameter_ID === 'speakers' && v.preferred === 'yes')
-    .map((v) => [v.Language_ID, String((JSON.parse(v.Value) as Record<string, string>)['Speaker Number'] ?? '')]),
+    .map((v) => [v.Language_ID, JSON.parse(v.Value) as Record<string, string>]),
 );
-const elcat = new Map<string, { ratings: Set<string>; bands: string[] }>();
+const elcat = new Map<string, { ratings: Set<string>; ids: string[]; bands: string[] }>();
 for (const record of elcatRecords) {
-  const entry = elcat.get(record.Glottocode) ?? { ratings: new Set(), bands: [] };
+  const entry = elcat.get(record.Glottocode) ?? { ratings: new Set(), ids: [], bands: [] };
   if (record.endangerment) entry.ratings.add(record.endangerment);
-  entry.bands.push(preferredBand.get(record.ID) ?? '');
+  entry.ids.push(record.ID);
+  entry.bands.push(preferred.get(record.ID)?.['Speaker Number'] ?? '');
   elcat.set(record.Glottocode, entry);
 }
 
 /** Moribund or nearly extinct, yet ELCat's preferred figure is 10,000 speakers or more. */
 const tooManySpeakers = (code: string, status: number) =>
   (status === 4 || status === 5) && elcat.get(code)!.bands.some((b) => Number(b.split('-')[0]) >= 10_000);
+
+/**
+ * ELCat's preferred figure, when it is a plain number or a range (stored as its midpoint).
+ * "<10", "50?" and the like are not turned into numbers. With several records for one code a
+ * figure may belong to only one variety, so none is used.
+ */
+function figure(code: string) {
+  const { ids } = elcat.get(code)!;
+  const value = ids.length === 1 ? preferred.get(ids[0]) : undefined;
+  const text = value?.['Speaker Number Text']?.trim() ?? '';
+  const match = text.match(/^(?:~|Approximately )? ?(\d[\d,]*)(?: ?- ?(\d[\d,]*))?$/);
+  if (!match) return null;
+  const [low, high] = [match[1], match[2]].map((n) => (n === undefined ? undefined : Number(n.replaceAll(',', ''))));
+  const count = high === undefined ? low! : Math.round((low! + high) / 2);
+  const year = value!['Date Of Info']?.match(/\b(19|20)\d\d\b/g)?.at(-1);
+  const range = high === undefined ? '' : ', stored as the midpoint';
+  return { count, source: `ELCat: ${text}${range} (${year ?? 'year not given'})` };
+}
+
+/** Whether a speaker figure is hard to believe at this level. */
+function contradicts(status: number, count: number) {
+  if (status === 6) return count > 0;
+  if (status === 5) return count === 0 || count >= 1000;
+  if (status === 4) return count === 0 || count >= 10_000;
+  return count < 10;
+}
 
 const written = new Set(CURATED_LANGUAGES.map((l) => l.glottocode));
 const cells = new Map<string, { area: string; status: number; codes: string[] }>();
@@ -127,6 +154,7 @@ for (const { area, status, codes } of cells.values()) {
   if (needed > agreed.length) short.set(area, (short.get(area) ?? 0) + needed - agreed.length);
 }
 
+const withheld: string[][] = [];
 const taken = new Set(CURATED_LANGUAGES.map((l) => slugify(l.name)));
 const rows = picked
   .sort((a, b) => glottolog.get(a.code)!.Name.localeCompare(glottolog.get(b.code)!.Name, 'en') || a.code.localeCompare(b.code))
@@ -141,7 +169,15 @@ const rows = picked
     const lon = Number(Number(l.Longitude).toFixed(2));
     const family = l.Is_Isolate === 'true' ? '' : glottolog.get(l.Family_ID)!.Name;
     const [level, label] = LEVELS[status as keyof typeof LEVELS];
-    return [code, name, slug, level, label, region(area, codes[0], lon), countries(codes), lat, lon, family];
+    let speakers = figure(code);
+    if (speakers && contradicts(status, speakers.count)) {
+      withheld.push([code, name, level, speakers.source]);
+      speakers = null;
+    }
+    return [
+      code, name, slug, level, label, region(area, codes[0], lon), countries(codes), lat, lon, family,
+      speakers?.count ?? null, speakers?.source ?? '',
+    ];
   });
 
 const shortfall = [...short.values()].reduce((sum, n) => sum + n, 0);
@@ -154,15 +190,16 @@ import type { EgidsLabel, EgidsLevel, LanguageData, Region } from './types';
 /** Languages missing from the 30% aim because too few have two agreeing sources. */
 export const SHORTFALL: number = ${shortfall};
 
-// code, name, slug, level, label, region, country, latitude, longitude, family ('' for an isolate)
-type Row = [string, string, string, EgidsLevel, EgidsLabel, Region, string, number, number, string];
+// code, name, slug, level, label, region, country, latitude, longitude, family ('' for an isolate),
+// speakers, speaker source
+type Row = [string, string, string, EgidsLevel, EgidsLabel, Region, string, number, number, string, number | null, string];
 
 const ROWS: Row[] = [
 ${rows.map((r) => `  ${JSON.stringify(r)},`).join('\n')}
 ];
 
 export const SHORT_LANGUAGES: LanguageData[] = ROWS.map(
-  ([code, name, slug, egidsLevel, egidsLabel, region, country, lat, lon, family]) => ({
+  ([code, name, slug, egidsLevel, egidsLabel, region, country, lat, lon, family, speakers, source]) => ({
     id: code,
     short: true,
     name,
@@ -172,7 +209,8 @@ export const SHORT_LANGUAGES: LanguageData[] = ROWS.map(
     egidsLevel,
     egidsLabel,
     levelSource: 'Glottolog 5.4 endangerment status, matching ELCat',
-    speakerCount: null,
+    speakerCount: speakers,
+    ...(source && { speakerSource: source }),
     region,
     country,
     coordinates: [lat, lon],
@@ -185,3 +223,6 @@ export const SHORT_LANGUAGES: LanguageData[] = ROWS.map(
 `,
 );
 console.log(`Wrote ${rows.length} short entries. Below target:`, Object.fromEntries(short));
+const figures = rows.filter((r) => r[10] !== null).length;
+console.log(`${figures} with a speaker figure. ${withheld.length} withheld as contradicting the level:`);
+for (const row of withheld) console.log(row.map((cell) => `"${cell}"`).join(','));
