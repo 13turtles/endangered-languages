@@ -25,7 +25,7 @@ export function FactsView({ onSelect, onOpenGrid }: FactsViewProps) {
             <li key={fact.languageId} className="flex flex-col rounded-2xl border border-ink-700 bg-ink-800 p-4">
               <p className="text-sm leading-relaxed text-slate-200">{fact.text}</p>
               <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 text-xs">
-                <AppLink href={languageHref(lang.id, window.location.pathname)} onOpen={() => onSelect(lang)} className="inline-flex items-center gap-1 font-semibold text-slate-100 underline hover:text-orange-500">
+                <AppLink href={languageHref(lang, window.location.pathname)} onOpen={() => onSelect(lang)} className="inline-flex items-center gap-1 font-semibold text-slate-100 underline hover:text-orange-500">
                   Meet {lang.name}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </AppLink>

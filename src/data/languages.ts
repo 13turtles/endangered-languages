@@ -15,7 +15,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Asia',
     country: 'Japan',
     coordinates: [42.56, 141.12],
-    family: 'Language Isolate',
+    family: 'Ainu',
     characteristics: ['Polysynthetic', 'Incorporating nouns', 'No grammatical gender'],
     summary:
       "Ainu (here Hokkaido Ainu) is the language of the Ainu people of northern Japan. By 2008 only two elderly native speakers remained, and it now survives mainly as a heritage language with some semi-speakers.",
@@ -69,7 +69,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [35.3, -109.4],
-    family: 'Na-Dené, Athabaskan',
+    family: 'Athabaskan-Eyak-Tlingit, Athabaskan',
     characteristics: ['Polysynthetic', 'Classifier verb stems', 'Tone system', 'Evidentiality'],
     summary:
       "Navajo is the most widely spoken Indigenous language north of the US–Mexico border. It has struggled to keep a healthy speaker base, a problem eased to some extent by education programmes on the Navajo Nation.",
@@ -127,7 +127,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'Canada',
     coordinates: [67.0, -135.0],
-    family: 'Na-Dené, Athabaskan',
+    family: 'Athabaskan-Eyak-Tlingit, Athabaskan',
     characteristics: ['Tone system', 'Classifier verb stems', 'Evidentiality'],
     summary:
       "Gwich'in is an Athabaskan language of Gwich'in communities in the Northwest Territories, Yukon and Alaska.",
@@ -154,7 +154,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Italy',
     coordinates: [42.8, 11.5],
-    family: 'Tyrsenian',
+    family: 'Language Isolate',
     characteristics: ['Language Isolate', 'Agglutinative', 'Right-to-left script'],
     summary:
       "Etruscan was the language of the Etruscan civilization in ancient Italy. It influenced Latin, was eventually displaced by it, and survived in at least one place into the 1st century AD.",
@@ -219,7 +219,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Isle of Man',
     coordinates: [54.2, -4.5],
-    family: 'Indo-European, Goidelic',
+    family: 'Indo-European, Celtic',
     characteristics: ['VSO word order', 'Initial consonant mutation'],
     summary:
       'Manx is the Goidelic Celtic language of the Isle of Man. The last traditional native speaker died in 1974, but the ethnic community has led a sustained revival movement.',
@@ -246,7 +246,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'United Kingdom',
     coordinates: [50.3, -5.1],
-    family: 'Indo-European, Brythonic',
+    family: 'Indo-European, Celtic',
     characteristics: ['Initial consonant mutation', 'Brythonic phonology'],
     summary:
       "Cornish is a Brittonic Celtic language of Cornwall. It died out as a community language by the end of the 18th century. A revival began in the early 20th century, and UNESCO reclassified it as critically endangered in 2010.",
@@ -464,7 +464,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'Brazil',
     coordinates: [-7.0, -62.0],
-    family: 'Mura, Pirahã',
+    family: 'Language Isolate',
     characteristics: ['Tone system', 'No numerals'],
     summary:
       "Pirahã is the only surviving dialect of the Mura language, spoken along the Maici River in Amazonas, Brazil. Its use is vigorous and the community is mostly monolingual.",
@@ -506,7 +506,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Oceania',
     country: 'Papua New Guinea',
     coordinates: [-5.5, 150.0],
-    family: 'Creole, German-based',
+    family: 'Indo-European, Germanic',
     characteristics: ['Creole', 'German lexicon', 'SVO word order'],
     summary:
       "Unserdeutsch (Rabaul Creole German) is a German-based creole that emerged among mixed-race children at a Catholic orphanage and school in Vunapope, Papua New Guinea. Most speakers and their families moved to Australia after 1975.",
@@ -639,7 +639,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Asia',
     country: 'Georgia',
     coordinates: [42.4, 44.6],
-    family: 'Nakh-Dagestanian, Nakh',
+    family: 'Nakh-Daghestanian, Nakh',
     characteristics: ['Ergative alignment'],
     summary:
       "Batsbi (Tsova-Tush) is a Nakh language of the Bats people of Georgia, mostly spoken in the village of Zemo Alvani. It is used only for speaking; its speakers tend to write in Georgian.",
@@ -681,7 +681,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [41.6, -70.5],
-    family: 'Algonquian',
+    family: 'Algic, Algonquian',
     characteristics: [],
     summary:
       "Wôpanâak (Wampanoag) is a Southern New England Algonquian language of southeastern Massachusetts and Rhode Island. Its last first-language speakers died in the 19th century, and it is now being revived.",
@@ -795,10 +795,10 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [60.2, -145.0],
-    family: 'Na-Dené',
+    family: 'Athabaskan-Eyak-Tlingit',
     characteristics: ['Polysynthetic', 'Classifier verb stems'],
     summary:
-      "Eyak is a Na-Dené language of south-central Alaska, near the mouth of the Copper River. Its last native speaker, Marie Smith Jones, died in 2008.",
+      "Eyak is a Na-Dené language (Glottolog names the family Athabaskan-Eyak-Tlingit) of south-central Alaska, near the mouth of the Copper River. Its last native speaker, Marie Smith Jones, died in 2008.",
     reasonsForDecline: [
       {
         category: 'Global Dominance',
@@ -822,10 +822,10 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Asia',
     country: 'Russia',
     coordinates: [43.6, 39.7],
-    family: 'Northwest Caucasian',
+    family: 'Abkhaz-Adyge',
     characteristics: ['Extreme consonant inventory (84 consonants)', 'Agglutinative', 'Ergative alignment', 'No grammatical gender'],
     summary:
-      "Ubykh was a Northwest Caucasian language with one of the largest consonant inventories in the world and only two vowels. Its last fluent speaker, Tevfik Esenç, died in 1992.",
+      "Ubykh was a Northwest Caucasian (Abkhaz-Adyge) language with one of the largest consonant inventories in the world and only two vowels. Its last fluent speaker, Tevfik Esenç, died in 1992.",
     reasonsForDecline: [
       {
         category: 'War & Conflict',
@@ -873,7 +873,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Russia',
     coordinates: [54.5, 21.0],
-    family: 'Indo-European, Baltic',
+    family: 'Indo-European, Balto-Slavic',
     characteristics: [],
     summary:
       "Old Prussian was a West Baltic language of the Prussian region. It ceased to be spoken around the beginning of the 18th century; a revival movement exists today.",
@@ -904,7 +904,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Germany',
     coordinates: [53.5, 11.5],
-    family: 'Indo-European, West Slavic',
+    family: 'Indo-European, Balto-Slavic',
     characteristics: [],
     summary:
       "Polabian was a West Slavic language spoken around the Elbe in what is now northeastern Germany. Its last native speaker died in 1756.",
@@ -983,7 +983,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Ukraine',
     coordinates: [44.5, 34.0],
-    family: 'Indo-European, East Germanic',
+    family: 'Indo-European, Germanic',
     characteristics: ['Germanic lexicon'],
     summary:
       "Crimean Gothic was a Germanic, probably East Germanic, language spoken in isolated places in Crimea until the late 18th century. Only about a hundred words survive, in a 1562 letter by the Flemish diplomat Busbecq.",
@@ -1074,7 +1074,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [40.5, -75.0],
-    family: 'Algonquian',
+    family: 'Algic, Algonquian',
     characteristics: [],
     summary:
       "Lenape (Delaware) comprises two closely related Eastern Algonquian languages, Unami and Munsee. Unami, this entry, is extinct as a first language in Oklahoma but is spoken fluently by some who learned it.",
@@ -1128,7 +1128,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [41.0, -86.0],
-    family: 'Algonquian',
+    family: 'Algic, Algonquian',
     characteristics: ['Agglutinative'],
     summary:
       "Miami (Myaamia), part of Miami–Illinois, is an Algonquian language historically spoken in Indiana, Illinois and neighbouring areas. The last native speaker died in the 1960s, and there is now an effort to revive it.",
@@ -1182,7 +1182,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [41.5, -71.5],
-    family: 'Algonquian',
+    family: 'Algic, Algonquian',
     characteristics: [],
     summary:
       "Narragansett is an Algonquian language formerly spoken in most of what is now Rhode Island.",
@@ -1258,7 +1258,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [38.7, -75.7],
-    family: 'Algonquian',
+    family: 'Algic, Algonquian',
     characteristics: [],
     summary:
       "Nanticoke is an Algonquian language once spoken in Delaware and Maryland, now extinct and known only from a few brief glossaries.",
@@ -1344,7 +1344,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'Canada',
     coordinates: [51.0, -114.0],
-    family: 'Na-Dené',
+    family: 'Athabaskan-Eyak-Tlingit, Athabaskan',
     characteristics: ['Tone system'],
     summary:
       "Tsuut'ina (Sarsi) is an Athabaskan language of the Tsuut'ina Nation near Calgary. The 2016 census counted 150 speakers, 80 of them with it as mother tongue.",
@@ -1387,7 +1387,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     id: 'kung-ekoka',
     name: 'K\'ung-Ekoka',
     autonym: 'ǃʼUngkue',
-    glottocode: 'kung1282',
+    glottocode: 'kung1261',
     wikipedia: "https://en.wikipedia.org/wiki/%C7%83Kung_languages",
     egidsLevel: '8b',
     egidsLabel: 'Nearly Extinct',
@@ -1396,7 +1396,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Africa',
     country: 'Namibia',
     coordinates: [-19.5, 21.0],
-    family: 'Kx\'a',
+    family: 'Kxa',
     characteristics: ['Click consonants', 'Tone system'],
     summary:
       "K'ung-Ekoka refers to a variety of the ǃKung (Ju) dialect continuum of Namibia, Botswana and Angola.",
@@ -1526,10 +1526,10 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Oceania',
     country: 'Australia',
     coordinates: [-15.5, 131.0],
-    family: 'Australian, non-Pama-Nyungan',
+    family: 'Yangmanic',
     characteristics: ['Ergative alignment', 'Small phoneme inventory'],
     summary:
-      "Wardaman is an Australian Aboriginal language isolate, one of the northern non-Pama–Nyungan languages.",
+      "Wardaman is an Australian Aboriginal language, one of the northern non-Pama–Nyungan languages.",
     reasonsForDecline: [],
   },
   {
@@ -1546,7 +1546,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Oceania',
     country: 'Australia',
     coordinates: [-14.0, 134.5],
-    family: 'Australian, non-Pama-Nyungan',
+    family: 'Gunwinyguan',
     characteristics: ['Polysynthetic', 'Ergative alignment'],
     summary:
       "Ngalakan is an Aboriginal language of the Roper River region in the Northern Territory that children have not fully acquired since the 1930s. Only two partial speakers remained as of 2018.",
@@ -1566,7 +1566,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [38.5, -122.5],
-    family: 'Language Isolate',
+    family: 'Yuki-Wappo',
     characteristics: [],
     summary:
       "Wappo was spoken in the Alexander Valley north of San Francisco. Its last fluent speaker, Laura Fish Somersal, died in 1990.",
@@ -1593,7 +1593,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Asia',
     country: 'Japan',
     coordinates: [46.5, 142.0],
-    family: 'Language Isolate',
+    family: 'Ainu',
     characteristics: [],
     summary:
       "Sakhalin Ainu was the Ainu language, or group of languages, of Sakhalin Island. It became extinct in Japan in 1994 with the death of Tahkonanna.",
@@ -1792,7 +1792,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [48.5, -108.5],
-    family: 'Algonquian',
+    family: 'Algic, Algonquian',
     characteristics: [],
     summary:
       "Gros Ventre (A'ani) is the ancestral language of the Gros Ventre people of today's Montana. The last fluent speaker, Theresa Lamebull, died in 2007, and revitalisation efforts are under way.",
@@ -1845,7 +1845,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'Canada',
     coordinates: [52.0, -66.0],
-    family: 'Algonquian',
+    family: 'Algic, Algonquian',
     characteristics: ['Polysynthetic'],
     summary:
       "Innu-aimun (Montagnais) is an Algonquian language of the Innu in Labrador and Quebec, part of the Cree–Montagnais–Naskapi dialect continuum.",
@@ -1983,7 +1983,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Europe',
     country: 'Germany',
     coordinates: [51.5, 14.3],
-    family: 'Indo-European, West Slavic',
+    family: 'Indo-European, Balto-Slavic',
     characteristics: [],
     summary:
       "Upper Sorbian is a West Slavic language of the Sorbs in Upper Lusatia, Saxony. It has an estimated 18,000 speakers, and their number is declining.",
@@ -2014,7 +2014,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Africa',
     country: 'Kenya',
     coordinates: [3.6, 36.0],
-    family: 'Afroasiatic, Cushitic',
+    family: 'Afro-Asiatic, Cushitic',
     characteristics: [],
     summary:
       "El Molo is a Cushitic language of the southeastern shore of Lake Turkana in Kenya. It is moribund or extinct: most El Molo have shifted to Samburu and only semi-speakers remain.",
@@ -2041,7 +2041,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Africa',
     country: 'Kenya',
     coordinates: [-2.5, 40.5],
-    family: 'Afroasiatic, Cushitic',
+    family: 'Afro-Asiatic, Cushitic',
     characteristics: ['Click consonants', 'Tone system'],
     summary:
       "Dahalo is an endangered Cushitic language of coastal Kenya near the mouth of the Tana River, notable for using clicks. Children are reported no longer to learn it.",
@@ -2180,7 +2180,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Africa',
     country: 'South Sudan',
     coordinates: [6.70, 33.99],
-    family: 'Nilo-Saharan, Surmic',
+    family: 'Surmic',
     characteristics: ['Tone system', 'No grammatical gender'],
     summary:
       "Murle is a Surmic language of the Murle people, spoken in southeastern South Sudan near the Ethiopian border, with a very small number of speakers across the border in Ethiopia.",
@@ -2332,10 +2332,10 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [57.0, -133.0],
-    family: 'Na-Dené',
+    family: 'Athabaskan-Eyak-Tlingit',
     characteristics: ['Polysynthetic', 'Tone system', 'Glottalized consonants'],
     summary:
-      "Tlingit is a Na-Dené language of Southeast Alaska and western Canada. It is endangered and the number of speakers is declining.",
+      "Tlingit is a Na-Dené language (Glottolog names the family Athabaskan-Eyak-Tlingit) of Southeast Alaska and western Canada. It is endangered and the number of speakers is declining.",
     reasonsForDecline: [
       {
         category: 'Forced Assimilation',
@@ -2381,7 +2381,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     region: 'Americas',
     country: 'United States',
     coordinates: [33.8, -110.0],
-    family: 'Na-Dené',
+    family: 'Athabaskan-Eyak-Tlingit, Athabaskan',
     characteristics: ['Tone system'],
     summary:
       "Western Apache is a Southern Athabaskan language spoken in east-central Arizona, including the San Carlos and Fort Apache reservations.",

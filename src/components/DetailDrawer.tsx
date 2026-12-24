@@ -8,13 +8,15 @@ import {
   Sparkles,
   ScrollText,
   BookCheck,
+  Network,
 } from 'lucide-react';
 import type { LanguageData } from '@/data/types';
 import { EGIDS_CONFIG, LAST_CHECKED } from '@/data/types';
 import { formatSpeakers, DECLINE_CATEGORY_COLORS } from '@/lib/stats';
 import { termForTrait, termId } from '@/data/glossary';
 import { defaultFilters, type FilterState } from '@/lib/filters';
-import { pathFor } from '@/lib/routes';
+import { familyGroup, relatedTo } from '@/lib/families';
+import { languageHref, pathFor } from '@/lib/routes';
 import { AppLink } from './AppLink';
 import { EgidsBadge } from './EgidsBadge';
 import { GridLink } from './GridLink';
@@ -24,9 +26,10 @@ interface DetailDrawerProps {
   onClose: () => void;
   onOpenGrid: (f: FilterState) => void;
   onOpenTerm: (anchor: string) => void;
+  onSelect: (lang: LanguageData) => void;
 }
 
-export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm }: DetailDrawerProps) {
+export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm, onSelect }: DetailDrawerProps) {
   const [showInfo, setShowInfo] = useState(false);
 
   useEffect(() => {
@@ -41,6 +44,8 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm }: Deta
   if (!language) return null;
 
   const cfg = EGIDS_CONFIG[language.egidsLevel];
+  const related = relatedTo(language);
+  const group = familyGroup(language);
 
   return (
     <div className="fixed inset-0 z-1100">
@@ -116,7 +121,7 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm }: Deta
         <div className="h-px w-full bg-ink-700/70" />
 
         {/* Scroll body */}
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div key={language.id} className="relative flex-1 overflow-y-auto px-5 py-4">
           {/* Summary */}
           <section className="mb-5">
             <h3 className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -204,6 +209,37 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm }: Deta
             </section>
           )}
 
+          {/* Related languages */}
+          {related.length > 0 && (
+            <section className="mt-5">
+              <h3 className="mb-2.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <Network className="h-3.5 w-3.5" />
+                Related Languages
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {related.slice(0, 6).map((l) => (
+                  <AppLink
+                    key={l.id}
+                    href={languageHref(l, window.location.pathname)}
+                    onOpen={() => onSelect(l)}
+                    className="rounded-lg border border-ink-600/70 bg-ink-800/80 px-2.5 py-1.5 text-xs text-slate-300 transition hover:border-orange-500/60 hover:text-slate-100"
+                  >
+                    {l.name} →
+                  </AppLink>
+                ))}
+              </div>
+              <p className="mt-2.5 text-xs">
+                <GridLink
+                  filters={{ ...defaultFilters(), family: group }}
+                  onOpen={onOpenGrid}
+                  className="text-slate-400 underline hover:text-slate-200"
+                >
+                  All {related.length + 1} {group} languages in the atlas
+                </GridLink>
+              </p>
+            </section>
+          )}
+
           {/* Sources */}
           <section className="mt-5 border-t border-ink-700/70 pt-4">
             <h3 className="mb-2.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -224,6 +260,11 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm }: Deta
                     </>
                   )}
                 </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-slate-300">Language family</dt>
+                {/* Glottolog counts Haida as a small family of its own. */}
+                <dd>{language.id === 'nuu-chah-nulth-8a' ? 'Wikipedia' : 'Glottolog 5.4'}</dd>
               </div>
               <div>
                 <dt className="font-semibold text-slate-300">Speaker figure</dt>
@@ -249,7 +290,7 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm }: Deta
               )}
               <div>
                 <dt className="font-semibold text-slate-300">Not checked</dt>
-                <dd>Native name, language family, country and map position.</dd>
+                <dd>Native name, country and map position.</dd>
               </div>
             </dl>
             <p className="mt-3 text-[11px] text-slate-500">

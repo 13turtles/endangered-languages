@@ -2,6 +2,8 @@ import { MapPin, Users, Layers, ArrowUpRight } from 'lucide-react';
 import type { LanguageData } from '@/data/types';
 import { EGIDS_CONFIG } from '@/data/types';
 import { formatSpeakers } from '@/lib/stats';
+import { languageHref } from '@/lib/routes';
+import { AppLink } from './AppLink';
 
 interface ListViewProps {
   languages: LanguageData[];
@@ -32,9 +34,10 @@ export function ListView({ languages, onSelect }: ListViewProps) {
         {languages.map((lang, i) => {
           const cfg = EGIDS_CONFIG[lang.egidsLevel];
           return (
-            <button
+            <AppLink
               key={lang.id}
-              onClick={() => onSelect(lang)}
+              href={languageHref(lang, window.location.pathname)}
+              onOpen={() => onSelect(lang)}
               style={{ animationDelay: `${Math.min(i, 12) * 20}ms` }}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink-700/70 bg-ink-800/60 p-4 text-left transition-all hover:-translate-y-0.5 hover:border-ink-600 hover:bg-ink-800 animate-riseIn"
             >
@@ -79,7 +82,7 @@ export function ListView({ languages, onSelect }: ListViewProps) {
                   <ArrowUpRight className="h-3 w-3" />
                 </span>
               </div>
-            </button>
+            </AppLink>
           );
         })}
       </div>
