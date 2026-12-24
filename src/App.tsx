@@ -171,7 +171,7 @@ function App() {
           )}
           {view === 'analytics' && (
             <div className="relative h-full overflow-y-auto pr-1">
-              <AnalyticsView languages={filtered} filters={filters} onOpenGrid={openGrid} />
+              <AnalyticsView languages={filtered} filters={filters} onOpenGrid={openGrid} onSelect={setSelected} />
             </div>
           )}
           {view === 'facts' && (

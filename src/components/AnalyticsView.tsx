@@ -13,6 +13,7 @@ import type { FilterState } from '@/lib/filters';
 import { familyGroup, ISOLATE } from '@/lib/families';
 import { SPEAKER_GROUPS, speakerGroup } from '@/lib/speakers';
 import { GridLink } from './GridLink';
+import { LastSpeakersTimeline } from './LastSpeakersTimeline';
 
 // The longest bar stops short of the end, so the number beside it stays readable.
 const BAR_MAX = 88;
@@ -21,9 +22,10 @@ interface AnalyticsViewProps {
   languages: LanguageData[];
   filters: FilterState;
   onOpenGrid: (filters: FilterState) => void;
+  onSelect: (lang: LanguageData) => void;
 }
 
-export function AnalyticsView({ languages, filters, onOpenGrid }: AnalyticsViewProps) {
+export function AnalyticsView({ languages, filters, onOpenGrid, onSelect }: AnalyticsViewProps) {
   // Wraps a chart row in a link to the grid, filtered to what the row counts.
   const row = (key: string, count: number, patch: Partial<FilterState>, label: string, children: React.ReactNode) =>
     count > 0 ? (
@@ -216,10 +218,11 @@ export function AnalyticsView({ languages, filters, onOpenGrid }: AnalyticsViewP
                     className="absolute left-0 top-0 h-full rounded-md bg-red-500/80"
                     style={{ width: `${(h.critical / maxHotspot) * 100}%`, minWidth: h.critical > 0 ? '6px' : 0 }}
                   />
-                  <span className="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-xs font-semibold text-slate-100">
-                    {h.total}
-                    {h.critical > 0 && <span className="text-red-400"> ({h.critical} at 8a–10)</span>}
-                  </span>
+                </div>
+                {/* Beside the bar, so it never sits on the colour. */}
+                <div className="w-24 shrink-0 whitespace-nowrap text-right font-mono text-xs font-semibold text-slate-200">
+                  {h.total}
+                  {h.critical > 0 && <span className="text-red-400"> ({h.critical}&#8202;*)</span>}
                 </div>
               </>
             )))}
@@ -229,7 +232,7 @@ export function AnalyticsView({ languages, filters, onOpenGrid }: AnalyticsViewP
               <span className="h-2 w-3 rounded-xs bg-slate-600" /> all levels
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-3 rounded-xs bg-red-500/80" /> moribund to extinct (8a–10)
+              <span className="h-2 w-3 rounded-xs bg-red-500/80" /> moribund to extinct (8a–10), marked *
             </span>
           </div>
         </Panel>
@@ -289,6 +292,10 @@ export function AnalyticsView({ languages, filters, onOpenGrid }: AnalyticsViewP
           </div>
         </Panel>
       </div>
+
+      <Panel title="Last Speakers" subtitle="When the shown languages that have fallen silent lost their last speaker. Select one to read more.">
+        <LastSpeakersTimeline languages={languages} onSelect={onSelect} />
+      </Panel>
     </div>
   );
 }

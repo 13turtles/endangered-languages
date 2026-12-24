@@ -37,6 +37,11 @@ export interface LanguageData {
   speakerCount: number | null;
   /** Where speakerCount comes from, with year. Absent only when the count is unknown. */
   speakerSource?: string;
+  /**
+   * When the last first-language or fluent speaker died, from the Wikipedia article. `year` when it
+   * gives one, `about` for a rough period. Absent when it gives neither.
+   */
+  lastSpeaker?: { year?: number; about?: string; name?: string };
   /** Article the text was compared with; not every claim is confirmed by it. */
   wikipedia?: string;
   region: Region;

@@ -43,6 +43,15 @@ for (const l of LANGUAGES) {
     problem(`level ${l.egidsLevel} is not labelled "${l.egidsLabel}"`);
   }
   if (l.speakerCount !== null && !l.speakerSource) problem('has a speaker figure without a source');
+  const last = l.lastSpeaker;
+  if (last) {
+    if (l.speakerCount !== 0) problem('has a last speaker but not zero speakers');
+    if ((last.year === undefined) === (last.about === undefined)) problem('lastSpeaker needs a year or a period, not both');
+    if (last.year !== undefined && last.year > new Date().getFullYear()) problem(`last speaker year ${last.year} is in the future`);
+    if (!l.wikipedia) problem('has a last speaker without a source article');
+    const stated = l.speakerSource?.match(/died (?:in )?(\d{4})\b(?!s)/)?.[1];
+    if (stated && Number(stated) !== last.year) problem(`speaker source says ${stated}, lastSpeaker says ${last.year ?? last.about}`);
+  }
   if ((l.family === ISOLATE) !== l.characteristics.includes(ISOLATE)) {
     problem(`family "${l.family}" and the "${ISOLATE}" characteristic disagree`);
   }
