@@ -31,10 +31,10 @@ export function FilterPanel({ filters, onChange, resultCount }: FilterPanelProps
     });
   };
 
-  const clearAll = () => onChange({ levels: new Set(), region: 'all', query: '' });
+  const clearAll = () => onChange({ levels: new Set(EGIDS_ORDER), region: 'all', query: '' });
 
   const hasActiveFilters =
-    filters.levels.size > 0 || filters.region !== 'all' || filters.query.trim().length > 0;
+    !allLevelsOn || filters.region !== 'all' || filters.query.trim().length > 0;
 
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-ink-700/70 bg-ink-800/70 p-3.5 ring-1 ring-white/5 backdrop-blur">

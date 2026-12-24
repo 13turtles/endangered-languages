@@ -104,6 +104,19 @@ export function DetailDrawer({ language, onClose }: DetailDrawerProps) {
             </span>
           </div>
 
+          <div className="mt-2 text-[11px] text-slate-500">
+            Speaker figure: {language.speakerSource ?? 'unverified'}
+          </div>
+
+          {language.wikipedia && (
+            <div className="mt-2 text-[11px] text-slate-500">
+              <a className="underline hover:text-slate-300" href={language.wikipedia} target="_blank" rel="noopener noreferrer">
+                Compare with Wikipedia
+              </a>{' '}
+              (text checked against it; not every claim is confirmed)
+            </div>
+          )}
+
           <div className="mt-2 font-mono text-[10px] text-slate-600">
             glottocode: {language.glottocode}
           </div>
@@ -123,45 +136,49 @@ export function DetailDrawer({ language, onClose }: DetailDrawerProps) {
           </section>
 
           {/* Characteristics */}
-          <section className="mb-5">
-            <h3 className="mb-2.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-              <Layers className="h-3.5 w-3.5" />
-              Linguistic Characteristics
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {language.characteristics.map((c) => (
-                <span
-                  key={c}
-                  className="rounded-lg border border-ink-600/70 bg-ink-800/80 px-2.5 py-1.5 text-xs text-slate-300"
-                >
-                  {c}
-                </span>
-              ))}
-            </div>
-          </section>
+          {language.characteristics.length > 0 && (
+            <section className="mb-5">
+              <h3 className="mb-2.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <Layers className="h-3.5 w-3.5" />
+                Linguistic Characteristics
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {language.characteristics.map((c) => (
+                  <span
+                    key={c}
+                    className="rounded-lg border border-ink-600/70 bg-ink-800/80 px-2.5 py-1.5 text-xs text-slate-300"
+                  >
+                    {c}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Reasons for decline */}
-          <section className="mb-5">
-            <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-              <Info className="h-3.5 w-3.5" />
-              Causes of Decline
-            </h3>
-            <div className="space-y-3">
-              {language.reasonsForDecline.map((reason, i) => (
-                <div
-                  key={i}
-                  className="relative rounded-xl border border-ink-700/70 bg-ink-800/60 p-3.5 pl-4"
-                >
+          {language.reasonsForDecline.length > 0 && (
+            <section className="mb-5">
+              <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <Info className="h-3.5 w-3.5" />
+                Causes of Decline
+              </h3>
+              <div className="space-y-3">
+                {language.reasonsForDecline.map((reason, i) => (
                   <div
-                    className="absolute left-0 top-3.5 bottom-3.5 w-1 rounded-full"
-                    style={{ backgroundColor: DECLINE_CATEGORY_COLORS[reason.category] }}
-                  />
-                  <p className="mb-1 text-xs font-semibold text-slate-200">{reason.category}</p>
-                  <p className="text-sm leading-relaxed text-slate-400">{reason.description}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+                    key={i}
+                    className="relative rounded-xl border border-ink-700/70 bg-ink-800/60 p-3.5 pl-4"
+                  >
+                    <div
+                      className="absolute left-0 top-3.5 bottom-3.5 w-1 rounded-full"
+                      style={{ backgroundColor: DECLINE_CATEGORY_COLORS[reason.category] }}
+                    />
+                    <p className="mb-1 text-xs font-semibold text-slate-200">{reason.category}</p>
+                    <p className="text-sm leading-relaxed text-slate-400">{reason.description}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Revitalization */}
           {language.revitalizationEfforts && (

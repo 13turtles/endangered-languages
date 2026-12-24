@@ -29,6 +29,10 @@ export interface LanguageData {
   egidsLevel: EgidsLevel;
   egidsLabel: EgidsLabel;
   speakerCount: number;
+  /** Where speakerCount comes from, with year. Absent means unverified. */
+  speakerSource?: string;
+  /** Article the text was compared with; not every claim is confirmed by it. */
+  wikipedia?: string;
   region: Region;
   country: string;
   coordinates: [number, number];

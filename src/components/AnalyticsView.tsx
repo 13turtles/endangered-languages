@@ -22,7 +22,7 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
   const maxLevel = Math.max(1, ...EGIDS_ORDER.map((l) => byLevel[l]));
   const maxDecline = Math.max(1, ...declineCounts.map((d) => d.count));
 
-  // Region hotspot: count languages per region (critical = 8a/8b/9/10)
+  // Region hotspot: all shown languages per region, and those at 8a-10
   const hotspots = useMemo(() => {
     return REGIONS.map((region) => {
       const inRegion = languages.filter((l) => l.region === region);
@@ -40,17 +40,17 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
           icon={<MapIcon className="h-4 w-4" />}
-          label="Languages mapped"
+          label="Languages shown"
           value={String(languages.length)}
         />
         <StatCard
           icon={<TrendingDown className="h-4 w-4" />}
-          label="Remaining speakers"
+          label="Speakers (shown)"
           value={formatCompact(speakers)}
         />
         <StatCard
           icon={<AlertTriangle className="h-4 w-4" />}
-          label="Critically endangered"
+          label="Moribund or nearly extinct"
           value={String(byLevel['8a'] + byLevel['8b'])}
           accent="#B91C1C"
         />
@@ -100,7 +100,7 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
         </Panel>
 
         {/* Decline drivers */}
-        <Panel title="Primary Drivers of Endangerment" subtitle="Frequency across all documented causes">
+        <Panel title="Primary Drivers of Endangerment" subtitle="Causes listed on the shown entries (unverified)">
           <div className="space-y-3 pt-2">
             {declineCounts.map((d) => {
               const color = DECLINE_CATEGORY_COLORS[d.category as keyof typeof DECLINE_CATEGORY_COLORS];
@@ -133,7 +133,7 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
         </Panel>
 
         {/* Geographic hotspots */}
-        <Panel title="Geographic Hotspots" subtitle="Language count by world region (critical + dormant + extinct)">
+        <Panel title="Geographic Hotspots" subtitle="Shown languages by world region, with those at levels 8a–10">
           <div className="space-y-3 pt-2">
             {hotspots.map((h) => (
               <div key={h.region} className="flex items-center gap-3">
@@ -149,7 +149,7 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
                   />
                   <span className="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-xs font-semibold text-slate-100">
                     {h.total}
-                    {h.critical > 0 && <span className="text-red-400"> ({h.critical} crit.)</span>}
+                    {h.critical > 0 && <span className="text-red-400"> ({h.critical} at 8a–10)</span>}
                   </span>
                 </div>
               </div>
@@ -160,7 +160,7 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
               <span className="h-2 w-3 rounded-sm bg-slate-600" /> all levels
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-3 rounded-sm bg-red-500/80" /> critical &amp; beyond (8a–10)
+              <span className="h-2 w-3 rounded-sm bg-red-500/80" /> moribund to extinct (8a–10)
             </span>
           </div>
         </Panel>

@@ -1,0 +1,164 @@
+import { Map, Globe2, BarChart3, ExternalLink } from 'lucide-react';
+import { EGIDS_CONFIG, EGIDS_ORDER } from '@/data/types';
+import type { ViewMode } from '@/components/Header';
+
+const REPO_URL = import.meta.env.VITE_REPO_URL;
+
+const CARDS = [
+  { view: 'map', title: 'Map', text: 'Wander the world and see where each language lives.', icon: Map },
+  { view: 'list', title: 'Grid', text: 'Flip through them one by one, with their own names.', icon: Globe2 },
+  { view: 'analytics', title: 'Analytics', text: 'The big picture: how endangered, where, and why.', icon: BarChart3 },
+] as const;
+
+export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v: ViewMode) => void }) {
+  return (
+    <div className="mx-auto max-w-3xl pb-10">
+      <section className="py-6 sm:py-10">
+        <h2 className="font-serif text-3xl font-semibold leading-tight text-slate-100 sm:text-4xl">
+          Some words are on their last legs. Come meet them.
+        </h2>
+        <p className="mt-3 text-base leading-relaxed text-slate-300">
+          {count} languages that are threatened, fading, asleep or gone: who speaks them, what happened,
+          and who is bringing them back.
+        </p>
+      </section>
+
+      <nav aria-label="Explore" className="grid gap-3 sm:grid-cols-3">
+        {CARDS.map(({ view, title, text, icon: Icon }) => (
+          <a
+            key={view}
+            href={`#${view}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(view);
+            }}
+            className="rounded-2xl border border-ink-700 bg-ink-800 p-4 transition hover:-translate-y-0.5 hover:shadow-lg"
+          >
+            <Icon className="h-6 w-6 text-orange-500" />
+            <div className="mt-2 font-serif text-lg font-semibold text-slate-100">{title}</div>
+            <p className="mt-1 text-sm text-slate-400">{text}</p>
+          </a>
+        ))}
+      </nav>
+
+      <section className="mt-8 rounded-2xl border border-orange-500/40 bg-orange-500/10 p-4">
+        <p className="text-sm leading-relaxed text-slate-200">
+          <strong>Put together on a best-effort basis.</strong> Spotted a mistake, or see something
+          differently?{' '}
+          <a className="underline" href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">
+            Open an issue on GitHub
+          </a>
+          .
+        </p>
+      </section>
+
+      <section className="mt-8">
+        <h3 className="mb-3 font-serif text-base font-semibold text-slate-100">How endangered is it?</h3>
+          <p className="text-sm leading-relaxed text-slate-300">
+            The{' '}
+            <strong className="text-slate-100">
+              Expanded Graded Intergenerational Disruption Scale (EGIDS)
+            </strong>{' '}
+            was developed by linguists M. Paul Lewis and Gary F. Simons in 2010 to classify the
+            world's languages by how effectively they are passed down between generations. It is
+            used by <em>Ethnologue</em> to assess how close a language is to extinction.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            This atlas focuses on levels{' '}
+            <strong className="text-slate-100">6b through 10</strong> — languages that are
+            threatened, shifting, moribund, nearly extinct, dormant, or fully extinct.
+          </p>
+
+          {/* Level table */}
+          <div className="mt-4 space-y-2">
+            {EGIDS_ORDER.map((lvl) => {
+              const cfg = EGIDS_CONFIG[lvl];
+              return (
+                <div
+                  key={lvl}
+                  className="flex items-start gap-3 rounded-lg border border-ink-700/60 bg-ink-900/40 p-3"
+                >
+                  <span
+                    className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 rounded-full"
+                    style={{ backgroundColor: cfg.hex, boxShadow: `0 0 6px ${cfg.hex}66` }}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-mono text-sm font-semibold text-slate-100">
+                        Level {lvl}
+                      </span>
+                      <span className="text-sm font-medium text-slate-200">{cfg.label}</span>
+                    </div>
+                    <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+                      {cfg.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Data & sources */}
+          <h3 className="mt-6 font-serif text-base font-semibold text-slate-100">Data &amp; sources</h3>
+          <p className="mt-2 text-xs leading-relaxed text-slate-400">
+            <strong className="text-slate-200">This data is unverified.</strong>{' '}
+            Speaker counts, EGIDS levels, coordinates and descriptions may be wrong; please do not
+            cite them. Most language codes were corrected against{' '}
+            <a className="underline hover:text-slate-200" href="https://glottolog.org" target="_blank" rel="noopener noreferrer">Glottolog 5.4</a>{' '}
+            (Hammarstr&ouml;m et al.,{' '}
+            <a className="underline hover:text-slate-200" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>;
+            codes adopted, other fields not taken from it). Speaker figures marked &ldquo;ELCat&rdquo; come from the{' '}
+            <a className="underline hover:text-slate-200" href="https://zenodo.org/records/10794044" target="_blank" rel="noopener noreferrer">Catalogue of Endangered Languages</a>{' '}
+            (v2024, CC BY 4.0; a range is stored as its midpoint). Characteristic tags contradicted by{' '}
+            <a className="underline hover:text-slate-200" href="https://wals.info" target="_blank" rel="noopener noreferrer">WALS</a>,{' '}
+            <a className="underline hover:text-slate-200" href="https://grambank.clld.org" target="_blank" rel="noopener noreferrer">Grambank</a> or{' '}
+            <a className="underline hover:text-slate-200" href="https://phoible.org" target="_blank" rel="noopener noreferrer">PHOIBLE</a>{' '}
+            (all CC BY 4.0) were removed; the remaining tags are not all confirmed.
+            Entry text was compared with the{' '}
+            <a className="underline hover:text-slate-200" href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a>{' '}
+            article linked on each entry and partly rewritten from it (
+            <a className="underline hover:text-slate-200" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>);
+            claims the article does not cover remain unchecked.
+            For authoritative figures see{' '}
+            <a className="underline hover:text-slate-200" href="https://www.ethnologue.com" target="_blank" rel="noopener noreferrer">Ethnologue</a>{' '}
+            and the{' '}
+            <a className="underline hover:text-slate-200" href="https://www.unesco.org/languages-atlas/" target="_blank" rel="noopener noreferrer">UNESCO Atlas of the World&rsquo;s Languages in Danger</a>.
+            Map tiles &copy; OpenStreetMap contributors, loaded from OpenStreetMap&rsquo;s servers
+            (your IP address is shared with them when the map loads). See the{' '}
+            <a className="underline hover:text-slate-200" href="./privacy.html">privacy notice</a>.
+          </p>
+      </section>
+
+      <footer className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-slate-500">
+        <p>
+          A private, non-commercial hobby project, inspired by Sophia Smith Galer&rsquo;s book{' '}
+          <a
+            className="underline hover:text-slate-300"
+            href="https://www.williamcollinsbooks.co.uk/products/how-to-kill-a-language-power-resistance-and-the-race-to-save-our-words-sophia-smith-galer-9780008723729/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <em>How to Kill a Language</em>
+            <ExternalLink className="ml-1 inline h-3 w-3" />
+          </a>
+          . Not affiliated with the author or publisher.
+        </p>
+        <p className="mt-2">
+          EGIDS: Lewis, M. P. &amp; Simons, G. F. (2010), Assessing endangerment.{' '}
+          <a
+            className="underline hover:text-slate-300"
+            href="https://en.wikipedia.org/wiki/Expanded_Graded_Intergenerational_Disruption_Scale"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Learn more
+          </a>
+          {' · '}
+          <a className="underline hover:text-slate-300" href="./privacy.html">
+            Privacy
+          </a>
+        </p>
+      </footer>
+    </div>
+  );
+}
