@@ -1,12 +1,14 @@
 import { Search, X, Filter } from 'lucide-react';
+import { LANGUAGES } from '@/data/languages';
 import { EGIDS_CONFIG, EGIDS_ORDER, REGIONS } from '@/data/types';
-import type { EgidsLevel, Region } from '@/data/types';
+import type { EgidsLevel } from '@/data/types';
+import { defaultFilters, hasActiveFilters, type FilterState } from '@/lib/filters';
+import { countDeclineCategories, type DeclineCategory } from '@/lib/stats';
 
-export interface FilterState {
-  levels: Set<EgidsLevel>;
-  region: Region | 'all';
-  query: string;
-}
+const TRAITS = [...new Set(LANGUAGES.flatMap((l) => l.characteristics))]
+  .sort((a, b) => a.localeCompare(b))
+  .map((t) => ({ value: t, count: LANGUAGES.filter((l) => l.characteristics.includes(t)).length }));
+const CAUSES = countDeclineCategories(LANGUAGES).map((c) => ({ value: c.category, count: c.count }));
 
 interface FilterPanelProps {
   filters: FilterState;
@@ -31,10 +33,7 @@ export function FilterPanel({ filters, onChange, resultCount }: FilterPanelProps
     });
   };
 
-  const clearAll = () => onChange({ levels: new Set(EGIDS_ORDER), region: 'all', query: '' });
-
-  const hasActiveFilters =
-    !allLevelsOn || filters.region !== 'all' || filters.query.trim().length > 0;
+  const clearAll = () => onChange(defaultFilters());
 
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-ink-700/70 bg-ink-800/70 p-3.5 ring-1 ring-white/5 backdrop-blur-sm">
@@ -127,12 +126,25 @@ export function FilterPanel({ filters, onChange, resultCount }: FilterPanelProps
         </div>
       </div>
 
+      <FilterSelect
+        label="Characteristic"
+        value={filters.trait}
+        options={TRAITS}
+        onChange={(trait) => onChange({ ...filters, trait })}
+      />
+      <FilterSelect
+        label="Cause of decline"
+        value={filters.cause}
+        options={CAUSES}
+        onChange={(cause) => onChange({ ...filters, cause: cause as DeclineCategory | 'all' })}
+      />
+
       {/* Footer */}
       <div className="flex items-center justify-between border-t border-ink-700/60 pt-2.5">
         <span className="text-xs text-slate-400">
           <span className="font-mono font-semibold text-slate-200">{resultCount}</span> matches
         </span>
-        {hasActiveFilters && (
+        {hasActiveFilters(filters) && (
           <button
             onClick={clearAll}
             className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 transition hover:text-red-400"
@@ -143,5 +155,35 @@ export function FilterPanel({ filters, onChange, resultCount }: FilterPanelProps
         )}
       </div>
     </div>
+  );
+}
+
+function FilterSelect({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: { value: string; count: number }[];
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</span>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full rounded-lg border border-ink-600/70 bg-ink-900/60 px-2.5 py-2 text-sm text-slate-200 outline-hidden focus:border-slate-500 focus:ring-2 focus:ring-slate-500/20"
+      >
+        <option value="all">All</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.value} ({o.count})
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

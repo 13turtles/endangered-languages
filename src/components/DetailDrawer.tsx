@@ -12,14 +12,21 @@ import {
 import type { LanguageData } from '@/data/types';
 import { EGIDS_CONFIG, LAST_CHECKED } from '@/data/types';
 import { formatSpeakers, DECLINE_CATEGORY_COLORS } from '@/lib/stats';
+import { termForTrait, termId } from '@/data/glossary';
+import { defaultFilters, type FilterState } from '@/lib/filters';
+import { pathFor } from '@/lib/routes';
+import { AppLink } from './AppLink';
 import { EgidsBadge } from './EgidsBadge';
+import { GridLink } from './GridLink';
 
 interface DetailDrawerProps {
   language: LanguageData | null;
   onClose: () => void;
+  onOpenGrid: (f: FilterState) => void;
+  onOpenTerm: (anchor: string) => void;
 }
 
-export function DetailDrawer({ language, onClose }: DetailDrawerProps) {
+export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm }: DetailDrawerProps) {
   const [showInfo, setShowInfo] = useState(false);
 
   useEffect(() => {
@@ -127,14 +134,23 @@ export function DetailDrawer({ language, onClose }: DetailDrawerProps) {
                 Linguistic Characteristics
               </h3>
               <div className="flex flex-wrap gap-2">
-                {language.characteristics.map((c) => (
-                  <span
-                    key={c}
-                    className="rounded-lg border border-ink-600/70 bg-ink-800/80 px-2.5 py-1.5 text-xs text-slate-300"
-                  >
-                    {c}
-                  </span>
-                ))}
+                {language.characteristics.map((c) => {
+                  const chip = 'rounded-lg border border-ink-600/70 bg-ink-800/80 px-2.5 py-1.5 text-xs text-slate-300';
+                  const term = termForTrait(c);
+                  if (!term) return <span key={c} className={chip}>{c}</span>;
+                  const id = termId(term.term);
+                  return (
+                    <AppLink
+                      key={c}
+                      href={`${pathFor('glossary', window.location.pathname)}#${id}`}
+                      onOpen={() => onOpenTerm(id)}
+                      className={`${chip} transition hover:border-orange-500/60 hover:text-slate-100`}
+                      label={`${c}: see the glossary`}
+                    >
+                      {c} →
+                    </AppLink>
+                  );
+                })}
               </div>
             </section>
           )}
@@ -156,7 +172,16 @@ export function DetailDrawer({ language, onClose }: DetailDrawerProps) {
                       className="absolute left-0 top-3.5 bottom-3.5 w-1 rounded-full"
                       style={{ backgroundColor: DECLINE_CATEGORY_COLORS[reason.category] }}
                     />
-                    <p className="mb-1 text-xs font-semibold text-slate-200">{reason.category}</p>
+                    <p className="mb-1 text-xs font-semibold text-slate-200">
+                      <GridLink
+                        filters={{ ...defaultFilters(), cause: reason.category }}
+                        onOpen={onOpenGrid}
+                        className="underline decoration-ink-600 underline-offset-2 hover:decoration-orange-500"
+                        label={`${reason.category}: show all languages with this cause`}
+                      >
+                        {reason.category} →
+                      </GridLink>
+                    </p>
                     <p className="text-sm leading-relaxed text-slate-400">{reason.description}</p>
                   </div>
                 ))}

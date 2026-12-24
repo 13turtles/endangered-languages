@@ -203,7 +203,7 @@ body {
   color: rgb(var(--slate-300)) !important;
 }
 
-/* Tooltip — readable in both themes */
+/* Tooltip, readable in both themes */
 .leaflet-tooltip {
   background: rgb(var(--ink-800)) !important;
   color: rgb(var(--slate-200)) !important;

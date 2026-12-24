@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { MapPin, Users, Layers, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { MapPin, Users, Layers, ArrowUpRight } from 'lucide-react';
 import type { LanguageData } from '@/data/types';
 import { EGIDS_CONFIG } from '@/data/types';
 import { formatSpeakers } from '@/lib/stats';
@@ -9,43 +8,28 @@ interface ListViewProps {
   onSelect: (lang: LanguageData) => void;
 }
 
-const PAGE_SIZE = 48;
-
 export function ListView({ languages, onSelect }: ListViewProps) {
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-
-  // Back to the first page when the filtered list changes. Adjusted during render
-  // rather than in an effect, which would render the stale page first.
-  const [pagedList, setPagedList] = useState(languages);
-  if (pagedList !== languages) {
-    setPagedList(languages);
-    setVisibleCount(PAGE_SIZE);
-  }
-
   if (languages.length === 0) {
     return (
       <div className="flex h-full items-center justify-center">
         <div className="rounded-2xl border border-ink-700 bg-ink-800/60 px-8 py-6 text-center">
           <p className="text-sm font-medium text-slate-300">No languages match your filters</p>
-          <p className="mt-1 text-xs text-slate-500">Try clearing the EGIDS or region filters.</p>
+          <p className="mt-1 text-xs text-slate-500">Try resetting the filters.</p>
         </div>
       </div>
     );
   }
 
-  const visible = languages.slice(0, visibleCount);
-  const hasMore = visibleCount < languages.length;
-
   return (
     <div className="pb-4">
       <div className="mb-3 flex items-center justify-between">
         <p className="text-xs text-slate-500">
-          Showing <span className="font-mono font-semibold text-slate-300">{visible.length}</span> of{' '}
-          <span className="font-mono font-semibold text-slate-300">{languages.length}</span> languages
+          <span className="font-mono font-semibold text-slate-300">{languages.length}</span>{' '}
+          {languages.length === 1 ? 'language' : 'languages'}
         </p>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {visible.map((lang, i) => {
+        {languages.map((lang, i) => {
           const cfg = EGIDS_CONFIG[lang.egidsLevel];
           return (
             <button
@@ -99,21 +83,6 @@ export function ListView({ languages, onSelect }: ListViewProps) {
           );
         })}
       </div>
-
-      {hasMore && (
-        <div className="mt-5 flex justify-center">
-          <button
-            onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-            className="inline-flex items-center gap-2 rounded-xl border border-ink-600/60 bg-ink-800/60 px-5 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-ink-700 hover:text-slate-100"
-          >
-            Load more
-            <ChevronDown className="h-4 w-4" />
-            <span className="font-mono text-xs text-slate-500">
-              (+{Math.min(PAGE_SIZE, languages.length - visibleCount)})
-            </span>
-          </button>
-        </div>
-      )}
     </div>
   );
 }
