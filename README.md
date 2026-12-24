@@ -8,6 +8,8 @@ Built with React, TypeScript, Vite, Tailwind CSS and Leaflet. Fully static — n
 
 ## Develop
 
+Requires Node 22.12 or newer.
+
 ```bash
 npm install
 npm run dev

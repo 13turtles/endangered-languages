@@ -118,6 +118,9 @@ export function Header({
           <div className="ml-auto flex items-center gap-1.5 text-slate-400">
             <span className="font-mono text-slate-200">{filteredCount}</span>
             <span>shown</span>
+            <a href="./privacy.html" className="ml-3 underline hover:text-slate-200">
+              Privacy
+            </a>
           </div>
         </div>
       </div>

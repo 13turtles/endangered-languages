@@ -85,7 +85,8 @@ export function IntroBanner({ onClose }: IntroBannerProps) {
             and the{' '}
             <a className="underline hover:text-slate-200" href="https://www.unesco.org/languages-atlas/" target="_blank" rel="noopener noreferrer">UNESCO Atlas of the World&rsquo;s Languages in Danger</a>.
             Map tiles &copy; OpenStreetMap contributors, loaded from OpenStreetMap&rsquo;s servers
-            (your IP address is shared with them when the map loads).
+            (your IP address is shared with them when the map loads). See the{' '}
+            <a className="underline hover:text-slate-200" href="./privacy.html">privacy notice</a>.
           </p>
         </div>
 
