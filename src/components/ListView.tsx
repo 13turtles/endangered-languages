@@ -72,7 +72,7 @@ export const ListView = memo(function ListView({ languages, onSelect }: ListView
               </div>
 
               <p className="mb-3 line-clamp-2 text-xs leading-relaxed text-slate-500">
-                {lang.short ? 'Short entry: level, family and place only.' : lang.summary}
+                {lang.short ? 'Short entry: no description yet.' : lang.summary}
               </p>
 
               <div className="mt-auto flex items-center justify-between border-t border-ink-700/50 pt-2.5">

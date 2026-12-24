@@ -131,7 +131,7 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm, onSele
             {language.short ? (
               <p className="text-sm leading-relaxed text-slate-400">
                 This is a short entry, generated from Glottolog and ELCat. It has not been researched
-                individually, so it has no description or speaker figure.
+                individually, so it has no description.
               </p>
             ) : (
               <p className="text-sm leading-relaxed text-slate-300">{language.summary}</p>
@@ -283,7 +283,7 @@ export function DetailDrawer({ language, onClose, onOpenGrid, onOpenTerm, onSele
               </div>
               <div>
                 <dt className="font-semibold text-slate-300">Speaker figure</dt>
-                <dd>{language.speakerSource ?? (language.short ? 'not collected for short entries' : 'no reliable source found')}</dd>
+                <dd>{language.speakerSource ?? (language.short ? 'no usable figure in ELCat' : 'no reliable source found')}</dd>
               </div>
               {language.lastSpeaker && (
                 <div>

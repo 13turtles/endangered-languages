@@ -44,7 +44,7 @@ export function AnalyticsView({ languages, filters, onOpenGrid, onSelect }: Anal
       </div>
     );
 
-  // Short entries have no speaker figure or causes, so those charts count full entries only.
+  // Short entries have no causes of decline, so that chart counts full entries only.
   const full = useMemo(() => languages.filter((l) => !l.short), [languages]);
 
   const byLevel = useMemo(() => countByLevel(languages), [languages]);
@@ -73,7 +73,7 @@ export function AnalyticsView({ languages, filters, onOpenGrid, onSelect }: Anal
 
   const speakerRows = SPEAKER_GROUPS.map((g) => ({
     ...g,
-    count: full.filter((l) => speakerGroup(l) === g.value).length,
+    count: languages.filter((l) => speakerGroup(l) === g.value).length,
   }));
   const maxSpeakerRow = Math.max(1, ...speakerRows.map((r) => r.count));
 
@@ -150,10 +150,10 @@ export function AnalyticsView({ languages, filters, onOpenGrid, onSelect }: Anal
         </Panel>
 
         {/* Speakers left */}
-        <Panel title="Speakers Left" subtitle="Shown full entries by number of speakers, from the latest figure found">
+        <Panel title="Speakers Left" subtitle="Shown languages by number of speakers, from the latest figure found">
           <div className="space-y-3 pt-2">
             {speakerRows.map((r) =>
-              row(r.value, r.count, { speakers: r.value, entry: 'full' }, `languages: ${r.label.toLowerCase()}`, (
+              row(r.value, r.count, { speakers: r.value }, `languages: ${r.label.toLowerCase()}`, (
                 <Bar label={r.label} count={r.count} max={maxSpeakerRow} />
               )),
             )}
