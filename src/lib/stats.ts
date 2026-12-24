@@ -59,8 +59,9 @@ export function countDeclineCategories(
   const counts = {} as Record<DeclineCategory, number>;
   for (const c of DECLINE_CATEGORIES) counts[c] = 0;
   for (const lang of languages) {
-    for (const reason of lang.reasonsForDecline) {
-      counts[reason.category] += 1;
+    // An entry can give several reasons of one category; it still counts once, as in the grid filter.
+    for (const category of new Set(lang.reasonsForDecline.map((r) => r.category))) {
+      counts[category] += 1;
     }
   }
   return DECLINE_CATEGORIES.map((c) => ({ category: c, count: counts[c] }));

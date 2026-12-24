@@ -52,15 +52,15 @@ const LEVELS = {
 } as const;
 
 const EUROPE = new Set('AD AL AT BA BE BG BY CH CZ DE DK EE ES FI FR GB GG GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SJ SK SM UA VA XK AX FO GI'.split(' '));
-const PACIFIC_ASIA = new Set(['BN', 'ID', 'MY', 'PH', 'TL', 'TW']);
+const PACIFIC_ASIA = new Set(['BN', 'CN', 'ID', 'MY', 'PH', 'TL', 'TW']);
 
 /** The site's five regions, from Glottolog's macro-area, country and longitude. */
 function region(area: string, country: string, lon: number) {
   if (area === 'Africa') return 'Africa';
   if (area.endsWith('America')) return 'Americas';
-  if (area === 'Australia') return 'Oceania';
+  if (area.startsWith('Australia')) return 'Oceania';
   if (area === 'Papunesia') return PACIFIC_ASIA.has(country) && lon < 130 ? 'Asia' : 'Oceania';
-  return EUROPE.has(country) || (country === 'RU' && lon < 60) ? 'Europe' : 'Asia';
+  return EUROPE.has(country) || (country === 'RU' && lon > 0 && lon < 60) ? 'Europe' : 'Asia';
 }
 
 const countryName = new Intl.DisplayNames(['en-GB'], { type: 'region' });
