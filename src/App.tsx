@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { LANGUAGES } from '@/data/languages';
 import { EGIDS_ORDER } from '@/data/types';
 import type { LanguageData } from '@/data/types';
@@ -8,15 +8,19 @@ import { MapView } from '@/components/MapView';
 import { ListView } from '@/components/ListView';
 import { AnalyticsView } from '@/components/AnalyticsView';
 import { DetailDrawer } from '@/components/DetailDrawer';
-import { IntroBanner } from '@/components/IntroBanner';
+import { HomeView } from '@/components/HomeView';
 import { SlidersHorizontal, X } from 'lucide-react';
 
 
+const viewFromHash = (): ViewMode => {
+  const h = window.location.hash.slice(1);
+  return h === 'map' || h === 'list' || h === 'analytics' ? h : 'home';
+};
+
 function App() {
-  const [view, setView] = useState<ViewMode>('map');
+  const [view, setViewState] = useState<ViewMode>(viewFromHash);
   const [theme, setTheme] = useState<Theme>('light');
   const [selected, setSelected] = useState<LanguageData | null>(null);
-  const [showIntro, setShowIntro] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const [filters, setFilters] = useState<FilterState>({
@@ -24,6 +28,17 @@ function App() {
     region: 'all',
     query: '',
   });
+
+  useEffect(() => {
+    const onHashChange = () => setViewState(viewFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const setView = (v: ViewMode) => {
+    window.location.hash = v === 'home' ? '' : v;
+    setViewState(v);
+  };
 
   const filtered = useMemo(() => {
     const q = filters.query.trim().toLowerCase();
@@ -47,16 +62,18 @@ function App() {
         onViewChange={setView}
         theme={theme}
         onThemeChange={setTheme}
-        onShowIntro={() => setShowIntro(true)}
       />
 
       <div className="flex min-h-0 flex-1">
         {/* Desktop sidebar */}
+        {view !== 'home' && (
         <aside className="hidden w-72 flex-shrink-0 overflow-y-auto border-r border-ink-700/70 bg-ink-900/40 p-3 lg:block xl:w-80">
           <FilterPanel filters={filters} onChange={setFilters} resultCount={filtered.length} />
         </aside>
+        )}
 
         {/* Mobile filter toggle */}
+        {view !== 'home' && (
         <button
           onClick={() => setMobileFiltersOpen(true)}
           className="fixed bottom-4 left-4 z-[900] inline-flex items-center gap-2 rounded-full bg-ink-700 px-4 py-2.5 text-sm font-medium text-slate-100 shadow-xl ring-1 ring-slate-400/15 lg:hidden"
@@ -64,6 +81,7 @@ function App() {
           <SlidersHorizontal className="h-4 w-4" />
           Filters
         </button>
+        )}
 
         {/* Mobile filter drawer */}
         {mobileFiltersOpen && (
@@ -86,6 +104,11 @@ function App() {
 
         {/* Main content */}
         <main className="relative min-h-0 flex-1 p-3 sm:p-4">
+          {view === 'home' && (
+            <div className="h-full overflow-y-auto pr-1">
+              <HomeView count={LANGUAGES.length} onNavigate={setView} />
+            </div>
+          )}
           {view === 'map' && (
             <MapView
               languages={filtered}
@@ -107,7 +130,6 @@ function App() {
       </div>
 
       <DetailDrawer language={selected} onClose={() => setSelected(null)} />
-      {showIntro && <IntroBanner onClose={() => setShowIntro(false)} />}
     </div>
   );
 }

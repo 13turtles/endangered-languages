@@ -1,9 +1,9 @@
-import { Globe2, Map, BarChart3, Languages, Sun, Moon, BookOpen } from 'lucide-react';
+import { Globe2, Map, BarChart3, MessageCircleHeart, Sun, Moon, Home } from 'lucide-react';
 import { EGIDS_CONFIG, EGIDS_ORDER } from '@/data/types';
 import type { LanguageData } from '@/data/types';
-import { formatSpeakers, countByLevel, totalSpeakers } from '@/lib/stats';
+import { formatCompact, countByLevel, totalSpeakers } from '@/lib/stats';
 
-export type ViewMode = 'map' | 'list' | 'analytics';
+export type ViewMode = 'home' | 'map' | 'list' | 'analytics';
 export type Theme = 'dark' | 'light';
 
 interface HeaderProps {
@@ -13,10 +13,10 @@ interface HeaderProps {
   onViewChange: (v: ViewMode) => void;
   theme: Theme;
   onThemeChange: (t: Theme) => void;
-  onShowIntro: () => void;
 }
 
 const VIEWS: { id: ViewMode; label: string; icon: typeof Map }[] = [
+  { id: 'home', label: 'Home', icon: Home },
   { id: 'map', label: 'Map', icon: Map },
   { id: 'list', label: 'Grid', icon: Globe2 },
   { id: 'analytics', label: 'Analytics', icon: BarChart3 },
@@ -29,7 +29,6 @@ export function Header({
   onViewChange,
   theme,
   onThemeChange,
-  onShowIntro,
 }: HeaderProps) {
   const byLevel = countByLevel(languages);
   const speakers = totalSpeakers(languages);
@@ -39,28 +38,20 @@ export function Header({
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6">
         {/* Title row */}
         <div className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-yellow-500/20 to-red-500/20 ring-1 ring-slate-400/15">
-              <Languages className="h-5 w-5 text-yellow-400" />
+          <button onClick={() => onViewChange('home')} className="flex items-center gap-3 text-left">
+            <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-gradient-to-br from-orange-600 to-red-700 shadow-sm">
+              <MessageCircleHeart className="h-6 w-6 text-white" />
             </div>
             <div>
               <h1 className="font-serif text-lg font-semibold leading-tight text-slate-100 sm:text-xl">
                 Endangered Tongues
               </h1>
-              <p className="text-xs text-slate-400">Global EGIDS Language Atlas</p>
+              <p className="text-xs text-slate-400">Last words? Not while we&rsquo;re still talking.</p>
             </div>
-          </div>
+          </button>
 
           {/* Controls */}
           <div className="flex items-center gap-2">
-            <button
-              onClick={onShowIntro}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-ink-600/60 px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:bg-ink-700 hover:text-slate-100"
-            >
-              <BookOpen className="h-4 w-4" />
-              <span className="hidden md:inline">About EGIDS</span>
-            </button>
-
             <button
               onClick={() => onThemeChange(theme === 'dark' ? 'light' : 'dark')}
               className="grid h-9 w-9 place-items-center rounded-lg border border-ink-600/60 text-slate-300 transition hover:bg-ink-700 hover:text-slate-100"
@@ -95,14 +86,15 @@ export function Header({
         </div>
 
         {/* Stats bar */}
+        {view !== 'home' && (
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink-700/60 py-2.5 text-xs">
           <div className="flex items-center gap-1.5">
             <span className="font-mono text-base font-semibold text-slate-100">{languages.length}</span>
-            <span className="text-slate-400">languages mapped</span>
+            <span className="text-slate-400">languages in the atlas</span>
           </div>
           <div className="hidden h-4 w-px bg-ink-600 sm:block" />
           <div className="flex items-center gap-1.5">
-            <span className="font-mono text-base font-semibold text-slate-100">{formatSpeakers(speakers)}</span>
+            <span className="font-mono text-base font-semibold text-slate-100">{formatCompact(speakers)}</span>
             <span className="text-slate-400">remaining speakers</span>
           </div>
           <div className="hidden h-4 w-px bg-ink-600 sm:block" />
@@ -123,6 +115,7 @@ export function Header({
             </a>
           </div>
         </div>
+        )}
       </div>
     </header>
   );

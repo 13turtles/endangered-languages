@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { MapContainer, TileLayer, CircleMarker, Tooltip, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import type { LanguageData } from '@/data/types';
-import { EGIDS_CONFIG, EGIDS_ORDER, REGION_JUMPS, type RegionJump, type EgidsLevel } from '@/data/types';
+import { EGIDS_CONFIG, EGIDS_ORDER, REGION_JUMPS, type RegionJump } from '@/data/types';
 import { formatSpeakers } from '@/lib/stats';
 import { Navigation2, Globe2, ChevronDown, ChevronUp } from 'lucide-react';
 
@@ -12,29 +12,11 @@ interface MapViewProps {
   selectedId: string | null;
 }
 
-function markerRadius(speakers: number): number {
-  if (speakers === 0) return 5;
-  if (speakers < 10) return 6;
-  if (speakers < 100) return 7;
-  if (speakers < 1000) return 9;
-  if (speakers < 10000) return 11;
-  if (speakers < 100000) return 14;
-  return 17;
-}
-
-function clusterRadius(count: number): number {
-  if (count <= 3) return 14;
-  if (count <= 8) return 18;
-  if (count <= 20) return 24;
-  if (count <= 50) return 30;
-  return 36;
-}
-
-interface Cluster {
-  lat: number;
-  lng: number;
-  level: EgidsLevel;
-  langs: LanguageData[];
+function markerRadius(speakers: number, zoom: number): number {
+  const base =
+    speakers === 0 ? 5 : speakers < 100 ? 6 : speakers < 1000 ? 7 : speakers < 10000 ? 8 : speakers < 100000 ? 10 : 12;
+  // Smaller at world view so neighbouring languages stay distinguishable.
+  return zoom <= 2 ? base * 0.75 : zoom <= 4 ? base : base * 1.25;
 }
 
 function ZoomWatcher({ onZoom }: { onZoom: (zoom: number) => void }) {
@@ -54,55 +36,11 @@ function FlyController({ target }: { target: { coords: [number, number]; zoom: n
   return null;
 }
 
-const CLUSTER_ZOOM_THRESHOLD = 4;
-
-function clusterLanguages(languages: LanguageData[], zoom: number): {
-  clusters: Cluster[];
-  singles: LanguageData[];
-} {
-  if (zoom > CLUSTER_ZOOM_THRESHOLD) {
-    return { clusters: [], singles: languages };
-  }
-
-  const gridSize = zoom <= 2 ? 18 : 12;
-  const buckets = new Map<string, Cluster>();
-
-  for (const lang of languages) {
-    const [lat, lng] = lang.coordinates;
-    const cellLat = Math.round(lat / gridSize);
-    const cellLng = Math.round(lng / gridSize);
-    const key = `${lang.egidsLevel}:${cellLat}:${cellLng}`;
-
-    let bucket = buckets.get(key);
-    if (!bucket) {
-      bucket = { lat: 0, lng: 0, level: lang.egidsLevel, langs: [] };
-      buckets.set(key, bucket);
-    }
-    bucket.langs.push(lang);
-    bucket.lat += lat;
-    bucket.lng += lng;
-  }
-
-  const clusters: Cluster[] = [];
-  const singles: LanguageData[] = [];
-
-  for (const bucket of buckets.values()) {
-    if (bucket.langs.length <= 1) {
-      singles.push(...bucket.langs);
-    } else {
-      bucket.lat /= bucket.langs.length;
-      bucket.lng /= bucket.langs.length;
-      clusters.push(bucket);
-    }
-  }
-
-  return { clusters, singles };
-}
-
 export function MapView({ languages, onSelect, selectedId }: MapViewProps) {
   const [flyTarget, setFlyTarget] = useState<{ coords: [number, number]; zoom: number } | null>(null);
   const [zoom, setZoom] = useState(2);
-  const [flyCollapsed, setFlyCollapsed] = useState(false);
+  const [flyCollapsed, setFlyCollapsed] = useState(true);
+  const [legendOpen, setLegendOpen] = useState(() => window.innerWidth >= 1024);
   const mapRef = useRef<L.Map | null>(null);
 
   const handleJump = useCallback((jump: RegionJump) => {
@@ -117,9 +55,10 @@ export function MapView({ languages, onSelect, selectedId }: MapViewProps) {
     [onSelect],
   );
 
-  const { clusters, singles } = useMemo(
-    () => clusterLanguages(languages, zoom),
-    [languages, zoom],
+  // Largest first, so small circles are drawn on top and stay clickable.
+  const markers = useMemo(
+    () => [...languages].sort((a, b) => b.speakerCount - a.speakerCount),
+    [languages],
   );
 
   return (
@@ -145,46 +84,9 @@ export function MapView({ languages, onSelect, selectedId }: MapViewProps) {
         />
         <ZoomWatcher onZoom={setZoom} />
 
-        {clusters.map((cluster, i) => {
-          const cfg = EGIDS_CONFIG[cluster.level];
-          const r = clusterRadius(cluster.langs.length);
-          return (
-            <CircleMarker
-              key={`cluster-${i}-${cluster.level}`}
-              center={[cluster.lat, cluster.lng]}
-              radius={r}
-              pathOptions={{
-                color: cfg.hex,
-                weight: 2,
-                fillColor: cfg.hex,
-                fillOpacity: 0.35,
-              }}
-              eventHandlers={{
-                click: () => {
-                  setFlyTarget({
-                    coords: [cluster.lat, cluster.lng],
-                    zoom: CLUSTER_ZOOM_THRESHOLD + 2,
-                  });
-                },
-              }}
-            >
-              <Tooltip direction="top" offset={[0, -r]} opacity={1}>
-                <div className="leading-tight">
-                  <div className="font-semibold text-slate-100">
-                    {cluster.langs.length} languages
-                  </div>
-                  <div className="text-[10px] text-slate-400">
-                    {cfg.label} · click to expand
-                  </div>
-                </div>
-              </Tooltip>
-            </CircleMarker>
-          );
-        })}
-
-        {singles.map((lang) => {
+        {markers.map((lang) => {
           const cfg = EGIDS_CONFIG[lang.egidsLevel];
-          const r = markerRadius(lang.speakerCount);
+          const r = markerRadius(lang.speakerCount, zoom);
           const selected = selectedId === lang.id;
           return (
             <CircleMarker
@@ -246,19 +148,21 @@ export function MapView({ languages, onSelect, selectedId }: MapViewProps) {
           )}
         </div>
 
-        {zoom <= CLUSTER_ZOOM_THRESHOLD && (
-          <div className="rounded-lg border border-ink-600/50 bg-ink-900/85 px-2.5 py-1.5 text-[10px] text-slate-500 backdrop-blur">
-            Zoom in or click a cluster to see individual languages
-          </div>
-        )}
       </div>
 
       {/* Legend */}
-      <div className="absolute bottom-3 left-3 z-[500] rounded-xl border border-ink-600/70 bg-ink-900/90 p-3 shadow-xl backdrop-blur">
-        <div className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+      <div className="absolute bottom-16 left-3 z-[500] lg:bottom-3 rounded-xl border border-ink-600/70 bg-ink-900/90 p-3 shadow-xl backdrop-blur">
+        <button
+          onClick={() => setLegendOpen((o) => !o)}
+          aria-expanded={legendOpen}
+          className={`flex w-full items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500 ${legendOpen ? 'mb-2' : ''}`}
+        >
           <Globe2 className="h-3 w-3" />
-          EGIDS Status
-        </div>
+          Legend
+          {legendOpen ? <ChevronDown className="ml-auto h-3.5 w-3.5" /> : <ChevronUp className="ml-auto h-3.5 w-3.5" />}
+        </button>
+        {legendOpen && (
+          <>
         <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
           {EGIDS_ORDER.map((lvl) => {
             const cfg = EGIDS_CONFIG[lvl];
@@ -275,10 +179,10 @@ export function MapView({ languages, onSelect, selectedId }: MapViewProps) {
             );
           })}
         </div>
-        {zoom <= CLUSTER_ZOOM_THRESHOLD && (
-          <div className="mt-2 border-t border-ink-700/60 pt-2 text-[10px] text-slate-500">
-            Larger circles = clustered languages (click to expand)
-          </div>
+        <div className="mt-2 border-t border-ink-700/60 pt-2 text-[10px] text-slate-500">
+          Bigger circle = more speakers
+        </div>
+          </>
         )}
       </div>
 
