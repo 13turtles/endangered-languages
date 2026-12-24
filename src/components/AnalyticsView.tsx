@@ -72,7 +72,7 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
               const pct = (count / maxLevel) * 100;
               return (
                 <div key={lvl} className="flex items-center gap-3">
-                  <div className="flex w-32 flex-shrink-0 items-center gap-2">
+                  <div className="flex w-32 shrink-0 items-center gap-2">
                     <span
                       className="h-2.5 w-2.5 rounded-full"
                       style={{ backgroundColor: cfg.hex }}
@@ -107,7 +107,7 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
               const pct = (d.count / maxDecline) * 100;
               return (
                 <div key={d.category} className="flex items-center gap-3">
-                  <div className="w-40 flex-shrink-0 truncate text-xs font-medium text-slate-300">
+                  <div className="w-40 shrink-0 truncate text-xs font-medium text-slate-300">
                     {d.category}
                   </div>
                   <div className="relative h-6 flex-1 overflow-hidden rounded-md bg-ink-900/60">
@@ -137,7 +137,7 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
           <div className="space-y-3 pt-2">
             {hotspots.map((h) => (
               <div key={h.region} className="flex items-center gap-3">
-                <div className="w-28 flex-shrink-0 text-xs font-medium text-slate-300">{h.region}</div>
+                <div className="w-28 shrink-0 text-xs font-medium text-slate-300">{h.region}</div>
                 <div className="relative h-6 flex-1 overflow-hidden rounded-md bg-ink-900/60">
                   <div
                     className="h-full origin-left rounded-md bg-slate-600 animate-growW"
@@ -157,10 +157,10 @@ export function AnalyticsView({ languages }: AnalyticsViewProps) {
           </div>
           <div className="mt-3 flex items-center gap-4 border-t border-ink-700/50 pt-2 text-[10px] text-slate-500">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-3 rounded-sm bg-slate-600" /> all levels
+              <span className="h-2 w-3 rounded-xs bg-slate-600" /> all levels
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-3 rounded-sm bg-red-500/80" /> moribund to extinct (8a–10)
+              <span className="h-2 w-3 rounded-xs bg-red-500/80" /> moribund to extinct (8a–10)
             </span>
           </div>
         </Panel>

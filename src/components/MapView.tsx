@@ -119,8 +119,8 @@ export function MapView({ languages, onSelect, selectedId }: MapViewProps) {
       </MapContainer>
 
       {/* Region jump control */}
-      <div className="absolute right-3 top-3 z-[500] flex flex-col items-end gap-2">
-        <div className="rounded-xl border border-ink-600/70 bg-ink-900/90 p-1.5 shadow-xl backdrop-blur">
+      <div className="absolute right-3 top-3 z-500 flex flex-col items-end gap-2">
+        <div className="rounded-xl border border-ink-600/70 bg-ink-900/90 p-1.5 shadow-xl backdrop-blur-sm">
           <button
             onClick={() => setFlyCollapsed((c) => !c)}
             className="flex w-full items-center gap-1.5 px-1.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500 transition hover:text-slate-300"
@@ -151,7 +151,7 @@ export function MapView({ languages, onSelect, selectedId }: MapViewProps) {
       </div>
 
       {/* Legend */}
-      <div className="absolute bottom-16 left-3 z-[500] lg:bottom-3 rounded-xl border border-ink-600/70 bg-ink-900/90 p-3 shadow-xl backdrop-blur">
+      <div className="absolute bottom-16 left-3 z-500 lg:bottom-3 rounded-xl border border-ink-600/70 bg-ink-900/90 p-3 shadow-xl backdrop-blur-sm">
         <button
           onClick={() => setLegendOpen((o) => !o)}
           aria-expanded={legendOpen}
@@ -188,8 +188,8 @@ export function MapView({ languages, onSelect, selectedId }: MapViewProps) {
 
       {/* Empty state */}
       {languages.length === 0 && (
-        <div className="pointer-events-none absolute inset-0 z-[400] flex items-center justify-center">
-          <div className="rounded-xl border border-ink-600/70 bg-ink-900/90 px-6 py-4 text-center backdrop-blur">
+        <div className="pointer-events-none absolute inset-0 z-400 flex items-center justify-center">
+          <div className="rounded-xl border border-ink-600/70 bg-ink-900/90 px-6 py-4 text-center backdrop-blur-sm">
             <p className="text-sm font-medium text-slate-300">No languages match your filters</p>
             <p className="mt-1 text-xs text-slate-500">Adjust the EGIDS or region filters to see markers.</p>
           </div>

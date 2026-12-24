@@ -67,7 +67,7 @@ function App() {
       <div className="flex min-h-0 flex-1">
         {/* Desktop sidebar */}
         {view !== 'home' && (
-        <aside className="hidden w-72 flex-shrink-0 overflow-y-auto border-r border-ink-700/70 bg-ink-900/40 p-3 lg:block xl:w-80">
+        <aside className="hidden w-72 shrink-0 overflow-y-auto border-r border-ink-700/70 bg-ink-900/40 p-3 lg:block xl:w-80">
           <FilterPanel filters={filters} onChange={setFilters} resultCount={filtered.length} />
         </aside>
         )}
@@ -76,7 +76,7 @@ function App() {
         {view !== 'home' && (
         <button
           onClick={() => setMobileFiltersOpen(true)}
-          className="fixed bottom-4 left-4 z-[900] inline-flex items-center gap-2 rounded-full bg-ink-700 px-4 py-2.5 text-sm font-medium text-slate-100 shadow-xl ring-1 ring-slate-400/15 lg:hidden"
+          className="fixed bottom-4 left-4 z-900 inline-flex items-center gap-2 rounded-full bg-ink-700 px-4 py-2.5 text-sm font-medium text-slate-100 shadow-xl ring-1 ring-slate-400/15 lg:hidden"
         >
           <SlidersHorizontal className="h-4 w-4" />
           Filters
@@ -85,8 +85,8 @@ function App() {
 
         {/* Mobile filter drawer */}
         {mobileFiltersOpen && (
-          <div className="fixed inset-0 z-[1000] lg:hidden">
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileFiltersOpen(false)} />
+          <div className="fixed inset-0 z-1000 lg:hidden">
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-xs" onClick={() => setMobileFiltersOpen(false)} />
             <div className="absolute left-0 top-0 h-full w-80 max-w-[85%] overflow-y-auto border-r border-ink-700 bg-ink-900 p-3 animate-slideIn">
               <div className="mb-3 flex items-center justify-between">
                 <span className="text-sm font-semibold text-slate-200">Filters</span>

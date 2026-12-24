@@ -37,6 +37,10 @@ export default defineConfig({
   ],
   build: {
     rolldownOptions: {
+      // Libraries in their own file: they change rarely, so browsers can keep them cached.
+      output: {
+        codeSplitting: { groups: [{ name: 'vendor', test: /node_modules.*\.[cm]?js$/ }] },
+      },
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         privacy: fileURLToPath(new URL('./privacy.html', import.meta.url)),

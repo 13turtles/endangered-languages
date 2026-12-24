@@ -37,7 +37,7 @@ export function FilterPanel({ filters, onChange, resultCount }: FilterPanelProps
     !allLevelsOn || filters.region !== 'all' || filters.query.trim().length > 0;
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-ink-700/70 bg-ink-800/70 p-3.5 ring-1 ring-white/5 backdrop-blur">
+    <div className="flex flex-col gap-3 rounded-2xl border border-ink-700/70 bg-ink-800/70 p-3.5 ring-1 ring-white/5 backdrop-blur-sm">
       {/* Search */}
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
@@ -45,7 +45,7 @@ export function FilterPanel({ filters, onChange, resultCount }: FilterPanelProps
           value={filters.query}
           onChange={(e) => onChange({ ...filters, query: e.target.value })}
           placeholder="Search language, country, or family…"
-          className="w-full rounded-lg border border-ink-600/70 bg-ink-900/60 py-2 pl-9 pr-3 text-sm text-slate-200 placeholder-slate-500 outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-500/20"
+          className="w-full rounded-lg border border-ink-600/70 bg-ink-900/60 py-2 pl-9 pr-3 text-sm text-slate-200 placeholder-slate-500 outline-hidden transition focus:border-slate-500 focus:ring-2 focus:ring-slate-500/20"
         />
       </div>
 
@@ -79,7 +79,7 @@ export function FilterPanel({ filters, onChange, resultCount }: FilterPanelProps
                 style={active ? { boxShadow: `inset 0 0 0 1px ${cfg.hex}66` } : undefined}
               >
                 <span
-                  className="h-3 w-3 flex-shrink-0 rounded-full transition"
+                  className="h-3 w-3 shrink-0 rounded-full transition"
                   style={{
                     backgroundColor: active ? cfg.hex : `${cfg.hex}33`,
                     boxShadow: active ? `0 0 6px ${cfg.hex}88` : 'none',
