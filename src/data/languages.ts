@@ -465,7 +465,7 @@ const CURATED_LANGUAGES: LanguageData[] = [
     country: 'Brazil',
     coordinates: [-7.0, -62.0],
     family: 'Language Isolate',
-    characteristics: ['Tone system', 'No numerals'],
+    characteristics: ['Language Isolate', 'Tone system', 'No numerals'],
     summary:
       "Pirahã is the only surviving dialect of the Mura language, spoken along the Maici River in Amazonas, Brazil. Its use is vigorous and the community is mostly monolingual.",
     reasonsForDecline: [],

@@ -43,6 +43,19 @@ npm run dev
 
 Other scripts: `npm run build`, `npm run preview`, `npm run lint`, `npm run typecheck`.
 
+## Data checks
+
+`npm run check:data` runs on every pull request and before each deploy. It fails if entries
+contradict each other (ids, levels and labels, isolate tags, speaker sources, facts, glossary) or
+differ from the Glottolog families and levels saved in `scripts/glottolog.json`. It cannot tell
+whether a claim is true.
+
+When Glottolog publishes a release, or when you add a language with a new code, download
+[glottolog-cldf](https://github.com/glottolog/glottolog-cldf) and run
+`npm run update:glottolog -- <path to its cldf folder> <version>`.
+Once a year, also check speaker figures, summaries and source links by hand, then update
+`LAST_CHECKED` in `src/data/types.ts`.
+
 Pull requests run lint, type-check and build (`.github/workflows/ci.yml`). Dependabot checks
 for updates (`.github/dependabot.yml`).
 
