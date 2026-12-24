@@ -48,7 +48,10 @@ export default defineConfig({
     {
       name: 'inject-urls',
       transformIndexHtml: (html) =>
-        html.replaceAll('%SITE_URL%', siteUrl).replaceAll('%REPO_URL%', repoUrl),
+        html
+          .replaceAll('%HOME_DESCRIPTION%', HOME_DESCRIPTION)
+          .replaceAll('%SITE_URL%', siteUrl)
+          .replaceAll('%REPO_URL%', repoUrl),
     },
     {
       name: 'sitemap',
