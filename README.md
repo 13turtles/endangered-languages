@@ -31,7 +31,7 @@ Needs a recent browser (Safari 16.4+, Chrome 111+, Firefox 128+).
 
 ## Develop
 
-Requires Node 22.12 or newer.
+Requires Node 22.13 or newer.
 
 ```bash
 npm install
