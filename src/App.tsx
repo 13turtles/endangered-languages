@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { LANGUAGES } from '@/data/languages';
+import { HOME_TITLE, PAGES, pathFor, viewFromPath } from '@/lib/routes';
 import { EGIDS_ORDER } from '@/data/types';
 import type { LanguageData } from '@/data/types';
 import { Header, type ViewMode, type Theme } from '@/components/Header';
@@ -12,13 +13,14 @@ import { HomeView } from '@/components/HomeView';
 import { SlidersHorizontal, X } from 'lucide-react';
 
 
-const viewFromHash = (): ViewMode => {
-  const h = window.location.hash.slice(1);
-  return h === 'map' || h === 'list' || h === 'analytics' ? h : 'home';
-};
+// Links shared before each view had its own page look like /#map.
+const oldHash = window.location.hash.slice(1);
+if (oldHash === 'map' || oldHash === 'list' || oldHash === 'analytics') {
+  window.history.replaceState(null, '', pathFor(oldHash, window.location.pathname));
+}
 
 function App() {
-  const [view, setViewState] = useState<ViewMode>(viewFromHash);
+  const [view, setViewState] = useState<ViewMode>(() => viewFromPath(window.location.pathname));
   const [theme, setTheme] = useState<Theme>('light');
   const [selected, setSelected] = useState<LanguageData | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -30,13 +32,18 @@ function App() {
   });
 
   useEffect(() => {
-    const onHashChange = () => setViewState(viewFromHash());
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const onPopState = () => setViewState(viewFromPath(window.location.pathname));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  useEffect(() => {
+    document.title = view === 'home' ? HOME_TITLE : PAGES[view].title;
+  }, [view]);
+
+  // Switches view without reloading, so filters and theme are kept.
   const setView = (v: ViewMode) => {
-    window.location.hash = v === 'home' ? '' : v;
+    if (v !== view) window.history.pushState(null, '', pathFor(v, window.location.pathname));
     setViewState(v);
   };
 

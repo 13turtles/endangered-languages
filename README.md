@@ -21,6 +21,8 @@ fading and who is bringing them back. Inspired by Sophia Smith Galer's book
 ## Tech
 
 React 19, TypeScript, Vite 8, Tailwind CSS 4 and Leaflet. Fully static, no backend.
+`map/`, `grid/` and `analytics/` are real pages, generated from `index.html` at build time
+(titles and descriptions are in `src/lib/routes.ts`).
 Needs a recent browser (Safari 16.4+, Chrome 111+, Firefox 128+).
 
 ## Develop

@@ -1,6 +1,8 @@
-import { Map, Globe2, BarChart3, ExternalLink } from 'lucide-react';
+import { Map, Globe2, BarChart3, ExternalLink, ArrowRight } from 'lucide-react';
 import { EGIDS_CONFIG, EGIDS_ORDER } from '@/data/types';
 import type { ViewMode } from '@/components/Header';
+import { pathFor, rootPath } from '@/lib/routes';
+import { SpeechBubbles } from '@/components/SpeechBubbles';
 
 const REPO_URL = import.meta.env.VITE_REPO_URL;
 
@@ -13,28 +15,36 @@ const CARDS = [
 export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v: ViewMode) => void }) {
   return (
     <div className="mx-auto max-w-3xl pb-10">
-      <section className="py-6 sm:py-10">
-        <h2 className="font-serif text-3xl font-semibold leading-tight text-slate-100 sm:text-4xl sm:leading-10">
-          Some words are on their last legs. Come meet them.
-        </h2>
-        <p className="mt-3 text-base leading-relaxed text-slate-300">
-          {count} languages that are threatened, fading, asleep or gone: who speaks them, what happened,
-          and who is bringing them back.
-        </p>
+      <section className="flex flex-col-reverse items-center gap-6 py-6 sm:flex-row sm:py-10">
+        <div className="min-w-0 flex-1">
+          <h2 className="font-serif text-3xl font-semibold leading-tight text-slate-100 sm:text-4xl sm:leading-10">
+            Some words are on their last legs. Come meet them.
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-slate-300">
+            {count} languages that are threatened, fading, asleep or gone: who speaks them, what happened,
+            and who is bringing them back.
+          </p>
+        </div>
+        <SpeechBubbles />
       </section>
 
       <nav aria-label="Explore" className="grid gap-3 sm:grid-cols-3">
         {CARDS.map(({ view, title, text, icon: Icon }) => (
           <a
             key={view}
-            href={`#${view}`}
+            href={pathFor(view, window.location.pathname)}
             onClick={(e) => {
+              // Leave new-tab and new-window clicks to the browser.
+              if (e.metaKey || e.ctrlKey || e.shiftKey) return;
               e.preventDefault();
               onNavigate(view);
             }}
-            className="rounded-2xl border border-ink-700 bg-ink-800 p-4 transition hover:-translate-y-0.5 hover:shadow-lg"
+            className="group rounded-2xl border border-ink-700 bg-ink-800 p-4 transition hover:-translate-y-0.5 hover:border-orange-500/60 hover:shadow-lg"
           >
-            <Icon className="h-6 w-6 text-orange-500" />
+            <div className="flex items-center justify-between">
+              <Icon className="h-6 w-6 text-orange-500" />
+              <ArrowRight className="h-5 w-5 text-slate-400 transition group-hover:translate-x-1 group-hover:text-orange-500" />
+            </div>
             <div className="mt-2 font-serif text-lg font-semibold text-slate-100">{title}</div>
             <p className="mt-1 text-sm text-slate-400">{text}</p>
           </a>
@@ -53,15 +63,26 @@ export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v:
       </section>
 
       <section className="mt-8">
-        <h3 className="mb-3 font-serif text-base font-semibold text-slate-100">How endangered is it?</h3>
+        <h3 className="mb-3 font-serif text-base font-semibold text-slate-100">What does endangered language mean?</h3>
           <p className="text-sm leading-relaxed text-slate-300">
             The{' '}
             <strong className="text-slate-100">
               Expanded Graded Intergenerational Disruption Scale (EGIDS)
             </strong>{' '}
-            was developed by linguists M. Paul Lewis and Gary F. Simons in 2010 to classify the
-            world's languages by how effectively they are passed down between generations. It is
-            used by <em>Ethnologue</em> to assess how close a language is to extinction.
+            was developed by linguists M. Paul Lewis and Gary F. Simons to classify the
+            world's languages by how effectively they are passed down between generations (Lewis
+            &amp; Simons, 2010, <em>Assessing endangerment</em>). It is used by <em>Ethnologue</em>{' '}
+            to assess how close a language is to extinction.{' '}
+            <a
+              className="underline hover:text-slate-100"
+              href="https://en.wikipedia.org/wiki/Expanded_Graded_Intergenerational_Disruption_Scale"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Learn more
+              <ExternalLink className="ml-1 inline h-3 w-3" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-300">
             This atlas focuses on levels{' '}
@@ -125,7 +146,7 @@ export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v:
             <a className="underline hover:text-slate-200" href="https://www.unesco.org/languages-atlas/" target="_blank" rel="noopener noreferrer">UNESCO Atlas of the World&rsquo;s Languages in Danger</a>.
             Map tiles &copy; OpenStreetMap contributors, loaded from OpenStreetMap&rsquo;s servers
             (your IP address is shared with them when the map loads). See the{' '}
-            <a className="underline hover:text-slate-200" href="./privacy.html">privacy notice</a>.
+            <a className="underline hover:text-slate-200" href={`${rootPath(window.location.pathname)}privacy.html`}>privacy notice</a>.
           </p>
       </section>
 
@@ -142,21 +163,6 @@ export function HomeView({ count, onNavigate }: { count: number; onNavigate: (v:
             <ExternalLink className="ml-1 inline h-3 w-3" />
           </a>
           . Not affiliated with the author or publisher.
-        </p>
-        <p className="mt-2">
-          EGIDS: Lewis, M. P. &amp; Simons, G. F. (2010), Assessing endangerment.{' '}
-          <a
-            className="underline hover:text-slate-300"
-            href="https://en.wikipedia.org/wiki/Expanded_Graded_Intergenerational_Disruption_Scale"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn more
-          </a>
-          {' · '}
-          <a className="underline hover:text-slate-300" href="./privacy.html">
-            Privacy
-          </a>
         </p>
       </footer>
     </div>

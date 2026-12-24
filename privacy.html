@@ -3,68 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'self'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'"
     />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23c2410c'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate(3 3) scale(.75)'%3E%3Cpath d='M7.9 20A9 9 0 1 0 4 16.1L2 22Z'/%3E%3Cpath d='M15.8 9.2a2.5 2.5 0 0 0-3.5 0l-.3.4-.35-.3a2.42 2.42 0 1 0-3.2 3.6l3.6 3.5 3.6-3.5c1.2-1.2 1.1-2.7.2-3.7'/%3E%3C/g%3E%3C/svg%3E" />
     <title>Privacy notice — Endangered Tongues</title>
-    <style>
-      :root { color-scheme: light dark; }
-      body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; font: 1rem/1.6 system-ui, sans-serif; }
-      h1, h2 { line-height: 1.25; }
-      h2 { font-size: 1.15rem; margin-top: 2rem; }
-    </style>
+    <script type="module" src="/src/privacy.ts"></script>
   </head>
   <body>
-    <p><a href="./">&larr; Back to the atlas</a></p>
-    <h1>Privacy notice</h1>
-    <p>Last updated: 24 December 2026</p>
+    <header class="border-b border-ink-700/80 bg-ink-900/80">
+      <div class="mx-auto max-w-[1600px] px-4 py-3 sm:px-6">
+        <a href="./" class="inline-flex items-center gap-3">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-orange-600 to-red-700 shadow-xs">
+            <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+              <path d="M7.828 13.07A3 3 0 0 1 12 8.764a3 3 0 0 1 5.004 2.224 3 3 0 0 1-.832 2.083l-3.447 3.62a1 1 0 0 1-1.45-.001z" />
+            </svg>
+          </span>
+          <span>
+            <span class="block font-serif text-lg font-semibold leading-tight text-slate-100 sm:text-xl sm:leading-7">Endangered Tongues</span>
+            <span class="block text-xs text-slate-400">Last words? Not while we&rsquo;re still talking.</span>
+          </span>
+        </a>
+      </div>
+    </header>
 
-    <h2>Who is responsible</h2>
-    <p>
-      Anna-Barbara Merkel is responsible for this website. To get in touch, open an issue on the
-      <a href="%REPO_URL%/issues">project&rsquo;s GitHub page</a>. Issues are public, so please do
-      not include personal information in them.
-    </p>
+    <main class="mx-auto max-w-3xl px-3 pb-10 sm:px-4">
+      <div class="py-6 sm:py-10">
+        <h1 class="font-serif text-3xl font-semibold leading-tight text-slate-100 sm:text-4xl sm:leading-10">Privacy notice</h1>
+        <p class="mt-3 text-sm text-slate-400">Last updated: 24 December 2026</p>
+      </div>
 
-    <h2>What this site does not do</h2>
-    <p>
-      The site has no accounts, forms, advertising or analytics. Its own code sets no cookies and
-      stores nothing in your browser.
-    </p>
+      <div class="space-y-3 text-sm leading-relaxed text-slate-300">
+        <section class="rounded-2xl border border-ink-700 bg-ink-800 p-4">
+          <h2 class="font-serif text-base font-semibold text-slate-100">Who is responsible</h2>
+          <p class="mt-2">
+            Anna-Barbara Merkel is responsible for this website. To get in touch, open an issue on the
+            <a class="underline hover:text-slate-100" href="%REPO_URL%/issues">project&rsquo;s GitHub page</a>. Issues are public, so please do
+            not include personal information in them.
+          </p>
+        </section>
+        <section class="rounded-2xl border border-ink-700 bg-ink-800 p-4">
+          <h2 class="font-serif text-base font-semibold text-slate-100">What this site does not do</h2>
+          <p class="mt-2">
+            The site has no accounts, forms, advertising or analytics. Its own code sets no cookies and
+            stores nothing in your browser.
+          </p>
+        </section>
+        <section class="rounded-2xl border border-ink-700 bg-ink-800 p-4">
+          <h2 class="font-serif text-base font-semibold text-slate-100">Hosting: GitHub Pages</h2>
+          <p class="mt-2">
+            The site is hosted on GitHub Pages. GitHub receives technical data such as your IP address
+            when you visit, and logs it for security purposes. See the
+            <a class="underline hover:text-slate-100" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.
+          </p>
+        </section>
+        <section class="rounded-2xl border border-ink-700 bg-ink-800 p-4">
+          <h2 class="font-serif text-base font-semibold text-slate-100">Map tiles: OpenStreetMap</h2>
+          <p class="mt-2">
+            The map images are loaded directly from the servers of the OpenStreetMap Foundation. When the
+            map loads, your browser sends them your IP address, browser details, the address of this site
+            and which map areas you view. See the
+            <a class="underline hover:text-slate-100" href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation Privacy Policy</a>.
+          </p>
+        </section>
+        <section class="rounded-2xl border border-ink-700 bg-ink-800 p-4">
+          <h2 class="font-serif text-base font-semibold text-slate-100">Legal basis and transfers</h2>
+          <p class="mt-2">
+            Where the EU General Data Protection Regulation (GDPR) applies, this processing is based on
+            the legitimate interest in delivering a working, secure website with a map (Art. 6(1)(f)
+            GDPR). The providers above may process data outside your country, including in the United
+            States.
+          </p>
+        </section>
+        <section class="rounded-2xl border border-ink-700 bg-ink-800 p-4">
+          <h2 class="font-serif text-base font-semibold text-slate-100">Your rights</h2>
+          <p class="mt-2">
+            Under the GDPR you may ask for access to, correction or deletion of your personal data, ask
+            for its processing to be restricted, object to the processing, and complain to a data
+            protection supervisory authority.
+          </p>
+        </section>
+        <section class="rounded-2xl border border-ink-700 bg-ink-800 p-4">
+          <h2 class="font-serif text-base font-semibold text-slate-100">Links to other sites</h2>
+          <p class="mt-2">Other websites linked from the atlas have their own privacy practices.</p>
+        </section>
+      </div>
 
-    <h2>Hosting: GitHub Pages</h2>
-    <p>
-      The site is hosted on GitHub Pages. GitHub receives technical data such as your IP address
-      when you visit, and logs it for security purposes. See the
-      <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.
-    </p>
-
-    <h2>Map tiles: OpenStreetMap</h2>
-    <p>
-      The map images are loaded directly from the servers of the OpenStreetMap Foundation. When the
-      map loads, your browser sends them your IP address, browser details, the address of this site
-      and which map areas you view. See the
-      <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation Privacy Policy</a>.
-    </p>
-
-    <h2>Legal basis and transfers</h2>
-    <p>
-      Where the EU General Data Protection Regulation (GDPR) applies, this processing is based on
-      the legitimate interest in delivering a working, secure website with a map (Art. 6(1)(f)
-      GDPR). The providers above may process data outside your country, including in the United
-      States.
-    </p>
-
-    <h2>Your rights</h2>
-    <p>
-      Under the GDPR you may ask for access to, correction or deletion of your personal data, ask
-      for its processing to be restricted, object to the processing, and complain to a data
-      protection supervisory authority.
-    </p>
-
-    <h2>Links to other sites</h2>
-    <p>Other websites linked from the atlas have their own privacy practices.</p>
+      <footer class="mt-8 border-t border-ink-700 pt-4 text-xs text-slate-500">
+        <a class="underline hover:text-slate-300" href="./">&larr; Back to the atlas</a>
+      </footer>
+    </main>
   </body>
 </html>
