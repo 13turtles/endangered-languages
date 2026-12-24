@@ -1,6 +1,7 @@
 import { Globe2, Map, BarChart3, MessageCircleHeart, Sun, Moon, Home } from 'lucide-react';
 import { EGIDS_CONFIG, EGIDS_ORDER } from '@/data/types';
 import type { LanguageData } from '@/data/types';
+import { rootPath } from '@/lib/routes';
 import { formatCompact, countByLevel, totalSpeakers } from '@/lib/stats';
 
 export type ViewMode = 'home' | 'map' | 'list' | 'analytics';
@@ -37,7 +38,7 @@ export function Header({
     <header className="border-b border-ink-700/80 bg-ink-900/80 backdrop-blur-md sticky top-0 z-1000">
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6">
         {/* Title row */}
-        <div className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3 py-3">
           <button onClick={() => onViewChange('home')} className="flex items-center gap-3 text-left">
             <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-orange-600 to-red-700 shadow-xs">
               <MessageCircleHeart className="h-6 w-6 text-white" />
@@ -110,7 +111,7 @@ export function Header({
           <div className="ml-auto flex items-center gap-1.5 text-slate-400">
             <span className="font-mono text-slate-200">{filteredCount}</span>
             <span>shown</span>
-            <a href="./privacy.html" className="ml-3 underline hover:text-slate-200">
+            <a href={`${rootPath(window.location.pathname)}privacy.html`} className="ml-3 underline hover:text-slate-200">
               Privacy
             </a>
           </div>
