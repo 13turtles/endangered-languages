@@ -6,8 +6,14 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    cooldown:
+      # Give major versions a month to settle before proposing them.
+      semver-major-days: 30
     groups:
-      # One PR for all non-major bumps keeps the noise down.
+      # The fonts are released together, so update them together (majors included).
+      fonts:
+        patterns: ["@fontsource-variable/*"]
+      # One PR for all other non-major bumps keeps the noise down.
       minor-and-patch:
         update-types: [minor, patch]
 
