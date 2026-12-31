@@ -1,11 +1,13 @@
 // Writes src/data/short-languages.ts: entries without researched text, built only from
 // Glottolog and ELCat (both CC BY 4.0). A language qualifies only when both rate it at the same
 // level. Each macro-area and level is filled up to 30%, counting the hand-written entries first.
+// Short entries already published stay as long as they qualify, so that their pages do not vanish.
 //
 //   npm run generate:short -- <Glottolog cldf folder> <ELCat cldf folder>
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CURATED_LANGUAGES } from '../src/data/languages.ts';
+import { SHORT_LANGUAGES } from '../src/data/short-languages.ts';
 import { slugify } from '../src/lib/slug.ts';
 import { readCsv } from './csv.ts';
 
@@ -125,6 +127,7 @@ function contradicts(status: number, count: number) {
 }
 
 const written = new Set(CURATED_LANGUAGES.map((l) => l.glottocode));
+const published = new Set(SHORT_LANGUAGES.map((l) => l.glottocode));
 const cells = new Map<string, { area: string; status: number; codes: string[] }>();
 for (const [code, l] of glottolog) {
   const status = aes.get(code) ?? 0;
@@ -149,8 +152,14 @@ for (const { area, status, codes } of cells.values()) {
         !tooManySpeakers(c, status)
       );
     })
-    .sort((a, b) => (EDITIONS[b] ?? 0) - (EDITIONS[a] ?? 0) || a.localeCompare(b));
-  picked.push(...agreed.slice(0, needed).map((code) => ({ code, status, area })));
+    .sort(
+      (a, b) =>
+        Number(published.has(b)) - Number(published.has(a)) ||
+        (EDITIONS[b] ?? 0) - (EDITIONS[a] ?? 0) ||
+        a.localeCompare(b),
+    );
+  const kept = agreed.filter((c) => published.has(c)).length;
+  picked.push(...agreed.slice(0, Math.max(needed, kept)).map((code) => ({ code, status, area })));
   if (needed > agreed.length) short.set(area, (short.get(area) ?? 0) + needed - agreed.length);
 }
 

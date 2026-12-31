@@ -68,7 +68,8 @@ to extinct. The aim is to cover 30% of each world area and endangerment level. T
 - **Short entries** are generated into `src/data/short-languages.ts` (do not edit it) where Glottolog and
   ELCat give the same level. They hold name, level, family, country and map position, plus ELCat's
   preferred speaker figure where it is a plain number or range and does not contradict the level. Where too few
-  languages pass that rule, the 30% aim is not reached.
+  languages pass that rule, the 30% aim is not reached. Short entries already published are kept as long as they
+  qualify, so new full entries do not push them out.
 
 To regenerate, pass the folders of the two CLDF downloads, then update the Glottolog reference:
 

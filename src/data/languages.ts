@@ -3002,8 +3002,13 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Language Isolate',
     characteristics: ['Language Isolate', 'SOV word order'],
     summary:
-      "Ongota is spoken in one small village in south-western Ethiopia, where most people have adopted the Tsamai language instead. Its classification is disputed; Glottolog treats it as an isolate.",
-    reasonsForDecline: [],
+      "Ongota is spoken in one small village in south-western Ethiopia, where most people have adopted the Tsamai language instead. Its classification is disputed; Glottolog treats it as an isolate. In 2012, 12 elderly native speakers were left among 115 Ongota.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "The Ongota have shifted to Tsamai, the majority language of the area.",
+      },
+    ],
   },
   {
     id: 'lakota',
@@ -3212,7 +3217,12 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: ['Language Isolate', 'Reduplication'],
     summary:
       "Tiwi is spoken on the Tiwi Islands off northern Australia. Children still learn it, but younger people speak a simpler form than the traditional, polysynthetic Tiwi of older speakers.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Children and young people mix many English loanwords into everyday Tiwi.",
+      },
+    ],
   },
   {
     id: 'gooniyandi',
@@ -3912,8 +3922,10 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European, Romance',
     characteristics: ['Vowel length contrast'],
     summary:
-      "Friulian is a Rhaeto-Romance language spoken mainly in the historical region of Friuli in north-eastern Italy.",
+      "Friulian is a Rhaeto-Romance language spoken mainly in the historical region of Friuli in north-eastern Italy. It has never been the main official language: laws were written in Latin, then Venetian and finally Italian.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "Interest in Friulian revived in the 20th century, and Italy has protected it by law since 1999. There are an online newspaper, bands, theatre groups and films.",
   },
   {
     id: 'ladin',
@@ -4034,7 +4046,14 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: [],
     summary:
       "Picard is a Romance language of the far north of France and part of Hainaut in Belgium, one of the northern group that includes French. UNESCO rates it severely endangered.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "France recognises only French as an official language. Apart from a few single courses, Picard is not taught in French schools.",
+      },
+    ],
+    revitalizationEfforts:
+      "The French Community of Belgium has recognised Picard as a regional language since 1990.",
   },
   {
     id: 'ingrian',
@@ -4104,7 +4123,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Uralic, Permic',
     characteristics: [],
     summary:
-      "Komi-Permyak is a Uralic language of the Perm region of Russia, one of the two main forms of Komi and related to Udmurt.",
+      "Komi-Permyak is a Uralic language of the Perm region of Russia, one of the two main forms of Komi and related to Udmurt. In the 1920s the Soviet authorities introduced the name Komi-Permyak, which many speakers dislike. They simply call their language Komi.",
     reasonsForDecline: [],
   },
   {
@@ -4247,8 +4266,17 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European, Romance',
     characteristics: [],
     summary:
-      "Istro-Romanian is an Eastern Romance language spoken in a few villages of the Istrian peninsula in Croatia and by a diaspora.",
-    reasonsForDecline: [],
+      "Istro-Romanian is an Eastern Romance language spoken in a few villages of the Istrian peninsula in Croatia and by a diaspora. Fewer than 500 speakers are thought to remain. UNESCO rates it severely endangered.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Its speakers have gradually been absorbed by neighbouring groups. In 1926 there were still an estimated 3,000.",
+      },
+      {
+        category: 'Urbanization',
+        description: "After the Second World War many left for nearby towns or emigrated from communist Yugoslavia.",
+      },
+    ],
   },
   {
     id: 'pite-saami',
@@ -4267,8 +4295,10 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Uralic, Sámi',
     characteristics: [],
     summary:
-      "Pite Sámi was traditionally spoken in Sweden and Norway, and is now found almost only on the Swedish side, along the Pite River.",
+      "Pite Sámi was traditionally spoken in Sweden and Norway, and is now found almost only on the Swedish side, along the Pite River. Only about 25 to 50 native speakers are left.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "A Pite Sámi dictionary with spelling rules came out in 2016, and an official spelling was approved in 2019.",
   },
   {
     id: 'krymchak',
@@ -4317,7 +4347,12 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: [],
     summary:
       "Megleno-Romanian is an Eastern Romance language spoken in a few villages of the Moglena region on the border of Greece and North Macedonia, and by emigrants from them.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'War & Conflict',
+        description: "In the 1920s Muslim speakers from one village were moved to Turkey in the population exchange with Greece.",
+      },
+    ],
   },
   {
     id: 'ume-saami',
@@ -4338,6 +4373,8 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     summary:
       "Ume Sámi is a Sámi language of Sweden, formerly spoken in Norway too, mainly along the Ume River.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "Ume Sámi was the first Sámi language to be written extensively, thanks to a church school that opened in Lycksele in 1632. It has had an official spelling since 2010, last revised in 2016.",
   },
   {
     id: 'livvi',
@@ -4383,6 +4420,8 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     summary:
       "Ludic is a Finnic variety near Lake Onega in Russia, transitional between Karelian and Veps. A few children are among its speakers.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "A first proper primer, with a short grammar and a small dictionary, was published in 2003.",
   },
   {
     id: 'arbereshe',
@@ -4428,7 +4467,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Nakh-Daghestanian',
     characteristics: ['Ergative alignment', 'Gendered noun classes'],
     summary:
-      "Archi is spoken in Archib and six smaller villages in southern Dagestan. It is known for its unusually large number of sounds.",
+      "Archi is spoken in Archib and six smaller villages in southern Dagestan. It is known for its unusually large number of sounds. Depending on how they are counted, it has 74 to 82 consonants and 26 vowels. In theory, one verb can take more than 1.5 million forms.",
     reasonsForDecline: [],
   },
   {
@@ -4473,8 +4512,15 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European, Germanic',
     characteristics: [],
     summary:
-      "Cimbrian is a group of Upper German varieties spoken in parts of Trentino and Veneto in Italy, probably descended from a southern Bavarian dialect.",
-    reasonsForDecline: [],
+      "Cimbrian is a group of Upper German varieties spoken in parts of Trentino and Veneto in Italy, probably descended from a southern Bavarian dialect. Most people who speak Standard German, and even many Bavarians, cannot understand it.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Italian is used throughout the country, and neighbouring Venetian has also reduced the number of speakers over the centuries.",
+      },
+    ],
+    revitalizationEfforts:
+      "Cimbrian is officially recognised in Trentino.",
   },
   {
     id: 'hinuq',
@@ -4505,15 +4551,15 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     egidsLevel: '7',
     egidsLabel: 'Shifting',
     levelSource: "Glottolog 5.4 endangerment status",
-    speakerCount: 1700,
-    speakerSource: "ELCat: 1,700 (year not given)",
+    speakerCount: 725,
+    speakerSource: "Wikipedia: 550 to 900, stored as the midpoint (Russian figures from 2021)",
     region: 'Asia',
     country: 'Russia and United States',
     coordinates: [63.43, -170.27],
     family: 'Eskimo-Aleut',
     characteristics: ['Polysynthetic', 'Ergative alignment'],
     summary:
-      "Central Siberian Yupik is spoken on the coast of Chukotka in Russia and on St. Lawrence Island in Alaska.",
+      "Central Siberian Yupik is spoken on the coast of Chukotka in Russia and on St. Lawrence Island in Alaska. In Russia 172 people said in 2021 that they speak it, but only 92 used it in daily life. In Alaska there are an estimated 400 to 750 speakers, including some who only understand it.",
     reasonsForDecline: [],
   },
   {
@@ -4534,7 +4580,14 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: ['Ergative alignment'],
     summary:
       "Akhvakh is an Avar-Andic language of Dagestan, also spoken in one village in Azerbaijan. This entry is for its northern variety.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Speakers mostly write in Avar.",
+      },
+    ],
+    revitalizationEfforts:
+      "An alphabet was devised in the 2000s, and a newspaper has appeared in Akhvakh since.",
   },
   {
     id: 'south-estonian',
@@ -4602,7 +4655,16 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: [],
     summary:
       "Yevanic, or Judaeo-Greek, is the Greek once used by the Romaniote Jews and by Karaites of Constantinople. Only a few semi-speakers were reported in 1987.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'War & Conflict',
+        description: "Northern Greece alone had 10,000 speakers at the start of the Second World War. Only 149 survived the Holocaust.",
+      },
+      {
+        category: 'Global Dominance',
+        description: "Many Romaniotes had already joined Ladino-speaking communities or emigrated to the United States and Israel.",
+      },
+    ],
   },
   {
     id: 'arvanitika',
@@ -4622,7 +4684,12 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: [],
     summary:
       "Arvanitika is the Albanian traditionally spoken by the Arvanites of Greece, brought south by settlers in the late Middle Ages.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Speakers have been shifting to Greek, and most younger people in the community no longer speak it.",
+      },
+    ],
   },
   {
     id: 'godoberi',
@@ -4641,7 +4708,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Nakh-Daghestanian',
     characteristics: ['Gendered noun classes'],
     summary:
-      "Godoberi is an Andic language of south-western Dagestan, with two dialects, Godoberi and Zibirhali, that differ mainly in pronunciation.",
+      "Godoberi is an Andic language of south-western Dagestan, with two dialects, Godoberi and Zibirhali, that differ mainly in pronunciation. It has borrowed words from Avar, Turkish and Arabic, and Russian has influenced it strongly.",
     reasonsForDecline: [],
   },
   {
@@ -4717,7 +4784,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Nakh-Daghestanian',
     characteristics: ['Vowel harmony', 'Gendered noun classes'],
     summary:
-      "Khwarshi is a Northeast Caucasian language of the Khwarshi people in Dagestan. Estimates of the number of speakers differ widely.",
+      "Khwarshi is a Northeast Caucasian language of the Khwarshi people in Dagestan. Estimates of the number of speakers differ widely. One reason is that many Khwarshi are registered as speakers of Avar, the language they write in. It has six dialects.",
     reasonsForDecline: [],
   },
   {
@@ -4931,6 +4998,8 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     summary:
       "Herero is a Bantu language of the Herero and Mbanderu peoples in Namibia and Botswana, with small communities in Angola.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "Herero is taught in Namibian schools as a first and as a second language. It is also used on Namibian state radio.",
   },
   {
     id: 'siwi',
@@ -5084,7 +5153,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Afro-Asiatic, Berber',
     characteristics: [],
     summary:
-      "Ghomara is a Northern Berber language of the western Rif in Morocco. It is still being passed on to children.",
+      "Ghomara is a Northern Berber language of the western Rif in Morocco. It is still being passed on to children. It is similar to Senhaja Berber, but speakers of neighbouring Rifian find it hard to understand.",
     reasonsForDecline: [],
   },
   {
@@ -5168,8 +5237,13 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Afro-Asiatic, Berber',
     characteristics: [],
     summary:
-      "Senhaja Berber is a Northern Berber language of the central Rif in Morocco, spoken mainly in Al Hoceima Province.",
-    reasonsForDecline: [],
+      "Senhaja Berber is a Northern Berber language of the central Rif in Morocco, spoken mainly in Al Hoceima Province. Despite where it is spoken, it belongs to the Atlas branch of Berber. How common it is differs from tribe to tribe: some speak only Berber, others only Arabic.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "State language policy covers only the three large Berber languages of Morocco. Senhaja is missing from the census, radio, television and schools.",
+      },
+    ],
   },
   {
     id: 'tahaggart-tamahaq',
@@ -5208,7 +5282,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Afro-Asiatic, Berber',
     characteristics: [],
     summary:
-      "Ghadamès is an Eastern Berber language spoken in, and named after, an oasis town in western Libya.",
+      "Ghadamès is an Eastern Berber language spoken in, and named after, an oasis town in western Libya. Most of what is known about it was recorded by a missionary, Jacques Lanfry, in 1944 and 1945. How many people speak it today is uncertain.",
     reasonsForDecline: [],
   },
   {
@@ -5290,7 +5364,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Afro-Asiatic, Cushitic',
     characteristics: ['SOV word order'],
     summary:
-      "Burji is a Highland East Cushitic language spoken in Ethiopia south of Lake Chamo and in Kenya.",
+      "Burji is a Highland East Cushitic language spoken in Ethiopia south of Lake Chamo and in Kenya. The verb comes last in a sentence. The New Testament was published in Burji in 1993, and a collection of its proverbs is online.",
     reasonsForDecline: [],
   },
   {
@@ -5350,7 +5424,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Afro-Asiatic, Berber',
     characteristics: [],
     summary:
-      "Ouargli is a Zenati Berber language spoken in the oases of Ouargla and N'Goussa in Algeria.",
+      "Ouargli is a Zenati Berber language spoken in the oases of Ouargla and N'Goussa in Algeria. Its speakers understand several neighbouring Berber varieties and see them all as one language, which they call Twargrit.",
     reasonsForDecline: [],
   },
   {
@@ -5392,7 +5466,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Atlantic-Congo, Bantu',
     characteristics: [],
     summary:
-      "Bankon, also called Abo, is a Bantu language of the Moungo department in south-western Cameroon.",
+      "Bankon, also called Abo, is a Bantu language of the Moungo department in south-western Cameroon. According to legend, its speakers came from the Congo.",
     reasonsForDecline: [],
   },
   {
@@ -5457,7 +5531,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Uralic, Mordvinic',
     characteristics: [],
     summary:
-      "Erzya is a Uralic language of Mordovia and neighbouring regions of Russia, with diaspora communities in Armenia and Estonia.",
+      "Erzya is a Uralic language of Mordovia and neighbouring regions of Russia, with diaspora communities in Armenia and Estonia. It is one of the three official languages of Mordovia, alongside Moksha and Russian.",
     reasonsForDecline: [],
   },
   {
@@ -5499,7 +5573,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Turkic',
     characteristics: [],
     summary:
-      "Khakas is a Turkic language of Khakassia in southern Siberia. Most of its speakers also speak Russian.",
+      "Khakas is a Turkic language of Khakassia in southern Siberia. Most of its speakers also speak Russian. Of about 61,000 Khakas, 29,000 speak it. One dialect, Kamas Turk, has been extinct since the 1950s.",
     reasonsForDecline: [],
   },
   {
@@ -5571,8 +5645,10 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Language Isolate',
     characteristics: ['Language Isolate', 'Ergative alignment'],
     summary:
-      "Burushaski is a language isolate of the Burusho people of northern Gilgit-Baltistan in Pakistan, with a few hundred speakers in Kashmir.",
+      "Burushaski is a language isolate of the Burusho people of northern Gilgit-Baltistan in Pakistan, with a few hundred speakers in Kashmir. Its own name means our language. It was probably once spoken in a much larger area.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "A three-volume Burushaski and Urdu dictionary was published between 2006 and 2013 by a language academy and the University of Karachi.",
   },
   {
     id: 'svan',
@@ -5592,7 +5668,12 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: ['Ergative alignment'],
     summary:
       "Svan is a Kartvelian language of the Svaneti region of Georgia that keeps many features lost in its relatives. It has no written standard or official status.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Few young people speak it well.",
+      },
+    ],
   },
   {
     id: 'rutul',
@@ -5613,6 +5694,8 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     summary:
       "Rutul is spoken by the Rutulians in Dagestan and parts of Azerbaijan. UNESCO classes it as definitely endangered.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "Rutul is taught in the first four years of primary school in southern Russia. Textbooks for schools and universities and several dictionaries have been published.",
   },
   {
     id: 'bishnupriya-manipuri',
@@ -5651,8 +5734,10 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Sino-Tibetan, Sinitic',
     characteristics: [],
     summary:
-      "Dungan is a form of Central Plains Mandarin spoken in Kazakhstan and Kyrgyzstan by descendants of Hui who left China in the 19th century. It is written in Cyrillic.",
+      "Dungan is a form of Central Plains Mandarin spoken in Kazakhstan and Kyrgyzstan by descendants of Hui who left China in the 19th century. It is written in Cyrillic. Its first newspaper was founded in 1932 and still appears every week.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "School textbooks, dictionaries, novels and poetry have been published in Dungan. Television programmes began in the 1990s but had been stopped by 2012.",
   },
   {
     id: 'nganasan',
@@ -5739,7 +5824,14 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: ['Vowel harmony', 'Agglutinative', 'SOV word order', 'No grammatical gender'],
     summary:
       "Dolgan is a Turkic language of the Taymyr Peninsula in Russia. Its closest relative is Sakha.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "In families whose parents speak different local languages, Russian becomes the common language.",
+      },
+    ],
+    revitalizationEfforts:
+      "Dolgan has appeared in newspapers and schools since the 1960s.",
   },
   {
     id: 'koryak',
@@ -5802,6 +5894,8 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     summary:
       "Wakhi is an Eastern Iranian language of the Wakhan region in Afghanistan and Tajikistan and neighbouring parts of Pakistan and China.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "Radio Pakistan broadcasts a Wakhi programme called Voice of the Roof of the World. Since 1984 a cultural association has organised shows, music nights and festivals.",
   },
   {
     id: 'aghul',
@@ -5822,6 +5916,8 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     summary:
       "Aghul is a Lezgic language spoken by the Aghuls in southern Dagestan and Azerbaijan.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "Aghul has its own written form. It is used in schools, and textbooks and dictionaries have been published.",
   },
   {
     id: 'nanai',
@@ -5909,7 +6005,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Sino-Tibetan, Tibetic',
     characteristics: [],
     summary:
-      "Ladakhi is a Tibetic language of Ladakh in India. This entry is for the variety centred on Leh.",
+      "Ladakhi is a Tibetic language of Ladakh in India. This entry is for the variety centred on Leh. It has several dialects, and only one of them, that of the Indus valley, is tonal. Some people prefer the name Bhoti and see it as a form of Classical Tibetan.",
     reasonsForDecline: [],
   },
   {
@@ -6026,7 +6122,14 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: [],
     summary:
       "Yaghnobi is an Eastern Iranian language of the upper Yaghnob valley in Tajikistan, descended from or closely related to ancient Sogdian.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Since 2006 the government of Tajikistan has no longer paid for Yaghnobi textbooks and teachers.",
+      },
+    ],
+    revitalizationEfforts:
+      "In the 1990s a scholar adapted the Tajik alphabet to Yaghnobi and wrote textbooks for primary schools, where the language has been taught.",
   },
   {
     id: 'urum',
@@ -6070,7 +6173,16 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: [],
     summary:
       "Chulym is a critically endangered Turkic language of Siberia. Many of its few remaining speakers are elderly.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Forced Assimilation',
+        description: "Children were rounded up and sent to boarding schools, where they were not allowed to speak Chulym. After 1959 the government no longer counted the Chulym as a people of their own.",
+      },
+      {
+        category: 'Economic Displacement',
+        description: "In the 1970s the community was moved to Russian-speaking settlements.",
+      },
+    ],
   },
   {
     id: 'sarikoli',
@@ -6136,7 +6248,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Nakh-Daghestanian',
     characteristics: ['SOV word order', 'No grammatical gender'],
     summary:
-      "Udi is a Lezgic language spoken mainly in Azerbaijan and Russia. An earlier form is believed to have been the main language of Caucasian Albania.",
+      "Udi is a Lezgic language spoken mainly in Azerbaijan and Russia. An earlier form is believed to have been the main language of Caucasian Albania. Soon after the year 700 the old language was probably used only in church. Today about 4,000 people speak Udi in the village of Nij in Azerbaijan.",
     reasonsForDecline: [],
   },
   {
@@ -6176,7 +6288,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Sino-Tibetan, Tibetic',
     characteristics: ['SOV word order', 'Evidentiality'],
     summary:
-      "Sherpa is a Tibetic language of the Sherpa people, spoken mainly in the Khumbu region of Nepal and in Sikkim in India.",
+      "Sherpa is a Tibetic language of the Sherpa people, spoken mainly in the Khumbu region of Nepal and in Sikkim in India. Smaller groups live in Bhutan and Tibet. It is mostly spoken, but is sometimes written in the Devanagari or Tibetan script.",
     reasonsForDecline: [],
   },
   {
@@ -6196,7 +6308,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European, Iranian',
     characteristics: ['Ergative alignment'],
     summary:
-      "Larestani, or Achomi, is a Southwestern Iranian language of southern Fars and western Hormozgan in Iran, also spoken around the Persian Gulf.",
+      "Larestani, or Achomi, is a Southwestern Iranian language of southern Fars and western Hormozgan in Iran, also spoken around the Persian Gulf. It descends from Middle Persian, and many towns have a dialect of their own.",
     reasonsForDecline: [],
   },
   {
@@ -6216,7 +6328,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Turkic',
     characteristics: [],
     summary:
-      "Southern Altai is a Turkic language of the Altai Republic in southern Siberia, partly intelligible with Northern Altai.",
+      "Southern Altai is a Turkic language of the Altai Republic in southern Siberia, partly intelligible with Northern Altai. Written Altai is based on it, but children in the north are reported to reject this standard.",
     reasonsForDecline: [],
   },
   {
@@ -6333,8 +6445,13 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Language Isolate',
     characteristics: ['Language Isolate', 'SOV word order'],
     summary:
-      "Nihali is an endangered language isolate of west-central India.",
-    reasonsForDecline: [],
+      "Nihali is spoken by about 2,500 people in a few villages in west-central India, just south of the Tapti River. No relationship to any other language has been proven. Its name goes back to a word for tiger. All speakers also know a neighbouring language such as Korku, Marathi or Hindi.",
+    reasonsForDecline: [
+      {
+        category: 'War & Conflict',
+        description: "One linguist traces its many loanwords back to a massacre of Nihalis in the early 19th century, organised by a ruler of the area.",
+      },
+    ],
   },
   {
     id: 'gurani',
@@ -6500,8 +6617,13 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Afro-Asiatic, Semitic',
     characteristics: [],
     summary:
-      "Soqotri is a Modern South Arabian language of the Socotra Archipelago in Yemen, also spoken by emigrants in the Gulf states.",
-    reasonsForDecline: [],
+      "Soqotri is a Modern South Arabian language of the Socotra Archipelago in Yemen, also spoken by emigrants in the Gulf states. It is often mistaken for a form of Arabic but is a separate Semitic language. It is rarely heard on the Yemeni mainland.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Arabic is the language of national identity in Yemen, and the government neglects Soqotri.",
+      },
+    ],
   },
   {
     id: 'alutor',
@@ -6540,7 +6662,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Turkic',
     characteristics: [],
     summary:
-      "Western Yugur is a Turkic language of the Yugur people in China. Members of the same community also speak the Mongolic Eastern Yugur.",
+      "Western Yugur is a Turkic language of the Yugur people in China. Members of the same community also speak the Mongolic Eastern Yugur. Speakers of modern Uyghur understand neither of the two. Western Yugur has kept very old features.",
     reasonsForDecline: [],
   },
   {
@@ -6560,7 +6682,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Dravidian',
     characteristics: [],
     summary:
-      "Badaga is a southern Dravidian language of the Nilgiris in Tamil Nadu, closely related to Kannada and influenced by Tamil.",
+      "Badaga is a southern Dravidian language of the Nilgiris in Tamil Nadu, closely related to Kannada and influenced by Tamil. It is the most widely spoken of the tribal languages of the Nilgiris.",
     reasonsForDecline: [],
   },
   {
@@ -6612,7 +6734,14 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: ['Vowel harmony'],
     summary:
       "Uilta, or Orok, is a Tungusic language of the Uilta people of Sakhalin in Russia.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Uilta has lacked a practical writing system and enough official support.",
+      },
+    ],
+    revitalizationEfforts:
+      "Uilta is taught in one school on Sakhalin, and new texts are being written in it. A large dictionary was published in 1981.",
   },
   {
     id: 'oirat',
@@ -6632,7 +6761,16 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: [],
     summary:
       "Oirat is the Mongolic language of the Oirats in China, the Kalmyks in Russia and communities in Mongolia. It has its own Clear Script.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Forced Assimilation',
+        description: "The Kalmyks were deported in 1943, and many of them died. Russian was then the only official language, and today almost only elderly Kalmyks speak theirs fluently.",
+      },
+      {
+        category: 'Global Dominance',
+        description: "China uses Southern Mongolian as the standard for all Mongolian, and by 2009 only two Mongolian schools were left in Xinjiang. In Mongolia the dominant Khalkha is replacing other varieties.",
+      },
+    ],
   },
   {
     id: 'kodava',
@@ -6651,8 +6789,15 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Dravidian',
     characteristics: [],
     summary:
-      "Kodava is a Dravidian language of the Kodagu (Coorg) district in southern Karnataka, India.",
-    reasonsForDecline: [],
+      "Kodava is a Dravidian language of the Kodagu (Coorg) district in southern Karnataka, India. It has two dialects and is related to Malayalam, Tamil and Tulu.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Some communities that used to speak Kodava have shifted to Malayalam or Kannada.",
+      },
+    ],
+    revitalizationEfforts:
+      "The state of Karnataka has an academy for the language. In 2022 it recommended a script designed by I. M. Muthanna in 1971 as the official one.",
   },
   {
     id: 'kumzari',
@@ -6671,7 +6816,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European, Iranian',
     characteristics: [],
     summary:
-      "Kumzari is a Southwestern Iranian language spoken on the Musandam Peninsula in northern Oman.",
+      "Kumzari is a Southwestern Iranian language spoken on the Musandam Peninsula in northern Oman. It is the only Iranian language spoken exclusively in the region of the Arabian Peninsula. Some speakers live on Larak Island in Iran, on the other side of the Strait of Hormuz.",
     reasonsForDecline: [],
   },
   {
@@ -6741,7 +6886,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Sino-Tibetan',
     characteristics: [],
     summary:
-      "Koro is spoken by the Koro-Aka people of East Kameng District in Arunachal Pradesh, India. Its place within or beside Sino-Tibetan is debated.",
+      "Koro is spoken by the Koro-Aka people of East Kameng District in Arunachal Pradesh, India. Its place within or beside Sino-Tibetan is debated. Few speakers are under 20, and most live in homes where another language is also spoken. The Koro-Aka live among the Aka, but the two languages are only distantly related.",
     reasonsForDecline: [],
   },
   {
@@ -6835,7 +6980,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Tungusic',
     characteristics: [],
     summary:
-      "Negidal is a Tungusic language of the lower Amur in the Russian Far East, particularly close to Evenki.",
+      "Negidal is a Tungusic language of the lower Amur in the Russian Far East, particularly close to Evenki. In 2002, 147 people said they spoke it, and in 2010 only 19. Researchers who visited the area between 2005 and 2007 found just three full speakers.",
     reasonsForDecline: [],
   },
   {
@@ -6855,7 +7000,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European, Iranian',
     characteristics: [],
     summary:
-      "Ormuri is an Eastern Iranian language spoken mainly in the town of Kaniguram in South Waziristan, Pakistan, with a few speakers in Afghanistan.",
+      "Ormuri is an Eastern Iranian language spoken mainly in the town of Kaniguram in South Waziristan, Pakistan, with a few speakers in Afghanistan. It has a voiceless trilled sound that the surrounding Pashto lacks.",
     reasonsForDecline: [],
   },
   {
@@ -6937,7 +7082,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Mongolic-Khitan',
     characteristics: ['Vowel harmony'],
     summary:
-      "Dagur is a Mongolic language of the Daur people, forming its own branch of the family. It has no written standard.",
+      "Dagur is a Mongolic language of the Daur people, forming its own branch of the family. It has no written standard. Under the Qing dynasty it was written in the Manchu alphabet. Today its speakers write Mongolian or Chinese instead.",
     reasonsForDecline: [],
   },
   {
@@ -7104,7 +7249,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Sino-Tibetan',
     characteristics: ['Tone system'],
     summary:
-      "Gurung is a Sino-Tibetan language of the Gurung people of Nepal, written in a modified Devanagari.",
+      "Gurung is a Sino-Tibetan language of the Gurung people of Nepal, written in a modified Devanagari. The number of speakers in Nepal rose from about 228,000 in 1991 to 326,000 in 2011.",
     reasonsForDecline: [],
   },
   {
@@ -7126,6 +7271,8 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     summary:
       "Katë is a continuum of three Nuristani dialects spoken mostly in Afghanistan, with further speakers in Pakistan's Chitral District.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "The Kata-vari dialect can be heard on the radio in Afghanistan.",
   },
   {
     id: 'anal',
@@ -7705,7 +7852,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Indo-European, Nuristani',
     characteristics: [],
     summary:
-      "Prasun is spoken in six villages of the Pârun Valley in Nuristan, Afghanistan. It is considered the most divergent of the Nuristani languages.",
+      "Prasun is spoken in six villages of the Pârun Valley in Nuristan, Afghanistan. It is considered the most divergent of the Nuristani languages. The Afghan ruler Abdur Rahman Khan forced its speakers to become Muslims in 1895, but traces of their older religion remain.",
     reasonsForDecline: [],
   },
   {
@@ -7970,7 +8117,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Dravidian',
     characteristics: [],
     summary:
-      "Duruwa is a Central Dravidian language of the Duruwa people of Odisha and Chhattisgarh in India. It is generally not written.",
+      "Duruwa is a Central Dravidian language of the Duruwa people of Odisha and Chhattisgarh in India. It is generally not written. It is also known as Parji and has at least four dialects, whose speakers understand each other.",
     reasonsForDecline: [],
   },
   {
@@ -8015,7 +8162,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Hmong-Mien',
     characteristics: ['Tone system'],
     summary:
-      "She is a Hmong-Mien language of Guangdong in southern China. Most of the more than 700,000 She people speak She Chinese, a different language.",
+      "She is a Hmong-Mien language of Guangdong in southern China. Most of the more than 700,000 She people speak She Chinese, a different language. Its speakers live in two small areas west and east of the city of Huizhou. Their name for themselves means mountain people.",
     reasonsForDecline: [],
   },
   {
@@ -8477,7 +8624,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Sino-Tibetan',
     characteristics: ['SVO word order'],
     summary:
-      "Mru is a Sino-Tibetan language of the Chittagong Hill Tracts in Bangladesh and Rakhine State in Myanmar. It has its own script, created in the 1980s.",
+      "Mru is a Sino-Tibetan language of the Chittagong Hill Tracts in Bangladesh and Rakhine State in Myanmar. It has its own script, created in the 1980s. The Mru live in the forests of the Bandarban District, where they are the second-largest tribal group.",
     reasonsForDecline: [],
   },
   {
@@ -9149,6 +9296,8 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     summary:
       "Wayuu, or Guajiro, is the most widely spoken Arawakan language. It is used by the Wayuu people of the Guajira Peninsula in Colombia and Venezuela.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "A school centre in Colombia started the first illustrated dictionary of Wayuu and Spanish to promote teaching in both languages. A dictionary of technology terms followed in 2011.",
   },
   {
     id: 'atikamekw',
@@ -12356,7 +12505,12 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: [],
     summary:
       "Kalkatungu was spoken around Mount Isa and Cloncurry in Queensland, Australia, where Europeans began to settle in the 1860s. By the mid-1960s no more than a dozen speakers remained. It also had a signed form.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "By the 1960s people in their forties could still understand some Kalkatungu, but younger people knew none.",
+      },
+    ],
   },
   {
     id: 'laghu',
@@ -12932,7 +13086,12 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: ['SVO word order', 'Reduplication'],
     summary:
       "Emae is a Polynesian language of two villages on the island of Emae in Vanuatu. It had about 150 speakers in the 1960s, fewer than today. Most of its speakers also know Nguna, Bislama, English and French.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Schools use the official languages of Vanuatu, and in a recording of a church choir people sing in Bislama.",
+      },
+    ],
   },
   {
     id: 'garrwa',
@@ -14341,6 +14500,8 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     summary:
       "Opata was spoken in the Mexican state of Sonora and in south-eastern Arizona. A traveller reported in the 1890s that the Opata had already lost their language. In a survey in 1993, 15 people in Mexico City said they spoke it, but this may not mean that it was still alive.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "The Opata Nation is working to revive the language. A foundation launched the first online Opata dictionary in 2021.",
   },
   {
     id: 'saraveca',
@@ -15125,7 +15286,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Katla-Tima',
     characteristics: ['Ergative alignment', 'Gendered noun classes'],
     summary:
-      "Tima is spoken in a few villages in the Nuba Mountains of Sudan. It has only one close relative, Katla.",
+      "Tima is spoken in a few villages in the Nuba Mountains of Sudan. It has only one close relative, Katla. Speakers call it du-murik. The name Tima, used by outsiders, comes from one of the villages.",
     reasonsForDecline: [],
   },
   {
@@ -15222,7 +15383,14 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: ['SOV word order'],
     summary:
       "Ngäbere is the language of the Ngäbe, the largest Indigenous people of Panama. Most speakers live in the semi-autonomous Comarca Ngäbe-Buglé. Since the 1950s Ngäbe have also settled in several reservations in Costa Rica.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Spanish is the dominant language, and many young people no longer learn Ngäbere. They cannot pass it on to their own children.",
+      },
+    ],
+    revitalizationEfforts:
+      "An alphabet based on the Spanish one has been developed for it.",
   },
   {
     id: 'tiriyo',
@@ -15262,7 +15430,14 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: [],
     summary:
       "Wayana is spoken where French Guiana, Suriname and Brazil meet, along rivers such as the Maroni and the Tapanahoni. In the 18th century smaller peoples weakened by disease joined the Wayana in order to survive.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "In Brazil, Wayana have lived and intermarried with the Aparai for at least a century, and the Aparai language is gaining ground.",
+      },
+    ],
+    revitalizationEfforts:
+      "Dictionaries of Wayana and Portuguese (1997) and Wayana and French (2010) have been published.",
   },
   {
     id: 'crow',
@@ -15707,8 +15882,10 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Mayan',
     characteristics: [],
     summary:
-      "Tojolabal is a Mayan language spoken around Las Margaritas in the Mexican state of Chiapas. Its name means right language.",
+      "Tojolabal is a Mayan language spoken around Las Margaritas in the Mexican state of Chiapas. Its name means right language. Older documents call it Chaneabal, four languages.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "A radio station in Las Margaritas broadcasts in Tojolabal. An official spelling for use in schools was published in 2011.",
   },
   {
     id: 'macushi',
@@ -15866,6 +16043,8 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     summary:
       "Yaqui is spoken in the Mexican state of Sonora and across the border in Arizona. Speakers can show their attitude through sounds: replacing l with r in a word expresses disapproval.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "In 2010 a university project was working to revive the language with the help of 30-year-old tapes recorded by a member of the tribe, Maria Leyva.",
   },
   {
     id: 'awa-pit',
@@ -17131,6 +17310,8 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     summary:
       "Falam Chin is spoken in Chin State in Myanmar and in north-eastern India. It grew out of the speech of several tribes who settled in the village of Falam.",
     reasonsForDecline: [],
+    revitalizationEfforts:
+      "One of its dialects, Laizo, was the first used for official Chin radio broadcasts in Myanmar.",
   },
   {
     id: 'jakun',
@@ -18697,7 +18878,12 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     characteristics: ['Gendered noun classes'],
     summary:
       "Qaqet is spoken on the Gazelle Peninsula of New Britain in Papua New Guinea. Its nouns fall into eight classes: two depend on sex and the others on shape. In the remote mountain village of Raunsepna children still grow up with it.",
-    reasonsForDecline: [],
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "In at least one less remote village Tok Pisin has become the dominant language.",
+      },
+    ],
   },
   {
     id: 'bukiyip',
@@ -20028,7 +20214,7 @@ export const CURATED_LANGUAGES: LanguageData[] = [
     family: 'Atlantic-Congo',
     characteristics: [],
     summary:
-      "Fam is spoken in a few villages in Taraba State, Nigeria. Outsiders call the language Konga. It has no close relatives within its group.",
+      "Fam is spoken in a few villages in Taraba State, Nigeria. Outsiders call the language Konga. It has no close relatives within its group. A short grammar was written in 2017.",
     reasonsForDecline: [],
   },
   {
@@ -20682,6 +20868,2080 @@ export const CURATED_LANGUAGES: LanguageData[] = [
         description: "Younger people tend to speak Indonesian and Alor Malay, which are also used for teaching in schools.",
       },
     ],
+  },
+  {
+    id: 'scots',
+    name: 'Scots',
+    autonym: 'Scots',
+    glottocode: 'scot1243',
+    wikipedia: "https://en.wikipedia.org/wiki/Scots_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1508540,
+    speakerSource: "Wikipedia: 1,508,540 able to speak it (2022 census)",
+    region: 'Europe',
+    country: 'United Kingdom',
+    coordinates: [55.89, -3.71],
+    family: 'Indo-European, Germanic',
+    characteristics: [],
+    summary:
+      "Scots is a sister language of English, spoken in the Scottish Lowlands, the Northern Isles and parts of Ulster. Both go back to Early Middle English. Robert Burns and others revived it as a literary language in the 18th and 19th centuries.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "After the Union with England, many people in authority and education discouraged its use. Scots has since been moving ever closer to English.",
+      },
+    ],
+    revitalizationEfforts:
+      "Scots is an official language of Scotland. Since the 2010s more books have been translated into it, including The Gruffalo and Harry Potter.",
+  },
+  {
+    id: 'sicilian',
+    name: 'Sicilian',
+    autonym: 'sicilianu',
+    glottocode: 'sici1248',
+    wikipedia: "https://en.wikipedia.org/wiki/Sicilian_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 4700000,
+    speakerSource: "Wikipedia: 4.7 million (2002)",
+    region: 'Europe',
+    country: 'Italy',
+    coordinates: [37.57, 14.04],
+    family: 'Indo-European, Romance',
+    characteristics: [],
+    summary:
+      "Sicilian is a Romance language spoken in Sicily and by emigrant communities, for instance in New York. It has the oldest literary tradition of the Italo-Romance languages, but no official status, not even in Sicily.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Regional Italian is taking its place, most clearly in the speech of younger people.",
+      },
+    ],
+    revitalizationEfforts:
+      "The non-profit organisation Cademia Siciliana publishes a Sicilian edition of the magazine UNESCO Courier.",
+  },
+  {
+    id: 'venetian',
+    name: 'Venetian',
+    autonym: 'vèneto',
+    glottocode: 'vene1258',
+    wikipedia: "https://en.wikipedia.org/wiki/Venetian_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 3850000,
+    speakerSource: "Wikipedia: 3.85 million (2002)",
+    region: 'Europe',
+    country: 'Italy, Brazil, Croatia and 2 more',
+    coordinates: [45.5, 12.21],
+    family: 'Indo-European, Romance',
+    characteristics: [],
+    summary:
+      "Venetian is a Romance language of north-eastern Italy, spoken mostly in Veneto. Smaller groups live in Slovenia, Croatia and Montenegro, and emigrants took it to countries such as Brazil and Argentina. It is not closely related to Venetic, the ancient language of the same region.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'ligurian',
+    name: 'Ligurian',
+    autonym: 'lìgure',
+    glottocode: 'ligu1248',
+    wikipedia: "https://en.wikipedia.org/wiki/Ligurian_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 600000,
+    speakerSource: "Wikipedia: 600,000 (2002)",
+    region: 'Europe',
+    country: 'France, Italy and Monaco',
+    coordinates: [44.08, 7.91],
+    family: 'Indo-European, Romance',
+    characteristics: [],
+    summary:
+      "Ligurian, or Genoese, is spoken in Liguria in northern Italy, on parts of the French coast, in Monaco and on two small islands off Sardinia. These places largely belonged to the old Republic of Genoa. Most speakers are thought to be elderly.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Hardly any young people still speak it well.",
+      },
+    ],
+    revitalizationEfforts:
+      "In Monaco, where it is called Monégasque, the language is a compulsory school subject.",
+  },
+  {
+    id: 'extremaduran',
+    name: 'Extremaduran',
+    autonym: 'estremeñu',
+    glottocode: 'extr1243',
+    wikipedia: "https://en.wikipedia.org/wiki/Extremaduran_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 200000,
+    speakerSource: "Wikipedia: 200,000 (1994)",
+    region: 'Europe',
+    country: 'Spain and Portugal',
+    coordinates: [39.19, -6.1],
+    family: 'Indo-European, Romance',
+    characteristics: [],
+    summary:
+      "Extremaduran is spoken in north-western Extremadura in Spain and in nearby villages of Salamanca. It shares some traits with Asturleonese. The varieties further south are seen as a transition to Spanish.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Most people in the region, even its own speakers, regard it as badly spoken Spanish. Only the oldest still speak it.",
+      },
+    ],
+    revitalizationEfforts:
+      "During the 20th century, revival efforts concentrated on recording the local ways of speaking.",
+  },
+  {
+    id: 'rusyn',
+    name: 'Rusyn',
+    autonym: 'русиньскый язык',
+    glottocode: 'rusy1239',
+    wikipedia: "https://en.wikipedia.org/wiki/Rusyn_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 70190,
+    speakerSource: "Wikipedia: 70,190 (2001 to 2013)",
+    region: 'Europe',
+    country: 'Belarus, Hungary, Poland and 3 more',
+    coordinates: [48.72, 22.96],
+    family: 'Indo-European, Balto-Slavic',
+    characteristics: [],
+    summary:
+      "Rusyn is an East Slavic language spoken mainly in the Carpathians, in western Ukraine, eastern Slovakia and south-eastern Poland. Another group lives in Serbia. Whether it is a language or a dialect is disputed.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "It is protected as a minority language in eight countries. A standard grammar and dictionary of its Polish variety, Lemko, came out in 2000.",
+  },
+  {
+    id: 'meankieli',
+    name: 'Meänkieli',
+    autonym: 'meänkieli',
+    glottocode: 'torn1244',
+    wikipedia: "https://en.wikipedia.org/wiki/Meänkieli",
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 47500,
+    speakerSource: "Wikipedia: 20,000 to 75,000, stored as the midpoint",
+    region: 'Europe',
+    country: 'Finland and Sweden',
+    coordinates: [67.25, 23.07],
+    family: 'Uralic, Finnic',
+    characteristics: [],
+    summary:
+      "Meänkieli is spoken in the far north of Sweden, mostly in the Torne River Valley. It is closely related to Finnish but is an official minority language in Sweden. Most fluent speakers are 65 or older.",
+    reasonsForDecline: [
+      {
+        category: 'Forced Assimilation',
+        description: "Schools in the area taught only in Swedish, and children were punished physically for speaking their own language, even during breaks.",
+      },
+    ],
+    revitalizationEfforts:
+      "The number of pupils learning Meänkieli in Sweden has grown considerably over the last decade.",
+  },
+  {
+    id: 'wymysorys',
+    name: 'Wymysorys',
+    autonym: 'Wymysiöeryś',
+    glottocode: 'wymy1235',
+    wikipedia: "https://en.wikipedia.org/wiki/Wymysorys",
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 20,
+    speakerSource: "Wikipedia: 20 (2017)",
+    region: 'Europe',
+    country: 'Poland',
+    coordinates: [49.92, 19.15],
+    family: 'Indo-European, Germanic',
+    characteristics: [],
+    summary:
+      "Wymysorys is a Germanic language spoken in a single town, Wilamowice in southern Poland. It may be the most endangered Germanic language of all. Nearly all of its speakers also speak Polish, and most are elderly.",
+    reasonsForDecline: [
+      {
+        category: 'Forced Assimilation',
+        description: "The language was banned, and many people stopped teaching it to their children. After the ban was lifted in 1956, Polish continued to replace it.",
+      },
+    ],
+    revitalizationEfforts:
+      "Since the early 21st century the speaker Tymoteusz Król has given lessons, recorded other speakers and worked on a standard spelling.",
+  },
+  {
+    id: 'dalmatian',
+    name: 'Dalmatian',
+    autonym: '',
+    glottocode: 'dalm1243',
+    wikipedia: "https://en.wikipedia.org/wiki/Dalmatian_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: last speaker died in 1898",
+    lastSpeaker: { year: 1898, name: 'Tuone Udaina' },
+    region: 'Europe',
+    country: 'Croatia',
+    coordinates: [42.71, 18.02],
+    family: 'Indo-European, Romance',
+    characteristics: [],
+    summary:
+      "Dalmatian was a group of Romance varieties spoken along the coast of what is now Croatia. The last known speaker, Tuone Udaina, had learned the variety called Vegliote from his grandmother and parents.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Over the centuries it gave way to Croatian and Venetian.",
+      },
+    ],
+  },
+  {
+    id: 'abkhaz',
+    name: 'Abkhaz',
+    autonym: 'аԥсшәа',
+    glottocode: 'abkh1244',
+    wikipedia: "https://en.wikipedia.org/wiki/Abkhaz_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 194710,
+    speakerSource: "Wikipedia: 194,710 (2015 to 2019)",
+    region: 'Asia',
+    country: 'Georgia, Russia and Türkiye',
+    coordinates: [43.06, 41.16],
+    family: 'Abkhaz-Adyge',
+    characteristics: ['Ergative alignment', 'Agglutinative'],
+    summary:
+      "Abkhaz is one of the official languages of Abkhazia, and descendants of emigrants speak it in countries such as Turkey, Syria and Jordan. Its closest relative is Abaza, which some consider a dialect of the same language.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "The Abkhaz language has its own day in Georgia, 27 October.",
+  },
+  {
+    id: 'chechen',
+    name: 'Chechen',
+    autonym: 'Нохчийн',
+    glottocode: 'chec1245',
+    wikipedia: "https://en.wikipedia.org/wiki/Chechen_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1762950,
+    speakerSource: "Wikipedia: about 1.76 million (2020)",
+    region: 'Europe',
+    country: 'Georgia, Kazakhstan and Russia',
+    coordinates: [43.5, 45.5],
+    family: 'Nakh-Daghestanian',
+    characteristics: [],
+    summary:
+      "Chechen is spoken in Chechnya, in neighbouring Russian republics and by communities abroad. A standard written language was created after the October Revolution. Chechen has been written in Arabic, Latin and Cyrillic letters. In 1944 the Soviet authorities destroyed almost all medieval writings from Chechnya.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'avar',
+    name: 'Avar',
+    autonym: 'авар мацӀ',
+    glottocode: 'avar1256',
+    wikipedia: "https://en.wikipedia.org/wiki/Avar_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1200000,
+    speakerSource: "Wikipedia: about 1.2 million (2021)",
+    region: 'Europe',
+    country: 'Azerbaijan, Georgia, Russia and 1 more',
+    coordinates: [41.7, 46.56],
+    family: 'Nakh-Daghestanian',
+    characteristics: ['Agglutinative', 'SOV word order'],
+    summary:
+      "Avar is spoken mainly in the mountains of Dagestan in southern Russia, and in north-western Azerbaijan. One of its own names means language of the mountains. UNESCO rates it as vulnerable.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'lezgian',
+    name: 'Lezgian',
+    autonym: 'лезги чӀал',
+    glottocode: 'lezg1247',
+    wikipedia: "https://en.wikipedia.org/wiki/Lezgian_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 630000,
+    speakerSource: "Wikipedia: 630,000 (2020)",
+    region: 'Europe',
+    country: 'Azerbaijan, Georgia, Kazakhstan and 2 more',
+    coordinates: [41.52, 47.9],
+    family: 'Nakh-Daghestanian',
+    characteristics: ['Ergative alignment', 'No grammatical gender', 'Vowel harmony', 'Agglutinative'],
+    summary:
+      "Lezgian is spoken in southern Dagestan, where it is an official language, and in northern Azerbaijan. It has 18 grammatical cases, 12 of which are still used in conversation. Unlike most of its relatives, it has no noun classes.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'lak',
+    name: 'Lak',
+    autonym: 'лакку маз',
+    glottocode: 'lakk1252',
+    wikipedia: "https://en.wikipedia.org/wiki/Lak_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 152050,
+    speakerSource: "Wikipedia: 152,050 (2010 census)",
+    region: 'Europe',
+    country: 'Azerbaijan, Georgia, Kazakhstan and 2 more',
+    coordinates: [42.13, 47.08],
+    family: 'Nakh-Daghestanian',
+    characteristics: ['Ergative alignment'],
+    summary:
+      "Lak is one of the official languages of Dagestan in southern Russia. It forms a branch of its own within the Northeast Caucasian languages.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "Lak is used for teaching in primary schools and is a subject at secondary schools and universities.",
+  },
+  {
+    id: 'ingush',
+    name: 'Ingush',
+    autonym: 'гӀалгӀай мотт',
+    glottocode: 'ingu1240',
+    wikipedia: "https://en.wikipedia.org/wiki/Ingush_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 353000,
+    speakerSource: "Wikipedia: 353,000 (2020)",
+    region: 'Europe',
+    country: 'Georgia and Russia',
+    coordinates: [43.11, 45.03],
+    family: 'Nakh-Daghestanian',
+    characteristics: [],
+    summary:
+      "Ingush is spoken in Ingushetia, Chechnya and North Ossetia in southern Russia, and by communities in countries such as Turkey and Kazakhstan. It is closely related to Chechen, and many speakers of one can understand the other.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'chuvash',
+    name: 'Chuvash',
+    autonym: 'чӑваш чӗлхи',
+    glottocode: 'chuv1255',
+    wikipedia: "https://en.wikipedia.org/wiki/Chuvash_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 738150,
+    speakerSource: "Wikipedia: 738,150 (2020 census)",
+    region: 'Europe',
+    country: 'Estonia, Kazakhstan and Russia',
+    coordinates: [55.49, 47.16],
+    family: 'Turkic',
+    characteristics: [],
+    summary:
+      "Chuvash is spoken in the Volga region of Russia, mostly in Chuvashia, where it is official. It is the only surviving language of the Oghur branch of Turkic. Its closest known relative, Bulgar, died out long ago.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Russian dominates most areas of life, and few of the children who learn Chuvash are likely to go on using it.",
+      },
+    ],
+    revitalizationEfforts:
+      "It is taught in schools and sometimes used in the media.",
+  },
+  {
+    id: 'tulu',
+    name: 'Tulu',
+    autonym: 'ತುಳು ಬಾಸೆ',
+    glottocode: 'tulu1258',
+    wikipedia: "https://en.wikipedia.org/wiki/Tulu_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1850000,
+    speakerSource: "Wikipedia: 1.85 million (2011 census)",
+    region: 'Asia',
+    country: 'India',
+    coordinates: [12.81, 75.27],
+    family: 'Dravidian',
+    characteristics: [],
+    summary:
+      "Tulu is a Dravidian language spoken around Mangaluru and Udupi in the Indian state of Karnataka, and in the far north of Kerala. The area is unofficially known as Tulu Nadu. Its first dictionary was published in 1886.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "An academy founded by the state of Karnataka in 1994 brought Tulu into schools. It started with 16 schools, and more than 33 now teach it.",
+  },
+  {
+    id: 'brahui',
+    name: 'Brahui',
+    autonym: 'براہوئی',
+    glottocode: 'brah1256',
+    wikipedia: "https://en.wikipedia.org/wiki/Brahvi_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 2700000,
+    speakerSource: "Wikipedia: 2.7 million (2023)",
+    region: 'Asia',
+    country: 'Afghanistan, Iran and Pakistan',
+    coordinates: [29.04, 66.56],
+    family: 'Dravidian',
+    characteristics: [],
+    summary:
+      "Brahui is spoken mostly in Balochistan in Pakistan. It is a Dravidian language, but its nearest relatives are far away in South India. In 2009 UNESCO counted it among the 27 endangered languages of Pakistan, at the least serious level.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "A new spelling in Latin letters is meant to standardise and develop the language.",
+  },
+  {
+    id: 'selkup',
+    name: 'Selkup',
+    autonym: 'шӧльӄумыт әты',
+    glottocode: 'selk1253',
+    wikipedia: "https://en.wikipedia.org/wiki/Selkup_languages",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 600,
+    speakerSource: "Wikipedia: about 600 (2020 census)",
+    region: 'Asia',
+    country: 'Russia',
+    coordinates: [59.94, 82.3],
+    family: 'Uralic, Samoyedic',
+    characteristics: [],
+    summary:
+      "Selkup is a group of closely related varieties spoken in Siberia, between the Ob and the Yenisei. Only some of the roughly 3,500 Selkups still speak it. The name for the language differs from dialect to dialect.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Selkup was pushed to the margins, and many Selkups shifted to another language.",
+      },
+    ],
+    revitalizationEfforts:
+      "Daria Egereva is a prominent campaigner for teaching in Selkup at schools.",
+  },
+  {
+    id: 'amis',
+    name: 'Amis',
+    autonym: 'Pangcah',
+    glottocode: 'amis1246',
+    wikipedia: "https://en.wikipedia.org/wiki/Amis_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 108000,
+    speakerSource: "Wikipedia: about 108,000 (2015)",
+    region: 'Asia',
+    country: 'Taiwan',
+    coordinates: [23.09, 121.35],
+    family: 'Austronesian',
+    characteristics: [],
+    summary:
+      "Amis is the largest of the Indigenous languages of Taiwan and is spoken along the island's east coast. Even so, few Amis under the age of 20 spoke it in 1995.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "Railway stations such as Hualien and Taitung make announcements in Amis as well as Mandarin.",
+  },
+  {
+    id: 'atayal',
+    name: 'Atayal',
+    autonym: '',
+    glottocode: 'atay1247',
+    wikipedia: "https://en.wikipedia.org/wiki/Atayal_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 85888,
+    speakerSource: "Wikipedia: 85,888 (2008)",
+    region: 'Asia',
+    country: 'Taiwan',
+    coordinates: [24.52, 121.39],
+    family: 'Austronesian',
+    characteristics: ['Gendered speech registers'],
+    summary:
+      "Atayal is an Indigenous language of Taiwan. In two of its varieties, women and men use partly different words. The Bible was published in Atayal in 2003.",
+    reasonsForDecline: [
+      {
+        category: 'Forced Assimilation',
+        description: "Under Kuomintang rule Mandarin was the only national language, and Indigenous languages were suppressed.",
+      },
+    ],
+    revitalizationEfforts:
+      "After martial law was lifted in the 1980s, Taiwan began to recognise and protect its Indigenous languages.",
+  },
+  {
+    id: 'paiwan',
+    name: 'Paiwan',
+    autonym: 'Vinuculjan',
+    glottocode: 'paiw1248',
+    wikipedia: "https://en.wikipedia.org/wiki/Paiwan_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 96334,
+    speakerSource: "Wikipedia: 96,334 first-language speakers (2014)",
+    region: 'Asia',
+    country: 'Taiwan',
+    coordinates: [22.33, 120.81],
+    family: 'Austronesian',
+    characteristics: [],
+    summary:
+      "Paiwan is an Indigenous language of southern Taiwan. In the past most people in the south of the island also spoke it as a second language. Today it is one of Taiwan's national languages.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'cia-cia',
+    name: 'Cia-Cia',
+    autonym: '바하사 찌아찌아',
+    glottocode: 'ciac1237',
+    wikipedia: "https://en.wikipedia.org/wiki/Cia-Cia_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 105000,
+    speakerSource: "Wikipedia: 105,000 (2012)",
+    region: 'Asia',
+    country: 'Indonesia',
+    coordinates: [-5.68, 122.79],
+    family: 'Austronesian, Malayo-Polynesian',
+    characteristics: [],
+    summary:
+      "Cia-Cia is spoken in the south of Buton, an island off Sulawesi in Indonesia. It is written not only in Latin letters but also in Hangul, the Korean alphabet.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "Since 2008 children in two subdistricts have learned to write Cia-Cia in Hangul. A dictionary in this script was published in 2021.",
+  },
+  {
+    id: 'chavacano',
+    name: 'Chavacano',
+    autonym: 'Chavacano',
+    glottocode: 'chav1241',
+    wikipedia: "https://en.wikipedia.org/wiki/Chavacano",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 405798,
+    speakerSource: "Wikipedia: 405,798 speakers of the Zamboanga variety (2010)",
+    region: 'Asia',
+    country: 'Philippines',
+    coordinates: [7.44, 122.19],
+    family: 'Indo-European, Romance',
+    characteristics: ['Creole', 'Reduplication'],
+    summary:
+      "Chavacano is the only Spanish-based creole in Asia. Most speakers live in and around Zamboanga City in the southern Philippines, and others in the province of Cavite near Manila.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "The Zamboanga variety has been used in schools since 2012, when the Philippines introduced teaching in the mother tongue.",
+  },
+  {
+    id: 'gorontalo',
+    name: 'Gorontalo',
+    autonym: 'Bahasa Hulontalo',
+    glottocode: 'goro1259',
+    wikipedia: "https://en.wikipedia.org/wiki/Gorontalo_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1000000,
+    speakerSource: "Wikipedia: about 1 million (2000 census)",
+    region: 'Asia',
+    country: 'Indonesia',
+    coordinates: [0.63, 122.29],
+    family: 'Austronesian, Malayo-Polynesian',
+    characteristics: [],
+    summary:
+      "Gorontalo is a major language of northern Sulawesi in Indonesia. It has taken many words from Malay, Arabic, Portuguese and Dutch.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Despite its many speakers, it is under strong pressure from varieties of Malay. Its oral literature is known by heart to only a few performers and elders.",
+      },
+    ],
+  },
+  {
+    id: 'sakizaya',
+    name: 'Sakizaya',
+    autonym: '',
+    glottocode: 'saki1247',
+    wikipedia: "https://en.wikipedia.org/wiki/Sakizaya_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 590,
+    speakerSource: "Wikipedia: 590 (2020)",
+    region: 'Asia',
+    country: 'Taiwan',
+    coordinates: [24.03, 121.53],
+    family: 'Austronesian',
+    characteristics: [],
+    summary:
+      "Sakizaya is spoken on the east coast of Taiwan. In 1878 the Sakizaya went into hiding among the Amis, and scholars long took their language for an Amis dialect. The government recognised them as a people of their own in 2007.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'mon-myanmar',
+    name: 'Mon',
+    autonym: 'ဘာသာမန်',
+    glottocode: 'monn1252',
+    wikipedia: "https://en.wikipedia.org/wiki/Mon_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1108000,
+    speakerSource: "Wikipedia: about 1.1 million (2000 to 2014)",
+    region: 'Asia',
+    country: 'Myanmar (Burma) and Thailand',
+    coordinates: [15.49, 98.12],
+    family: 'Austroasiatic',
+    characteristics: ['No tone'],
+    summary:
+      "Mon is spoken in southern Myanmar and in Thailand. Unlike Burmese and Thai, it is not a tonal language. In Thailand only 60,000 to 80,000 people of Mon descent still speak it.",
+    reasonsForDecline: [
+      {
+        category: 'Forced Assimilation',
+        description: "Many Mon were absorbed into Burmese or Thai society and now speak only those languages.",
+      },
+      {
+        category: 'War & Conflict',
+        description: "The fall of the last Mon kingdom in 1757 sped up the shift to Burmese.",
+      },
+    ],
+    revitalizationEfforts:
+      "Mon schools in Myanmar teach in the language and prepare pupils to move on to Burmese schools. They are seen as a model for teaching in the mother tongue.",
+  },
+  {
+    id: 'kokborok',
+    name: 'Kokborok',
+    autonym: 'Kokborok',
+    glottocode: 'kokb1239',
+    wikipedia: "https://en.wikipedia.org/wiki/Kokborok",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1267872,
+    speakerSource: "Wikipedia: about 1.27 million (2011)",
+    region: 'Asia',
+    country: 'Bangladesh and India',
+    coordinates: [23.19, 91.47],
+    family: 'Sino-Tibetan',
+    characteristics: ['Tone system'],
+    summary:
+      "Kokborok is spoken in the Indian state of Tripura and in nearby parts of Bangladesh. Its name combines the words for language and people. It distinguishes a high and a low tone.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "It has been taught in the schools of Tripura since the 1980s and can be studied up to doctorate level.",
+  },
+  {
+    id: 'kabyle',
+    name: 'Kabyle',
+    autonym: 'Taqbaylit',
+    glottocode: 'kaby1243',
+    wikipedia: "https://en.wikipedia.org/wiki/Kabyle_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 3000000,
+    speakerSource: "Wikipedia: about 3 million in Algeria (2004)",
+    region: 'Africa',
+    country: 'Algeria',
+    coordinates: [36.41, 4.76],
+    family: 'Afro-Asiatic, Berber',
+    characteristics: [],
+    summary:
+      "Kabyle is a Berber language spoken in Kabylia in northern Algeria. About one million more speakers are thought to live abroad. It is still strong in the villages.",
+    reasonsForDecline: [
+      {
+        category: 'Urbanization',
+        description: "In Algerian cities more and more Kabyles are shifting to Arabic.",
+      },
+    ],
+    revitalizationEfforts:
+      "In 1994 Kabyle pupils and students boycotted Algerian schools for a year to demand official recognition of Berber. It has since been taught as an optional subject.",
+  },
+  {
+    id: 'coptic',
+    name: 'Coptic',
+    autonym: 'ϯⲙⲉⲧⲣⲉⲙⲛ̀ⲭⲏⲙⲓ',
+    glottocode: 'copt1239',
+    wikipedia: "https://en.wikipedia.org/wiki/Coptic_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: no native speakers; extinct in the late 19th or early 20th century",
+    lastSpeaker: { about: 'late 19th or early 20th century' },
+    region: 'Africa',
+    country: 'Egypt',
+    coordinates: [29.47, 31.21],
+    family: 'Afro-Asiatic',
+    characteristics: [],
+    summary:
+      "Coptic is the last stage of Ancient Egyptian, spoken from the 3rd century AD. It is written in an alphabet based on Greek. Coptic churches still use it in worship every day, and some priests speak it fluently.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "After the Arab conquest of Egypt, Arabic slowly took its place.",
+      },
+      {
+        category: 'Forced Assimilation',
+        description: "The Fatimid caliph al-Hakim banned Coptic in schools, on the streets and even at home.",
+      },
+    ],
+    revitalizationEfforts:
+      "In the second half of the 20th century Pope Cyril VI of Alexandria began a church movement to revive it. Efforts continue.",
+  },
+  {
+    id: 'nobiin',
+    name: 'Nobiin',
+    autonym: 'Nòbíín',
+    glottocode: 'nobi1240',
+    wikipedia: "https://en.wikipedia.org/wiki/Nobiin",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 685000,
+    speakerSource: "Wikipedia: about 685,000 (2023 to 2024)",
+    region: 'Africa',
+    country: 'Egypt and Sudan',
+    coordinates: [22.81, 31.84],
+    family: 'Nubian',
+    characteristics: ['Tone system', 'Vowel length contrast', 'SOV word order'],
+    summary:
+      "Nobiin is spoken along the Nile in southern Egypt and northern Sudan. Its name means of the Nubians. Old Nubian is thought to be its ancestor.",
+    reasonsForDecline: [
+      {
+        category: 'Economic Displacement',
+        description: "In 1963 and 1964 many Nubians had to leave their homes for the Aswan Dam. This brought them into daily contact with Arabic.",
+      },
+      {
+        category: 'Urbanization',
+        description: "In the cities many women speak Arabic to their children and Nobiin only to their husbands.",
+      },
+    ],
+    revitalizationEfforts:
+      "There have been efforts to bring back the Old Nubian alphabet.",
+  },
+  {
+    id: 'nara-eritrea',
+    name: 'Nara',
+    autonym: 'Nara-Bana',
+    glottocode: 'nara1262',
+    wikipedia: "https://en.wikipedia.org/wiki/Nara_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 73200,
+    speakerSource: "Wikipedia: about 73,200 (2022)",
+    region: 'Africa',
+    country: 'Eritrea',
+    coordinates: [15.33, 37.5],
+    family: 'Language Isolate',
+    characteristics: ['Language Isolate'],
+    summary:
+      "Nara is spoken in western Eritrea. Some researchers link it to other languages of the region, but Glottolog finds the evidence too weak and lists it as an isolate. How endangered it is remains unclear, although one researcher warns that it is disappearing quickly.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'bube',
+    name: 'Bube',
+    autonym: 'Bohobé',
+    glottocode: 'bube1242',
+    wikipedia: "https://en.wikipedia.org/wiki/Bube_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 51000,
+    speakerSource: "Wikipedia: 51,000 (2011)",
+    region: 'Africa',
+    country: 'Equatorial Guinea',
+    coordinates: [3.54, 8.69],
+    family: 'Atlantic-Congo, Bantu',
+    characteristics: ['Tone system'],
+    summary:
+      "Bube is the language of the Bubi, once the main population of the island of Bioko in Equatorial Guinea. They brought it from the mainland more than 3,000 years ago.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "The Bubi scholar Justo Bolekia Boleká has published a dictionary and a guide to its grammar.",
+  },
+  {
+    id: 'angolar',
+    name: 'Angolar',
+    autonym: 'n\'golá',
+    glottocode: 'ango1258',
+    wikipedia: "https://en.wikipedia.org/wiki/Angolar_Creole",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 7900,
+    speakerSource: "Wikipedia: 7,900 (2019)",
+    region: 'Africa',
+    country: 'São Tomé and Príncipe',
+    coordinates: [0.11, 6.59],
+    family: 'Indo-European, Romance',
+    characteristics: ['Creole'],
+    summary:
+      "Angolar is a Portuguese-based creole spoken in the far south of the island of São Tomé. It is strongly influenced by Kimbundu, a Bantu language that many enslaved people brought from Angola. It differs considerably from Forro, the island's other creole.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'forro',
+    name: 'Forro',
+    autonym: 'forro',
+    glottocode: 'saot1239',
+    wikipedia: "https://en.wikipedia.org/wiki/Forro_Creole",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 69900,
+    speakerSource: "Wikipedia: 69,900 (1999)",
+    region: 'Africa',
+    country: 'São Tomé and Príncipe',
+    coordinates: [0.28, 6.62],
+    family: 'Indo-European, Romance',
+    characteristics: ['Creole'],
+    summary:
+      "Forro is a Portuguese-based creole that arose on the island of São Tomé during the slave trade. Its name goes back to a word for freed slaves.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Portuguese is the main language of children, and many learn Forro again only in their early 20s.",
+      },
+    ],
+  },
+  {
+    id: 'jalaa',
+    name: 'Jalaa',
+    autonym: 'bàsàrə̀n dà jàlààbè̩',
+    glottocode: 'cent2045',
+    wikipedia: "https://en.wikipedia.org/wiki/Jalaa_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: no speakers; a few elders remembered words in 1992",
+    region: 'Africa',
+    country: 'Nigeria',
+    coordinates: [9.59, 11.59],
+    family: 'Language Isolate',
+    characteristics: ['Language Isolate', 'Gendered noun classes'],
+    summary:
+      "Jalaa was spoken in north-eastern Nigeria and appears to be unrelated to any other language. Most of its words are highly unusual. In 1992 only a few elders still remembered words their parents had used.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "The descendants of its speakers now speak a dialect of the neighbouring Dikaka language.",
+      },
+    ],
+  },
+  {
+    id: 'mursi',
+    name: 'Mursi',
+    autonym: 'ሙነን',
+    glottocode: 'murs1242',
+    wikipedia: "https://en.wikipedia.org/wiki/Mursi_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 7386,
+    speakerSource: "Wikipedia: 7,386 (2007 census)",
+    region: 'Africa',
+    country: 'Ethiopia',
+    coordinates: [5.7, 36.1],
+    family: 'Surmic',
+    characteristics: [],
+    summary:
+      "Mursi is spoken by the Mursi people in the lower Omo valley in south-western Ethiopia. It is similar to Suri, spoken further west. In the 1994 census almost all Mursi gave it as their first language.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'mozabite',
+    name: 'Mozabite',
+    autonym: 'Tumẓabt',
+    glottocode: 'tumz1238',
+    wikipedia: "https://en.wikipedia.org/wiki/Mozabite_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 196000,
+    speakerSource: "Wikipedia: about 196,000 (2022)",
+    region: 'Africa',
+    country: 'Algeria',
+    coordinates: [32.5, 3.85],
+    family: 'Afro-Asiatic, Berber',
+    characteristics: [],
+    summary:
+      "Mozabite is a Berber language spoken in the seven cities of the M'zab valley in the Algerian Sahara. Its speakers belong to the Ibadi branch of Islam. They also use Algerian Arabic.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'sekele',
+    name: 'Sekele',
+    autonym: 'Sekele',
+    glottocode: 'vase1234',
+    wikipedia: "https://en.wikipedia.org/wiki/Sekele_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 15070,
+    speakerSource: "Wikipedia: 15,070 (2013 to 2019)",
+    region: 'Africa',
+    country: 'Angola and Namibia',
+    coordinates: [-18.27, 18.19],
+    family: 'Kxa',
+    characteristics: [],
+    summary:
+      "Sekele is the northern form of ǃKung. It used to be widespread in southern Angola, but the Angolan varieties are now spoken mostly by people living in northern Namibia. The name Sekele comes from a Bantu language.",
+    reasonsForDecline: [
+      {
+        category: 'War & Conflict',
+        description: "The Angolan Civil War scattered its speakers.",
+      },
+    ],
+  },
+  {
+    id: 'purepecha',
+    name: 'Purépecha',
+    autonym: 'Pʼurhépecha',
+    glottocode: 'pure1242',
+    wikipedia: "https://en.wikipedia.org/wiki/Purépecha_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 142469,
+    speakerSource: "Wikipedia: 142,469 (2020 census)",
+    region: 'Americas',
+    country: 'Mexico and United States',
+    coordinates: [19.25, -101.63],
+    family: 'Tarascan',
+    characteristics: ['Agglutinative'],
+    summary:
+      "Purépecha is spoken in the highlands of Michoacán in Mexico and was the main language of the Purépecha Empire. It has no proven relatives. A grammar and a dictionary were written as early as the 1550s.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "The number of speakers is growing, but their share of the population is falling and more and more of them are bilingual.",
+      },
+    ],
+  },
+  {
+    id: 'taino',
+    name: 'Taíno',
+    autonym: '',
+    glottocode: 'tain1254',
+    wikipedia: "https://en.wikipedia.org/wiki/Taíno_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: extinct in the 17th century",
+    lastSpeaker: { about: '17th century' },
+    region: 'Americas',
+    country: 'Puerto Rico',
+    coordinates: [18.28, -66.8],
+    family: 'Arawakan',
+    characteristics: [],
+    summary:
+      "When the Spanish arrived, Taíno was the most widely spoken language of the Caribbean. It was used in Puerto Rico, Hispaniola, eastern Cuba and other islands. Its closest relatives are probably Lokono and Wayuunaiki in South America.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "Several groups have tried to reconstruct it since the 2010s, and a dictionary of 20,000 words came out in 2023. As few records exist, linguists criticise that some projects mix sources or invent words.",
+  },
+  {
+    id: 'gullah',
+    name: 'Gullah',
+    autonym: 'Gullah',
+    glottocode: 'gull1241',
+    wikipedia: "https://en.wikipedia.org/wiki/Gullah_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 300,
+    speakerSource: "Wikipedia: 300 fluent and 5,000 semi-fluent speakers (2021)",
+    region: 'Americas',
+    country: 'United States',
+    coordinates: [33.66, -79.6],
+    family: 'Indo-European, Germanic',
+    characteristics: ['Creole'],
+    summary:
+      "Gullah is a creole spoken by African Americans on the coast of South Carolina and Georgia. It is based on varieties of English and on languages of West and Central Africa. Stories told in Gullah include the tricks of Br'er Rabbit.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "Sunn m'Cheaux, a native speaker from South Carolina, teaches the language.",
+  },
+  {
+    id: 'tuscarora',
+    name: 'Tuscarora',
+    autonym: 'Skarù·ręʔ',
+    glottocode: 'tusc1257',
+    wikipedia: "https://en.wikipedia.org/wiki/Tuscarora_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: last native speaker died in 2018",
+    lastSpeaker: { year: 2018, name: 'Howard Hill' },
+    region: 'Americas',
+    country: 'Canada and United States',
+    coordinates: [35.75, -77.6],
+    family: 'Iroquoian',
+    characteristics: ['SVO word order'],
+    summary:
+      "Tuscarora was spoken in North Carolina and later near Niagara Falls, in the state of New York and in Ontario. A single word can express an idea that takes a whole phrase in English. The last native speaker, Howard Hill, died in 2018.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "The Tuscarora School in Lewiston teaches the language from pre-kindergarten to sixth grade.",
+  },
+  {
+    id: 'kiowa',
+    name: 'Kiowa',
+    autonym: 'G̶áuid̶òᵰ:gyà',
+    glottocode: 'kiow1266',
+    wikipedia: "https://en.wikipedia.org/wiki/Kiowa_language",
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 20,
+    speakerSource: "Wikipedia: 20 (2007)",
+    region: 'Americas',
+    country: 'United States',
+    coordinates: [34.94, -98.9],
+    family: 'Kiowa-Tanoan',
+    characteristics: [],
+    summary:
+      "Kiowa is spoken in south-western Oklahoma. Its relatives are the Tanoan languages of the Pueblos, but around 1700 its speakers lived in western Montana. In 1984 about 400 people could speak it, most of them over 50.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "By the 1980s children rarely learned the language.",
+      },
+    ],
+    revitalizationEfforts:
+      "The tribe has its own language department. In 2022 the public schools of Tulsa agreed to teach Kiowa language and culture.",
+  },
+  {
+    id: 'potawatomi',
+    name: 'Potawatomi',
+    autonym: 'Bodwéwadmimwen',
+    glottocode: 'pota1247',
+    wikipedia: "https://en.wikipedia.org/wiki/Potawatomi_language",
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: null,
+    region: 'Americas',
+    country: 'Canada and United States',
+    coordinates: [40.95, -89.19],
+    family: 'Algic, Algonquian',
+    characteristics: [],
+    summary:
+      "Potawatomi was spoken around the Great Lakes, in what are now Michigan, Wisconsin and southern Ontario. In 2015 fewer than ten native speakers were left.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "Tribes in Michigan and Oklahoma are working to revive it. There are online courses, and one community runs an immersion summer camp.",
+  },
+  {
+    id: 'denaina',
+    name: 'Dena\'ina',
+    autonym: 'Denaʼina Qenaga',
+    glottocode: 'tana1289',
+    wikipedia: "https://en.wikipedia.org/wiki/Denaʼina_language",
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 5,
+    speakerSource: "Wikipedia: 5 (2020); the text of the article gives 75 to 95",
+    region: 'Americas',
+    country: 'United States',
+    coordinates: [60.47, -150.76],
+    family: 'Athabaskan-Eyak-Tlingit, Athabaskan',
+    characteristics: [],
+    summary:
+      "Dena'ina is spoken around Cook Inlet in Alaska. It is the only Athabaskan language of Alaska whose territory reaches the sea. Children no longer learn it at home.",
+    reasonsForDecline: [
+      {
+        category: 'Forced Assimilation',
+        description: "Early schools forbade pupils to speak it and often beat them for it. A whole generation of elders avoided the language as a result.",
+      },
+    ],
+    revitalizationEfforts:
+      "One project collects recordings and documents and makes them available to the community.",
+  },
+  {
+    id: 'onondaga',
+    name: 'Onondaga',
+    autonym: 'Onoñdaʼgegáʼ',
+    glottocode: 'onon1246',
+    wikipedia: "https://en.wikipedia.org/wiki/Onondaga_language",
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 50,
+    speakerSource: "Wikipedia: about 10 native speakers in New York and 40 in Ontario",
+    region: 'Americas',
+    country: 'Canada and United States',
+    coordinates: [42.92, -76.12],
+    family: 'Iroquoian',
+    characteristics: [],
+    summary:
+      "Onondaga is the language of one of the five founding nations of the Haudenosaunee, or Iroquois, League. It is spoken on the Onondaga Reservation in New York State and at Six Nations in Ontario.",
+    reasonsForDecline: [
+      {
+        category: 'Forced Assimilation',
+        description: "At the Mohawk Institute, a residential school in Ontario, children were punished for speaking it.",
+      },
+      {
+        category: 'Global Dominance',
+        description: "English is the language of power.",
+      },
+    ],
+    revitalizationEfforts:
+      "A language centre has worked for its revival since 2010. In 2015 fifteen adults began a full-time course to become teachers, and an adult programme in Canada followed in 2017.",
+  },
+  {
+    id: 'kwakwala',
+    name: 'Kwak\'wala',
+    autonym: 'Kwak̓wala',
+    glottocode: 'kwak1269',
+    wikipedia: "https://en.wikipedia.org/wiki/Kwakʼwala",
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 255,
+    speakerSource: "Wikipedia: 255 (2021 census)",
+    region: 'Americas',
+    country: 'Canada',
+    coordinates: [50.93, -127.31],
+    family: 'Wakashan',
+    characteristics: [],
+    summary:
+      "Kwak'wala is spoken around Queen Charlotte Strait on the coast of British Columbia, Canada. The Salishan languages next to it have influenced it strongly, although they are unrelated.",
+    reasonsForDecline: [
+      {
+        category: 'Forced Assimilation',
+        description: "The Canadian government suppressed the language and culture and made children attend residential schools.",
+      },
+    ],
+    revitalizationEfforts:
+      "Several recent projects aim to reverse the decline, one of them by creating a place where people of all ages speak Kwak'wala.",
+  },
+  {
+    id: 'yana',
+    name: 'Yana',
+    autonym: '',
+    glottocode: 'yana1271',
+    wikipedia: "https://en.wikipedia.org/wiki/Yana_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: extinct; the last speaker of the Yahi dialect died in 1916",
+    region: 'Americas',
+    country: 'United States',
+    coordinates: [39.28, -121.61],
+    family: 'Language Isolate',
+    characteristics: ['Language Isolate', 'Polysynthetic', 'Agglutinative', 'SVO word order'],
+    summary:
+      "Yana was spoken in north-central California and is usually considered an isolate. The last speaker of its southernmost dialect, Yahi, was Ishi, who died in 1916. When the last speakers of the other dialects died is not recorded. The linguist Edward Sapir documented the language well.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'wyandot',
+    name: 'Wyandot',
+    autonym: 'Waⁿdát',
+    glottocode: 'wyan1247',
+    wikipedia: "https://en.wikipedia.org/wiki/Wyandot_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: last native speaker died in 1972",
+    lastSpeaker: { year: 1972 },
+    region: 'Americas',
+    country: 'United States',
+    coordinates: [44.33, -77.5],
+    family: 'Iroquoian',
+    characteristics: [],
+    summary:
+      "Wyandot was last spoken mainly in Oklahoma and Ontario. It is closely related to Wendat, the language of the Huron-Wendat, but the two can no longer understand each other.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "The linguist Craig Kopris wrote a grammar and a dictionary based on older records. The Wyandotte Nation in Oklahoma offers lessons at its preschool, in local schools and online.",
+  },
+  {
+    id: 'powhatan',
+    name: 'Powhatan',
+    autonym: '',
+    glottocode: 'powh1243',
+    wikipedia: "https://en.wikipedia.org/wiki/Powhatan_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: extinct by the 1790s",
+    lastSpeaker: { about: '1790s' },
+    region: 'Americas',
+    country: 'United States',
+    coordinates: [36.99, -77.21],
+    family: 'Algic, Algonquian',
+    characteristics: ['Agglutinative'],
+    summary:
+      "Powhatan was spoken in what is now Virginia. All that is known of it comes from two word lists made around the time of the first contact with Europeans. William Strachey wrote down about 500 words, Captain John Smith only about 50.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "Linguists have reconstructed part of the language by comparing it with related ones, and descendants are trying to revive it.",
+  },
+  {
+    id: 'tehuelche',
+    name: 'Tehuelche',
+    autonym: 'aonekko ʼaʼien',
+    glottocode: 'tehu1242',
+    wikipedia: "https://en.wikipedia.org/wiki/Tehuelche_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: last speaker died in 2019",
+    lastSpeaker: { year: 2019, name: 'Dora Manchado' },
+    region: 'Americas',
+    country: 'Argentina',
+    coordinates: [-47.58, -68.32],
+    family: 'Chonan',
+    characteristics: [],
+    summary:
+      "Tehuelche was spoken by nomadic hunters in Patagonia. It was strongly influenced by Mapudungun, the language of the Mapuche. The last speaker, Dora Manchado, died in 2019.",
+    reasonsForDecline: [
+      {
+        category: 'War & Conflict',
+        description: "First the Mapuche moved in from the north, then Argentina and Chile occupied Patagonia, and many Tehuelche died in a genocide.",
+      },
+    ],
+    revitalizationEfforts:
+      "Dora Manchado was recorded by linguists before her death. Groups of Tehuelche use the material to learn the language.",
+  },
+  {
+    id: 'urarina',
+    name: 'Urarina',
+    autonym: 'kachá',
+    glottocode: 'urar1246',
+    wikipedia: "https://en.wikipedia.org/wiki/Urarina_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 3000,
+    speakerSource: "Wikipedia: 3,000 (2002)",
+    region: 'Americas',
+    country: 'Peru',
+    coordinates: [-4.44, -75.42],
+    family: 'Language Isolate',
+    characteristics: ['Language Isolate', 'OVS word order', 'Polysynthetic', 'Agglutinative'],
+    summary:
+      "Urarina is a language isolate spoken along the Chambira River in the Peruvian Amazon. Its sentences normally begin with the object and end with the subject, a very rare order.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Most bilingual schools use almost only Spanish, because few teachers speak Urarina. The way young people speak it is losing much of its grammar and vocabulary.",
+      },
+    ],
+  },
+  {
+    id: 'yanesha',
+    name: 'Yanesha\'',
+    autonym: 'Yaneshac̈h',
+    glottocode: 'yane1238',
+    wikipedia: "https://en.wikipedia.org/wiki/Yaneshaʼ_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 9830,
+    speakerSource: "Wikipedia: 9,830 (2000)",
+    region: 'Americas',
+    country: 'Peru',
+    coordinates: [-10.55, -75.31],
+    family: 'Arawakan',
+    characteristics: [],
+    summary:
+      "Yanesha' is spoken in the Pasco Region of central Peru. Its name means we the people. The older name Amuesha is also in use.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "The Living Tongues Institute has produced a talking dictionary.",
+  },
+  {
+    id: 'bororo',
+    name: 'Bororo',
+    autonym: 'Boe Wadáru',
+    glottocode: 'boro1282',
+    wikipedia: "https://en.wikipedia.org/wiki/Bororo_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1390,
+    speakerSource: "Wikipedia: 1,390 (2007)",
+    region: 'Americas',
+    country: 'Brazil',
+    coordinates: [-16.6, -55.2],
+    family: 'Bororoan',
+    characteristics: ['Agglutinative'],
+    summary:
+      "Bororo is spoken by hunters and gatherers in Mato Grosso in central Brazil. It is the only surviving language of its family. No word may contain more than one voiceless stop or similar sound, a rule that is rare among the world's languages.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'kunza',
+    name: 'Kunza',
+    autonym: 'Likanantaí',
+    glottocode: 'kunz1244',
+    wikipedia: "https://en.wikipedia.org/wiki/Kunza_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: last speakers documented in 1964",
+    lastSpeaker: { about: 'after 1964' },
+    region: 'Americas',
+    country: 'Chile',
+    coordinates: [-23, -69],
+    family: 'Language Isolate',
+    characteristics: ['Language Isolate'],
+    summary:
+      "Kunza was the language of the Atacama people in the desert of northern Chile. No relatives are known. Its name means our. The last speakers were documented in 1964.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "The Atacama people shifted to Spanish.",
+      },
+    ],
+    revitalizationEfforts:
+      "An effort to revive the language began in the 21st century.",
+  },
+  {
+    id: 'mochica',
+    name: 'Mochica',
+    autonym: 'Muchik',
+    glottocode: 'moch1259',
+    wikipedia: "https://en.wikipedia.org/wiki/Mochica_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: extinct since around 1920; a man who still remembered some of it lived until 1995",
+    lastSpeaker: { about: 'around 1920' },
+    region: 'Americas',
+    country: 'Peru',
+    coordinates: [-8.02, -79],
+    family: 'Language Isolate',
+    characteristics: ['Language Isolate'],
+    summary:
+      "Mochica was spoken on the north coast of Peru, where the Moche and Sicán cultures had flourished. It was first recorded in the 16th century. No relatives are known.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "Mochica is now taught in 38 schools by around 80 teachers. Traditional crafts such as pottery are part of the revival.",
+  },
+  {
+    id: 'plautdietsch',
+    name: 'Plautdietsch',
+    autonym: 'Plautdietsch',
+    glottocode: 'plau1238',
+    wikipedia: "https://en.wikipedia.org/wiki/Plautdietsch",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 447360,
+    speakerSource: "Wikipedia: 447,360 (2007)",
+    region: 'Americas',
+    country: 'Canada',
+    coordinates: [49.58, -109.35],
+    family: 'Indo-European, Germanic',
+    characteristics: [],
+    summary:
+      "Plautdietsch is the Low German of the Russian Mennonites. It developed in the Vistula delta in what is now Poland. From 1789 settlers took it to the Russian Empire, and later migrants carried it to other continents.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Many younger Mennonites in Canada and the United States speak only English, and in Germany many have changed to Standard German.",
+      },
+    ],
+  },
+  {
+    id: 'rotokas',
+    name: 'Rotokas',
+    autonym: 'Rotokas',
+    glottocode: 'roto1249',
+    wikipedia: "https://en.wikipedia.org/wiki/Rotokas_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 4300,
+    speakerSource: "Wikipedia: 4,300 (1981)",
+    region: 'Oceania',
+    country: 'Papua New Guinea',
+    coordinates: [-5.94, 155.15],
+    family: 'North Bougainville',
+    characteristics: ['Small phoneme inventory', 'Vowel length contrast', 'No tone'],
+    summary:
+      "Rotokas is spoken on the island of Bougainville in Papua New Guinea. Its central dialect has one of the smallest sets of consonants in the world, without any true nasal sounds such as m or n.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'moriori',
+    name: 'Moriori',
+    autonym: 'Ta Rē Moriori',
+    glottocode: 'mori1267',
+    wikipedia: "https://en.wikipedia.org/wiki/Moriori_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: last native speaker died in 1898",
+    lastSpeaker: { year: 1898, name: 'Hirawanu Tapu' },
+    region: 'Oceania',
+    country: 'New Zealand',
+    coordinates: [-44, -176.5],
+    family: 'Austronesian, Polynesian',
+    characteristics: [],
+    summary:
+      "Moriori is the language of the Chatham Islands, east of New Zealand. It split off from Māori over centuries of isolation. Unlike in Māori, words can end in a consonant.",
+    reasonsForDecline: [
+      {
+        category: 'War & Conflict',
+        description: "In 1835 two Māori groups from the mainland committed a genocide against the Moriori.",
+      },
+      {
+        category: 'Forced Assimilation',
+        description: "The survivors were forbidden to marry each other or have children, which threatened both the people and their language.",
+      },
+    ],
+    revitalizationEfforts:
+      "The Moriori began to revive it in 2001 with a database of words. A children's book in English, Māori and Moriori appeared in 2024.",
+  },
+  {
+    id: 'rotuman',
+    name: 'Rotuman',
+    autonym: 'Fäeag Rotuạm',
+    glottocode: 'rotu1241',
+    wikipedia: "https://en.wikipedia.org/wiki/Rotuman_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 7500,
+    speakerSource: "Wikipedia: 7,500 (2002)",
+    region: 'Oceania',
+    country: 'Fiji',
+    coordinates: [-12.5, 177.07],
+    family: 'Austronesian',
+    characteristics: [],
+    summary:
+      "Rotuman is spoken on the island of Rotuma, which belongs to Fiji. In many words the last vowel changes places with the consonant before it, a feature that has long interested linguists. It has borrowed many words from Samoan and Tongan.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'kosraean',
+    name: 'Kosraean',
+    autonym: 'Kosraean',
+    glottocode: 'kosr1238',
+    wikipedia: "https://en.wikipedia.org/wiki/Kosraean_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 9000,
+    speakerSource: "Wikipedia: about 9,000 (2001)",
+    region: 'Oceania',
+    country: 'Micronesia and Nauru',
+    coordinates: [5.31, 162.98],
+    family: 'Austronesian, Micronesian',
+    characteristics: ['SVO word order', 'Reduplication'],
+    summary:
+      "Kosraean is spoken on Kosrae, the easternmost island of Micronesia. The word for mine depends on the thing: one form is used for houses, another for drinks.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "Schools often teach in Kosraean in the first three grades and use both Kosraean and English after that.",
+  },
+  {
+    id: 'ngaanyatjarra',
+    name: 'Ngaanyatjarra',
+    autonym: 'Ngaanyatjarra',
+    glottocode: 'ngaa1240',
+    wikipedia: "https://en.wikipedia.org/wiki/Ngaanyatjarra_dialect",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1051,
+    speakerSource: "Wikipedia: 1,051 (2021 census)",
+    region: 'Oceania',
+    country: 'Australia',
+    coordinates: [-25.75, 127.6],
+    family: 'Pama-Nyungan',
+    characteristics: [],
+    summary:
+      "Ngaanyatjarra is a dialect of the Western Desert language of Australia. Its name simply means having ngaanya, its word for this. The neighbouring Ngaatjatjarra says ngaatja instead.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'martuthunira',
+    name: 'Martuthunira',
+    autonym: 'Martuthunira',
+    glottocode: 'mart1255',
+    wikipedia: "https://en.wikipedia.org/wiki/Martuthunira_language",
+    egidsLevel: '9',
+    egidsLabel: 'Dormant',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 0,
+    speakerSource: "Wikipedia: last fluent speaker died in 1995",
+    lastSpeaker: { year: 1995, name: 'Algy Paterson' },
+    region: 'Oceania',
+    country: 'Australia',
+    coordinates: [-20.93, 116.61],
+    family: 'Pama-Nyungan',
+    characteristics: [],
+    summary:
+      "Martuthunira was spoken in the Pilbara region of Western Australia. Its name means those who live around the Fortescue River. Most of what is known comes from its last fluent speaker, Algy Paterson, who worked with the linguist Alan Dench from 1980.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'wik-mungkan',
+    name: 'Wik-Mungkan',
+    autonym: 'Wik-Mungknh',
+    glottocode: 'wikm1247',
+    wikipedia: "https://en.wikipedia.org/wiki/Wik_Mungkan_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 952,
+    speakerSource: "Wikipedia: 952 (2021 census)",
+    region: 'Oceania',
+    country: 'Australia',
+    coordinates: [-13.98, 141.82],
+    family: 'Pama-Nyungan',
+    characteristics: [],
+    summary:
+      "Wik-Mungkan is spoken on Cape York Peninsula in Queensland, Australia. It is in better health than most languages of the area and is absorbing some of them. English borrowed the word taipan, the name of a venomous snake, from it.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "An interactive Wik-Mungkan and English dictionary is available online.",
+  },
+  {
+    id: 'niuafoou',
+    name: 'Niuafo\'ou',
+    autonym: 'Niuafoʻou',
+    glottocode: 'niua1240',
+    wikipedia: "https://en.wikipedia.org/wiki/Niuafoʻou_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1000,
+    speakerSource: "Wikipedia: 1,000",
+    region: 'Oceania',
+    country: 'Tonga',
+    coordinates: [-15.6, -175.64],
+    family: 'Austronesian, Polynesian',
+    characteristics: [],
+    summary:
+      "Niuafo'ou is spoken on the northernmost island of Tonga. It was long grouped with Uvean and Tokelauan, but recent research places it closest to Tongan.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Children learn Tongan at school, and Tongan has a growing influence on the language.",
+      },
+    ],
+    revitalizationEfforts:
+      "In 2022 campaigners called for it to be taught in the island's primary schools.",
+  },
+  {
+    id: 'antakarinya',
+    name: 'Antakarinya',
+    autonym: 'Antakirinja',
+    glottocode: 'anta1253',
+    wikipedia: "https://en.wikipedia.org/wiki/Antakarinya_language",
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 7,
+    speakerSource: "Wikipedia: 7 (2021 census)",
+    region: 'Oceania',
+    country: 'Australia',
+    coordinates: [-27.12, 134.84],
+    family: 'Pama-Nyungan',
+    characteristics: [],
+    summary:
+      "Antakarinya is an Aboriginal language of South Australia. Its name probably comes from a neighbouring language and refers to a point of the compass.",
+    reasonsForDecline: [
+      {
+        category: 'War & Conflict',
+        description: "The nuclear tests at Maralinga in the 1950s hit the Antakarinya people hard.",
+      },
+    ],
+  },
+  {
+    id: 'achagua',
+    name: 'Achagua',
+    autonym: 'Achawa',
+    glottocode: 'acha1250',
+    wikipedia: "https://en.wikipedia.org/wiki/Achagua_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 250,
+    speakerSource: "Wikipedia: 250 (2000)",
+    region: 'Americas',
+    country: 'Colombia',
+    coordinates: [4.39, -72.2],
+    family: 'Arawakan',
+    characteristics: [],
+    summary:
+      "Achagua is spoken in the Meta Department of Colombia and is similar to Piapoco. Many of its speakers also speak Piapoco or Spanish. Very few can read or write it.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'ache',
+    name: 'Aché',
+    autonym: 'Aché',
+    glottocode: 'ache1246',
+    wikipedia: "https://en.wikipedia.org/wiki/Aché_language",
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 910,
+    speakerSource: "Wikipedia: 910 (2012)",
+    region: 'Americas',
+    country: 'Paraguay',
+    coordinates: [-25.59, -56.47],
+    family: 'Tupian',
+    characteristics: [],
+    summary:
+      "Aché, also called Guayaki, is spoken in Paraguay. It has three dialects, and speakers of the one from the Ñacunday River have difficulty understanding the other two.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'andoque',
+    name: 'Andoque',
+    autonym: 'Andoké',
+    glottocode: 'ando1256',
+    wikipedia: "https://en.wikipedia.org/wiki/Andoque_language",
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 370,
+    speakerSource: "Wikipedia: 370 (2007)",
+    region: 'Americas',
+    country: 'Colombia',
+    coordinates: [-0.54, -72.09],
+    family: 'Language Isolate',
+    characteristics: ['Language Isolate', 'Tone system', 'Evidentiality'],
+    summary:
+      "Andoque is spoken in the Amazon region of Colombia and is no longer heard in Peru. There were 10,000 speakers in 1908 and only 370 a century later. Speakers mark whether they saw something themselves, heard about it or worked it out.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Most speakers have shifted to Spanish.",
+      },
+    ],
+  },
+  {
+    id: 'arhuaco',
+    name: 'Arhuaco',
+    autonym: 'Ikʉ',
+    glottocode: 'arhu1242',
+    wikipedia: "https://en.wikipedia.org/wiki/Arhuaco_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 8000,
+    speakerSource: "Wikipedia: 8,000 (2009)",
+    region: 'Americas',
+    country: 'Colombia',
+    coordinates: [10.7, -73.64],
+    family: 'Chibchan',
+    characteristics: ['SOV word order'],
+    summary:
+      "Arhuaco, or Ikʉ, is spoken in the Sierra Nevada de Santa Marta in Colombia. The language and traditional culture are very much alive, and 90 percent of its speakers know no other language.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'ashaninka',
+    name: 'Asháninka',
+    autonym: 'Asháninka',
+    glottocode: 'asha1243',
+    wikipedia: "https://en.wikipedia.org/wiki/Asháninka_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 35000,
+    speakerSource: "Wikipedia: 35,000 (2007)",
+    region: 'Americas',
+    country: 'Brazil and Peru',
+    coordinates: [-11.93, -73.91],
+    family: 'Arawakan',
+    characteristics: [],
+    summary:
+      "Asháninka is spoken in the Amazon forest of Peru and Brazil, and the community uses it actively. The older name Campa is considered derogatory. Whether its close relatives are dialects or separate languages is hard to decide.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'ayoreo',
+    name: 'Ayoreo',
+    autonym: 'Ayoreo',
+    glottocode: 'ayor1240',
+    wikipedia: "https://en.wikipedia.org/wiki/Ayoreo_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 4650,
+    speakerSource: "Wikipedia: about 4,650 (2012)",
+    region: 'Americas',
+    country: 'Bolivia and Paraguay',
+    coordinates: [-19.22, -60.22],
+    family: 'Zamucoan',
+    characteristics: [],
+    summary:
+      "Ayoreo is spoken in Paraguay and Bolivia by a people who traditionally lived by hunting, gathering and farming. Its only close relative is Chamacoco.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'camsa',
+    name: 'Camsá',
+    autonym: 'Kamëntšá',
+    glottocode: 'cams1241',
+    wikipedia: "https://en.wikipedia.org/wiki/Kamëntšá_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 4000,
+    speakerSource: "Wikipedia: 4,000 (2008)",
+    region: 'Americas',
+    country: 'Colombia',
+    coordinates: [1.15, -76.89],
+    family: 'Language Isolate',
+    characteristics: ['Language Isolate', 'Polysynthetic'],
+    summary:
+      "Camsá, or Kamëntšá, is a language isolate of the Sibundoy Valley in southern Colombia. Besides singular and plural it has a special form for two, which is unusual in the region.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'candoshi-shapra',
+    name: 'Candoshi-Shapra',
+    autonym: 'Kadoazi koko',
+    glottocode: 'cand1248',
+    wikipedia: "https://en.wikipedia.org/wiki/Candoshi-Shapra_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1120,
+    speakerSource: "Wikipedia: 1,120 (2007)",
+    region: 'Americas',
+    country: 'Peru',
+    coordinates: [-4.24, -76.93],
+    family: 'Language Isolate',
+    characteristics: ['Language Isolate'],
+    summary:
+      "Candoshi-Shapra is spoken along rivers in the Amazon region of northern Peru and is an official language there. It may be related to the extinct Chirino, of which little is known. Almost nine in ten speakers also speak Spanish.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "There is a dictionary, and the rules of its grammar have been written down.",
+  },
+  {
+    id: 'chipaya',
+    name: 'Chipaya',
+    autonym: 'Chipay taqu',
+    glottocode: 'chip1262',
+    wikipedia: "https://en.wikipedia.org/wiki/Chipaya_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1800,
+    speakerSource: "Wikipedia: 1,800 (2012)",
+    region: 'Americas',
+    country: 'Bolivia',
+    coordinates: [-18.74, -67.9],
+    family: 'Uru-Chipaya',
+    characteristics: ['Agglutinative'],
+    summary:
+      "Chipaya is spoken in Bolivia and is the last survivor of its small family, since the related Uru languages have died out. Speakers sometimes call it Puquina, but it is not related to the extinct language of that name.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Each younger generation speaks it less.",
+      },
+    ],
+  },
+  {
+    id: 'cocama',
+    name: 'Cocama-Cocamilla',
+    autonym: 'Kokáma',
+    glottocode: 'coca1259',
+    wikipedia: "https://en.wikipedia.org/wiki/Cocama_language",
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 250,
+    speakerSource: "Wikipedia: 250 in Peru (2007); the text of the article gives 2,000",
+    region: 'Americas',
+    country: 'Brazil, Colombia and Peru',
+    coordinates: [-4.5, -74],
+    family: 'Tupian',
+    characteristics: [],
+    summary:
+      "Cocama is spoken along rivers in north-eastern Peru, and by a few people in Brazil and Colombia. By 1999 the Cocamilla dialect was spoken only by people over 40.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "In 2013 people in Nauta made a children's rap video in the language with the local station Radio Ucamara. The station also runs a school that teaches it through songs and stories.",
+  },
+  {
+    id: 'culina',
+    name: 'Culina',
+    autonym: 'Madija',
+    glottocode: 'culi1244',
+    wikipedia: "https://en.wikipedia.org/wiki/Kulina_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 3900,
+    speakerSource: "Wikipedia: 3,900 (2002 to 2006)",
+    region: 'Americas',
+    country: 'Brazil and Peru',
+    coordinates: [-8.55, -70.66],
+    family: 'Arawan',
+    characteristics: ['SOV word order', 'Agglutinative', 'Gendered noun classes'],
+    summary:
+      "Culina, or Madija, is spoken in villages along several rivers in western Brazil and eastern Peru. It has two genders and, separately, two noun classes.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'iquito',
+    name: 'Iquito',
+    autonym: 'Iquito',
+    glottocode: 'iqui1243',
+    wikipedia: "https://en.wikipedia.org/wiki/Iquito_language",
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 25,
+    speakerSource: "Wikipedia: 25 (2011)",
+    region: 'Americas',
+    country: 'Peru',
+    coordinates: [-3.31, -73.97],
+    family: 'Zaparoan',
+    characteristics: [],
+    summary:
+      "Iquito is spoken in the Peruvian Amazon. Its closest living relatives are Záparo and Arabela. Only about 25 of some 500 Iquitos spoke it fluently in 2006.",
+    reasonsForDecline: [
+      {
+        category: 'Forced Assimilation',
+        description: "For decades people were under pressure to adapt to Spanish-speaking society.",
+      },
+    ],
+    revitalizationEfforts:
+      "A community project documents the language with support from the University of Texas. It is working on a dictionary and on lesson plans for young people.",
+  },
+  {
+    id: 'karuk',
+    name: 'Karuk',
+    autonym: 'Araráhih',
+    glottocode: 'karo1304',
+    wikipedia: "https://en.wikipedia.org/wiki/Karuk_language",
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 12,
+    speakerSource: "Wikipedia: 12 (2007)",
+    region: 'Americas',
+    country: 'United States',
+    coordinates: [41.82, -123.31],
+    family: 'Language Isolate',
+    characteristics: ['Language Isolate'],
+    summary:
+      "Karuk is spoken along the Klamath River in north-western California. Its name comes from the word for upriver. In 1949 there were a couple of hundred fluent speakers. By 2011 there were fewer than a dozen.",
+    reasonsForDecline: [
+      {
+        category: 'Forced Assimilation',
+        description: "Children were sent to boarding schools and told not to use their language.",
+      },
+      {
+        category: 'Economic Displacement',
+        description: "Mining polluted the river and reduced the salmon the Karuk lived on. Many died of hunger or of diseases brought by Europeans.",
+      },
+    ],
+    revitalizationEfforts:
+      "Linguists and the tribe have worked to revive it since 1949. By 2007 about 30 people spoke it as a second language.",
+  },
+  {
+    id: 'kickapoo',
+    name: 'Kickapoo',
+    autonym: '',
+    glottocode: 'kick1244',
+    wikipedia: "https://en.wikipedia.org/wiki/Kickapoo_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1106,
+    speakerSource: "Wikipedia: 1,043 in the United States (2017 to 2021) and 63 in Mexico (2020), added up",
+    region: 'Americas',
+    country: 'Mexico and United States',
+    coordinates: [41.66, -89.03],
+    family: 'Algic, Algonquian',
+    characteristics: [],
+    summary:
+      "Kickapoo is spoken in the United States and in Mexico. It is so close to the language of the Sauk and Meskwaki that it can be seen as a dialect of it.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "In 1985 the Kickapoo school in Horton, Kansas, began to teach young children in the language. A preschool of the Texas Kickapoo teaches it too.",
+  },
+  {
+    id: 'mescalero-chiricahua',
+    name: 'Mescalero-Chiricahua Apache',
+    autonym: 'Ndee bizaa',
+    glottocode: 'mesc1238',
+    wikipedia: "https://en.wikipedia.org/wiki/Mescalero-Chiricahua_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1500,
+    speakerSource: "Wikipedia: 1,500 (2007)",
+    region: 'Americas',
+    country: 'United States',
+    coordinates: [33.13, -105.57],
+    family: 'Athabaskan-Eyak-Tlingit, Athabaskan',
+    characteristics: [],
+    summary:
+      "Mescalero-Chiricahua is an Apache language spoken in New Mexico and Oklahoma, and in northern Mexico. It is related to Navajo and Western Apache. The linguist Harry Hoijer described it in great detail in the 1930s and 1940s.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "At least one school in Mescalero teaches children entirely in the language.",
+  },
+  {
+    id: 'movima',
+    name: 'Movima',
+    autonym: 'Chosineɬ di\' mowi:maj',
+    glottocode: 'movi1243',
+    wikipedia: "https://en.wikipedia.org/wiki/Movima_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 1170,
+    speakerSource: "Wikipedia: about 1,170 (2012)",
+    region: 'Americas',
+    country: 'Bolivia',
+    coordinates: [-13.81, -65.63],
+    family: 'Language Isolate',
+    characteristics: ['Language Isolate', 'Reduplication'],
+    summary:
+      "Movima is a language isolate spoken in the lowlands of north-eastern Bolivia, around the town of Santa Ana del Yacuma. Nearly half of the Movima people speak it.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'poqomchi',
+    name: 'Poqomchi\'',
+    autonym: 'Poqomchiiʼ',
+    glottocode: 'poqo1254',
+    wikipedia: "https://en.wikipedia.org/wiki/Poqomchiʼ_language",
+    egidsLevel: '6b',
+    egidsLabel: 'Threatened',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 133000,
+    speakerSource: "Wikipedia: about 133,000 (2019 census)",
+    region: 'Americas',
+    country: 'Guatemala',
+    coordinates: [15.36, -90.58],
+    family: 'Mayan',
+    characteristics: [],
+    summary:
+      "Poqomchi' is a Mayan language spoken in the highlands of central Guatemala. It is very closely related to Poqomam and has an eastern and a western dialect. About 40,000 people speak no other language.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'rama',
+    name: 'Rama',
+    autonym: 'Rama',
+    glottocode: 'rama1270',
+    wikipedia: "https://en.wikipedia.org/wiki/Rama_language",
+    egidsLevel: '8a',
+    egidsLabel: 'Moribund',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 740,
+    speakerSource: "Wikipedia: 740 (2009)",
+    region: 'Americas',
+    country: 'Nicaragua',
+    coordinates: [11.5, -83.86],
+    family: 'Chibchan',
+    characteristics: [],
+    summary:
+      "Rama is spoken on the island of Rama Cay and nearby on the Caribbean coast of Nicaragua. It was described as dying quickly as early as the 1860s. By 1980 the Rama had all but lost it.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "Most Rama switched to Rama Cay Creole, a form of English creole.",
+      },
+    ],
+    revitalizationEfforts:
+      "There have been several efforts to revive it, and a first dictionary was compiled.",
+  },
+  {
+    id: 'siriono',
+    name: 'Sirionó',
+    autonym: 'Mbia cheë',
+    glottocode: 'siri1273',
+    wikipedia: "https://en.wikipedia.org/wiki/Sirionó_language",
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 330,
+    speakerSource: "Wikipedia: 330 (2012)",
+    region: 'Americas',
+    country: 'Bolivia',
+    coordinates: [-15.53, -63.97],
+    family: 'Tupian',
+    characteristics: [],
+    summary:
+      "Sirionó is spoken in eastern Bolivia, in the village of Ibiato and on farms and ranches along the Río Blanco. Its first grammar was published in 1949.",
+    reasonsForDecline: [],
+  },
+  {
+    id: 'waiwai',
+    name: 'Waiwai',
+    autonym: 'Waiwai',
+    glottocode: 'waiw1244',
+    wikipedia: "https://en.wikipedia.org/wiki/Waiwai_language",
+    egidsLevel: '7',
+    egidsLabel: 'Shifting',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 2200,
+    speakerSource: "Wikipedia: 2,200 (1990 to 2006)",
+    region: 'Americas',
+    country: 'Brazil and Guyana',
+    coordinates: [1.51, -59.14],
+    family: 'Cariban',
+    characteristics: [],
+    summary:
+      "Waiwai is spoken in northern Brazil and by small groups in Guyana and Suriname. Today's Waiwai come from eight different peoples. The group that first bore the name has died out: its last member died in the 1970s or earlier.",
+    reasonsForDecline: [],
+    revitalizationEfforts:
+      "Waiwai has been one of the official languages of the Brazilian state of Amazonas since 2023. In 1998, 85 percent of the Waiwai could read and write it.",
+  },
+  {
+    id: 'zaparo',
+    name: 'Záparo',
+    autonym: 'Sápara',
+    glottocode: 'zapa1253',
+    wikipedia: "https://en.wikipedia.org/wiki/Záparo_language",
+    egidsLevel: '8b',
+    egidsLabel: 'Nearly Extinct',
+    levelSource: "Glottolog 5.4 endangerment status",
+    speakerCount: 4,
+    speakerSource: "Wikipedia: 4 (2017)",
+    region: 'Americas',
+    country: 'Ecuador and Peru',
+    coordinates: [-2, -76.36],
+    family: 'Zaparoan',
+    characteristics: ['SVO word order'],
+    summary:
+      "Záparo is spoken by a handful of elderly people in the Amazon region of Ecuador. The Sápara were once one of the largest peoples of western Amazonia. The language is no longer used in everyday conversation.",
+    reasonsForDecline: [
+      {
+        category: 'Global Dominance',
+        description: "The Sápara now speak Quichua.",
+      },
+    ],
+    revitalizationEfforts:
+      "An effort to revive the language is under way.",
   },
 ];
 
