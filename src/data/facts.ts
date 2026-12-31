@@ -22,6 +22,7 @@ export const FACT_THEMES: FactTheme[] = [
       { languageId: 'ubykh', hook: '2 vowels', text: 'Ubykh had one of the largest consonant inventories in the world, and only two vowels.', trait: 'Ergative alignment' },
       { languageId: 'quileute', hook: 'No m, no n', text: 'Quileute is famous for having no nasal sounds such as m or n.', trait: 'Glottalized consonants' },
       { languageId: 'ticuna', hook: '8 to 12 tones', text: 'Ticuna has 8 to 12 tones, depending on the dialect: one of the largest tone systems in the world.', trait: 'Tone system' },
+      { languageId: 'rotokas', hook: '6 consonants', text: 'The central dialect of Rotokas, spoken on Bougainville, gets by with only six consonants.', trait: 'Small phoneme inventory' },
     ],
   },
   {
@@ -33,6 +34,9 @@ export const FACT_THEMES: FactTheme[] = [
       { languageId: 'oksapmin', hook: 'Counting to 27', text: 'Oksapmin speakers traditionally count along the body, with a system that goes up to 27.' },
       { languageId: 'isirawa', hook: 'Big is feminine', text: 'In Isirawa, big things are feminine and small things masculine. In other languages of New Guinea it is the other way round.', trait: 'Gendered noun classes' },
       { languageId: 'tobati', hook: 'Object first', text: 'Tobati puts the object first, then the subject, then the verb, a very rare order. In 1952 it still used a different one.', trait: 'OSV word order' },
+      { languageId: 'archi', hook: '1.5 million forms', text: 'In theory, a single verb in Archi, a language of seven villages in Dagestan, can take more than 1.5 million forms.' },
+      { languageId: 'andoque', hook: 'Says who?', text: 'Andoque speakers mark how they know something: whether they saw it themselves, heard about it or worked it out.', trait: 'Evidentiality' },
+      { languageId: 'kosraean', hook: 'My house, my drink', text: 'Kosraean has different words for mine, depending on what you own: one is used for houses, another for drinks.' },
     ],
   },
   {
@@ -52,6 +56,7 @@ export const FACT_THEMES: FactTheme[] = [
       { languageId: 'mbabaram', hook: 'dog = dog', text: 'The Mbabaram word for dog was dog. It is pure coincidence: it has nothing to do with the English word.' },
       { languageId: 'bukawa', hook: 'No Name', text: 'Bukawa families have fixed names for sons in order of birth. The seventh is called No Name.' },
       { languageId: 'kiai', hook: '“No”', text: 'The name of the Kiai language means no. Languages in its part of Vanuatu are often named after their word for no.' },
+      { languageId: 'wik-mungkan', hook: 'taipan', text: 'English took the name of the taipan, a venomous snake, from Wik-Mungkan, a language of northern Queensland.' },
     ],
   },
   {
@@ -63,6 +68,9 @@ export const FACT_THEMES: FactTheme[] = [
       { languageId: 'cherokee-7', hook: 'Its own script', text: 'Cherokee has its own writing system, a syllabary, in which each sign stands for a syllable.', trait: 'Polysynthetic' },
       { languageId: 'unserdeutsch', hook: 'Born at school', text: 'A German-based creole was born at a Catholic orphanage and school in Papua New Guinea.', trait: 'Creole' },
       { languageId: 'basque-7', hook: 'No relatives', text: 'Basque is the only known language isolate still spoken in Europe: it is related to no other living language.', trait: 'Language Isolate' },
+      { languageId: 'wymysorys', hook: 'One town', text: 'Wymysorys is a Germanic language spoken in a single town in southern Poland. It had about 20 speakers left in 2017.' },
+      { languageId: 'cia-cia', hook: 'Korean letters', text: 'Some children on the Indonesian island of Buton learn to write their language, Cia-Cia, in the Korean alphabet.' },
+      { languageId: 'coptic', hook: 'Heir of the pharaohs', text: 'Coptic is the last stage of Ancient Egyptian. Nobody grows up with it any more, but Coptic churches still use it every day.' },
     ],
   },
   {
@@ -76,6 +84,8 @@ export const FACT_THEMES: FactTheme[] = [
       { languageId: 'yuchi', hook: 'No English here', text: 'At the Yuchi Immersion School, opened in 2018, English is not spoken.', trait: 'Gendered speech registers' },
       { languageId: 'inuktitut-8a', hook: 'A rock band', text: 'A rock band, Kashtin, helped bring Innu-aimun into popular culture in Canada and France.', trait: 'Polysynthetic' },
       { languageId: 'taushiro', hook: '1 speaker', text: 'Taushiro, a language of the Peruvian Amazon unrelated to any other, has one living speaker: Amadeo García García.', trait: 'Language Isolate' },
+      { languageId: 'cocama', hook: 'A rap video', text: 'In 2013 people in the Peruvian town of Nauta made a rap video for children in Cocama, together with the local radio station.' },
+      { languageId: 'mochica', hook: 'Back in 38 schools', text: 'Mochica had not been spoken on the coast of Peru since around 1920. Now around 80 teachers teach it in 38 schools.' },
     ],
   },
 ];
